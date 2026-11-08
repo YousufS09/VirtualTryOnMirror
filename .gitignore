@@ -1,0 +1,69 @@
+# --- Customer-derived data: must never be committed ---
+captures/
+sessions/
+**/var/sessions/
+var/
+*.session.json
+recordings/
+
+# --- Model weights and large downloaded artefacts (record hashes in the technology register instead) ---
+models/
+weights/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.task
+# Pickle-format weights and arrays (can execute code on load; offline only under SEC-20)
+*.pkl
+*.pickle
+*.joblib
+*.pth.tar
+
+# --- Crash dumps (may contain process memory, i.e. customer frames; threat T-44, PRIV-32) ---
+*.dmp
+*.mdmp
+*.hdmp
+
+# --- Evidence: keep READMEs, logs and small JSON; exclude large/raw media by default ---
+evidence/**/*.mp4
+evidence/**/*.webm
+evidence/**/*.mov
+evidence/**/raw/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Node / frontend ---
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

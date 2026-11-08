@@ -1,0 +1,3 @@
+$ python -I evidence/2026-11-08-contracts-v0.3/check_links.py . contracts/README.md docs/architecture/overview.md docs/architecture/decisions/README.md docs/architecture/decisions/0002-local-transport.md docs/architecture/decisions/0007-session-lifecycle-and-stream-v0-4.md docs/architecture/privacy/privacy-requirements.md docs/architecture/privacy/data-inventory.md evidence/2026-11-08-contracts-v0.4/README.md
+checked 189 relative links in 8 files; broken: 0
+exit=0

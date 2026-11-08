@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:fit-state:0.2.0",
+  "title": "FitState",
+  "description": "v0.2.0 (pre-1.0, reviewed in Phase A task A-2). Per-frame output of the Fitting and Physics stages, consumed by the Three.js renderer. Per ADR-0001 it is produced inside the browser and is not sent to the mirror service; the schema still governs the in-process interface, recordings and tests. Derived from customer data: local only, session-scoped, cleared by the frontend at session end. Same canonical camera frame as BodyModel (metres).",
+  "type": "object",
+  "required": ["contractVersion", "sessionId", "frameId", "timestampMs", "coordinateFrame", "items", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": "0.2.0" },
+    "sessionId": { "type": "string", "minLength": 1 },
+    "frameId": { "type": "integer", "minimum": 0, "description": "BodyModel frameId this state was computed for (physics may sub-step between frames; it reports the latest body frame used)." },
+    "timestampMs": { "type": "number", "description": "Capture time of that body frame, frontend performance.now() clock domain." },
+    "coordinateFrame": { "const": "camera", "description": "Canonical camera frame (contracts/README.md)." },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["productId", "mode", "visible", "transform"],
+        "additionalProperties": false,
+        "properties": {
+          "productId": { "type": "string" },
+          "visible": { "type": "boolean", "description": "False when the item should not be drawn (e.g. tracking lost, anchor hidden, asset failed to load)." },
+          "sizeLabel": { "type": ["string", "null"] },
+          "sizeConfidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "sizeBasis": { "enum": ["measurements", "user_override", "default"], "description": "What the size choice was based on; never shown as a guaranteed fit." },
+          "mode": { "enum": ["rigid_attach", "skinned", "skinned_corrected", "simulated"] },
+          "transform": {
+            "type": "object",
+            "required": ["position", "rotation", "scale"],
+            "additionalProperties": false,
+            "properties": {
+              "position": { "$ref": "#/$defs/vec3" },
+              "rotation": { "$ref": "#/$defs/quat" },
+              "scale": { "$ref": "#/$defs/vec3" }
+            }
+          },
+          "bones": {
+            "type": "array",
+            "description": "Bone transforms for skinned items, keyed by body joint name.",
+            "items": {
+              "type": "object",
+              "required": ["joint", "matrix"],
+              "additionalProperties": false,
+              "properties": {
+                "joint": { "type": "string" },
+                "matrix": { "type": "array", "items": { "type": "number" }, "minItems": 16, "maxItems": 16, "description": "Column-major 4x4, canonical camera frame." }
+              }
+            }
+          },
+          "deformedVerticesRef": {
+            "type": ["string", "null"],
+            "pattern": "^(msg|res|mem):[A-Za-z0-9._-]{1,128}$",
+            "description": "By-reference float32 vertex buffer when simulated/corrected; normally 'mem:<id>' (in-browser buffer)."
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "maxPenetrationMm": { "type": "number", "minimum": 0 },
+              "simStepMs": { "type": "number", "minimum": 0, "description": "Duration, ms." }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["live", "fixture", "mock"] },
+        "name": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "[x, y, z, w], unit quaternion." }
+  }
+}

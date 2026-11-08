@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:perception-frame:0.2.0",
+  "title": "PerceptionFrame",
+  "description": "v0.2.0 (pre-1.0, reviewed in Phase A task A-2). Output of the Human Perception stage for one camera frame. Customer-derived data: local only, session-scoped, never logged. Conventions (contracts/README.md, ADR-0004): image coordinates are pixels of the UNMIRRORED capture frame (origin top-left, x right, y down) at image.width x image.height, even when inference ran on a downscaled copy. 3D 'camera_m' landmarks use the canonical camera frame (right-handed, metres, x right, y down, z forward from the camera into the scene). Left/right refer to the person's anatomy. frameId and timestampMs are assigned once by the frontend capture stage and copied unchanged. 'No person' is persons = [] with primaryTrackId = null. Bystanders carry only trackId, bbox and confidence, and no face-mesh landmarks exist (see $defs/person; PRIV-05, PRIV-07). This privacy note was added on 2026-11-08 (ADR-0006) without a version change because it changes no validation rule.",
+  "type": "object",
+  "required": ["contractVersion", "sessionId", "frameId", "timestampMs", "image", "persons", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": "0.2.0" },
+    "sessionId": { "type": "string", "minLength": 1 },
+    "frameId": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Assigned by the frontend capture stage; monotonic per session starting at 0. Gaps are allowed (dropped frames). Shared with the renderer for alignment."
+    },
+    "timestampMs": {
+      "type": "number",
+      "description": "Capture time in milliseconds on the frontend performance.now() timeline (clock domain 'frontend_perf'). Not wall-clock time; not comparable with backend clocks. Copied unchanged from the capture stage."
+    },
+    "image": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "description": "Capture-frame width in pixels: the pixel space of all 2D landmarks and bboxes." },
+        "height": { "type": "integer", "minimum": 1, "description": "Capture-frame height in pixels." },
+        "processedWidth": { "type": "integer", "minimum": 1, "description": "Width of the (possibly downscaled) image the models actually ran on. Informative only." },
+        "processedHeight": { "type": "integer", "minimum": 1 },
+        "calibrationId": { "type": ["string", "null"], "description": "CameraCalibration.calibrationId in force for this capture resolution, or null if uncalibrated." }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["live", "fixture", "mock"], "description": "'mock' and 'fixture' outputs must never be reported as real perception." },
+        "name": { "type": "string", "description": "Model/runtime identifier, e.g. 'mediapipe-pose-landmarker@<version>'." }
+      }
+    },
+    "persons": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/person" }
+    },
+    "primaryTrackId": { "type": ["integer", "null"], "description": "trackId of the person being dressed, or null when nobody is tracked." },
+    "timings": {
+      "type": "object",
+      "description": "Per-step processing DURATIONS in milliseconds, measured inside the producing process (e.g. 'decode', 'pose', 'hands', 'segmentation', 'filter'). Durations only, never timestamps.",
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "pattern": "^(msg|res|mem):[A-Za-z0-9._-]{1,128}$",
+      "description": "Local by-reference handle (ADR-0002): 'msg:<blobId>' = binary blob in the same stream message; 'res:<resourceId>' = session-scoped resource at GET /sessions/{sessionId}/resources/{resourceId}; 'mem:<id>' = in-process buffer, never serialised across a process boundary."
+    },
+    "landmark2d": {
+      "type": "object",
+      "required": ["name", "x", "y", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "Canonical landmark name, e.g. 'left_shoulder' (person's anatomical left)." },
+        "x": { "type": "number", "description": "Pixels in the unmirrored capture frame." },
+        "y": { "type": "number" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "visibility": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "landmark3d": {
+      "type": "object",
+      "required": ["name", "x", "y", "z", "space"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "space": {
+          "enum": ["camera_m", "hip_relative_m", "model_units"],
+          "description": "'camera_m' = canonical camera frame, metres. 'hip_relative_m' = camera-frame axes, origin at the hip centre, metres from a model prior (NOT calibrated metric scale). 'model_units' = scale is not metric."
+        }
+      }
+    },
+    "hand": {
+      "type": "object",
+      "required": ["side", "landmarks2d"],
+      "additionalProperties": false,
+      "properties": {
+        "side": { "enum": ["left", "right"], "description": "Person's anatomical side." },
+        "landmarks2d": { "type": "array", "items": { "$ref": "#/$defs/landmark2d" } },
+        "landmarks3d": { "type": "array", "items": { "$ref": "#/$defs/landmark3d" } }
+      }
+    },
+    "mask": {
+      "type": "object",
+      "required": ["encoding", "width", "height", "ref"],
+      "additionalProperties": false,
+      "description": "Mask payloads are passed by reference, never inline and never logged. The mask covers the full capture-frame extent (resample from width x height to image.width x image.height); it is unmirrored.",
+      "properties": {
+        "encoding": { "enum": ["uint8", "float32", "rle"], "description": "uint8: 0-255 per pixel; float32: 0-1 per pixel; rle: run-length (format defined by the producer's ADR)." },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "classes": { "type": "array", "items": { "type": "string" } },
+        "ref": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": ["trackId", "bbox", "confidence"],
+      "additionalProperties": false,
+      "description": "PRIVACY RULES (PRIV-04, PRIV-05, PRIV-07; documentation only, because JSON Schema cannot compare trackId with primaryTrackId; C-0 tests enforce them on fixtures). (1) Only the primary person (trackId = primaryTrackId) may carry pose2d, pose3d, hands and segmentation. Every non-primary person (bystander) carries ONLY trackId, bbox and confidence, and the producer should not compute the rest. (2) No face-mesh or face-landmarker landmarks are allowed anywhere in this contract; the only face-adjacent points are the pose model's built-in keypoints (nose, eyes, ears, mouth) in pose2d/pose3d. (3) trackId is a within-session tracker index that restarts at 0 in every session, never a cross-session identity.",
+      "properties": {
+        "trackId": { "type": "integer", "minimum": 0 },
+        "bbox": {
+          "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4,
+          "description": "[x, y, width, height] in capture-frame pixels."
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pose2d": { "type": "array", "items": { "$ref": "#/$defs/landmark2d" } },
+        "pose3d": { "type": "array", "items": { "$ref": "#/$defs/landmark3d" } },
+        "hands": { "type": "array", "items": { "$ref": "#/$defs/hand" }, "maxItems": 2 },
+        "segmentation": { "$ref": "#/$defs/mask" },
+        "filtered": { "type": "boolean", "description": "True if temporal filtering has been applied." }
+      }
+    }
+  }
+}

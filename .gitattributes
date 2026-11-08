@@ -1,0 +1,6 @@
+# Keep LF line endings in the working copy on every platform.
+# The agent linter (agency-agents scripts/lint-agents.sh) rejects CRLF, and all project files are authored with LF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.glb binary

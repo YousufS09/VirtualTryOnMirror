@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:session-common:0.2.0",
+  "title": "SessionCommon",
+  "description": "v0.2.0 (ADR-0008, Accepted 2026-11-08 by human decision: people's data is never stored; breaking change from 0.1.0: RetainedCategory and DeletionReceipt.retained removed, because debug capture no longer exists and nothing of a session is ever kept). v0.1.0 was new in ADR-0007. Definitions shared by session-api.openapi.yaml (0.5.0) and stream-envelope.schema.json (0.4.0), so that each is defined exactly once: the session id, the session state, the end reason, the deletion receipt and its categories, and the closed error-code list. This document is a definitions container: reference its $defs (by URN 'urn:vtom:contracts:session-common:0.2.0#/$defs/<Name>' from JSON Schema, or './session-common.schema.json#/$defs/<Name>' from the OpenAPI file). Its root schema rejects every instance and is never used directly. Validators must load all contracts/*.schema.json into one registry.",
+  "not": {},
+  "properties": {},
+  "$defs": {
+    "SessionIdString": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22,64}$",
+      "description": "Random, unguessable (at least 128 bits from a CSPRNG, base64url, e.g. Python secrets.token_urlsafe(16) = 22 characters), not derived from any customer attribute. Not a secret on its own; the sessionToken is. Used by the Session API path parameter, Session, DeletionReceipt and the stream envelope header (BA-10)."
+    },
+    "SessionState": {
+      "enum": ["created", "calibrating", "active"],
+      "description": "Externally visible session states. created = POST /sessions answered, no accepted stream hello yet; calibrating = per-session body shape/scale estimation while the user holds a reference pose (NOT camera calibration, which is offline); active = try-on running. The service-internal states 'ending' (purge running) and 'ended' are never returned: during a purge the token is already refused for every route except a waiting DELETE, and afterwards every request gets 401 (ADR-0007, BA-15). Prompts and warnings are reported by the stream message session_state (field 'pending'), not as states."
+    },
+    "EndReason": {
+      "enum": ["user_ended", "start_timeout", "idle_timeout", "max_duration", "stream_lost", "operator", "service_shutdown"],
+      "description": "Why a session ended (PRIV-17, PRIV-18). user_ended = the user's End (a DELETE; the only reason a client may send); start_timeout = still 'created' 30 s after creation, i.e. no accepted stream hello (R1); idle_timeout = R2 (no primary person 30 s, including while no frames arrive), R3 (180 s without reported interaction, then a 20 s prompt) or R4 (primary track lost 10 s, then a 20 s prompt); max_duration = R5 (15 min); stream_lost = R6 (after hello_ack: the WebSocket closed, or no message of any type from the client for 3 s); operator; service_shutdown. All timers are owned by the service (ADR-0007)."
+    },
+    "DeletionCategory": {
+      "enum": ["frames", "landmarks", "masks", "meshes", "body_shape", "measurements", "user_inputs", "session_state", "resources"],
+      "description": "frames = uploaded frames in flight (D03); landmarks = perception and per-frame body history (D04-D07, D10); masks (D08); meshes (D11); body_shape = shape and scale parameters and warm-loop aggregates (D09, D12); measurements (D13); user_inputs = userHeightCm, selection, size overrides and reported interaction facts (D14, D16, D17); session_state = lifecycle state and the session credential; resources = res: resources. 'logs' is NOT a category: logs hold no customer-derived data and are not deleted at session end (PRIV-21)."
+    },
+    "DeletionReceipt": {
+      "type": "object",
+      "required": ["sessionId", "deletedAt", "reason", "scope", "categories", "verified"],
+      "additionalProperties": false,
+      "description": "A statement by the mirror-service about its own memory only (PRIV-21). Exactly ONE receipt is built per purge (ADR-0007, BA-03); the same object is the body of DELETE 200 (including a DELETE that waited for a purge started by another trigger) and the payload member 'receipt' of the stream message session_ended. With stream_lost, or when no stream is open, it can reach nobody and is only recorded as the allow-listed session_purged log event. It does not cover the browser's own clearing (PRIV-20), logs, or OS remanence (page file, crash dumps; DS10). Not persisted by the service. There is no 'retained' member (removed in 0.2.0, ADR-0008): no feature exists that keeps any of a session's data, so a receipt that contains 'retained' is invalid (PRIV-29).",
+      "properties": {
+        "sessionId": { "$ref": "#/$defs/SessionIdString" },
+        "deletedAt": { "type": "string", "format": "date-time" },
+        "reason": { "$ref": "#/$defs/EndReason" },
+        "scope": {
+          "const": "mirror-service",
+          "description": "The receipt covers the mirror-service process tree: the service process and its warm-loop child process (ADR-0007 decision on concurrency). The frontend clears fit state and its own buffers itself."
+        },
+        "categories": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Only categories the service actually held for this session and deleted.",
+          "items": { "$ref": "#/$defs/DeletionCategory" }
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True only if (a) all in-flight work of the session's generation drained within the 800 ms drain deadline (or, for the warm-loop child process, the process acknowledged or was terminated) AND (b) the post-purge count of the session's objects in every service store, including the warm-loop process, was 0 (PRIV-18, ADR-0007). Otherwise false, which is an honest and valid receipt."
+        }
+      }
+    },
+    "ErrorCode": {
+      "enum": [
+        "host_rejected",
+        "origin_rejected",
+        "not_found",
+        "method_not_allowed",
+        "unauthorized",
+        "body_too_large",
+        "unsupported_media_type",
+        "invalid_request",
+        "invalid_notice_version",
+        "session_already_active",
+        "stream_already_open",
+        "service_starting",
+        "internal_error",
+        "contract_version_mismatch",
+        "hello_timeout",
+        "session_id_mismatch",
+        "invalid_message",
+        "protocol_violation",
+        "processing_error"
+      ],
+      "description": "Closed list of error codes shared by the HTTP Error body and the stream error payload (BA-14). Each code has ONE fixed, generic message text defined by the implementation; neither the code nor the text ever carries request values or customer-derived data (SEC-08, PRIV-27). HTTP status per code: host_rejected 421, origin_rejected 403, not_found 404, method_not_allowed 405, unauthorized 401, body_too_large 413, unsupported_media_type 415, invalid_request and invalid_notice_version 400, session_already_active and stream_already_open 409, service_starting 503, internal_error 500. Stream only: contract_version_mismatch (close 4002), hello_timeout (close 4408), session_id_mismatch (close 4400), invalid_message (SEC-07 violation, close 1008), protocol_violation (e.g. a frame before hello, close 1008), processing_error (non-fatal, see frame_dropped), internal_error (close 1011). Adding a code is a contract change."
+    },
+    "ErrorMessage": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Generic, fixed text per error code. Must not contain customer-derived or request values."
+    }
+  }
+}

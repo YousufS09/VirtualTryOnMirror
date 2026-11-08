@@ -1,0 +1,18 @@
+# Virtual Try-On Mirror — agent roster (16)
+# Format: agent name | file in .claude/agents/ | origin | primary phases
+Software Architect | engineering-software-architect.md | copied | A, C, D(review)
+Security Architect | security-architect.md | copied | A, E
+Application Security Engineer | security-appsec-engineer.md | copied | D(review), E
+Privacy Engineer | engineering-privacy-engineer.md | copied | A, C, E
+Backend Architect | engineering-backend-architect.md | copied | A, C, D
+Frontend Developer | engineering-frontend-developer.md | copied | C, D
+XR Immersive Developer | xr-immersive-developer.md | customised | B, C, D, E
+Code Reviewer | engineering-code-reviewer.md | copied | C, D, E
+Evidence Collector | testing-evidence-collector.md | customised | 0, B, C, D, E
+Reality Checker | testing-reality-checker.md | customised | 0, C(gate), D(gate), E
+Test Automation Engineer | testing-test-automation-engineer.md | copied | C, D, E
+Performance Benchmarker | testing-performance-benchmarker.md | copied | B, D, E
+Human Perception Engineer | vtom-human-perception-engineer.md | new | B, C, D, E
+3D Body Reconstruction & Measurement Engineer | vtom-body-reconstruction-measurement-engineer.md | new | B, C, D, E
+Product Digitisation Engineer | vtom-product-digitisation-engineer.md | new | B, C, D, E
+Garment & Jewellery Fitting and Physics Engineer | vtom-garment-jewellery-fitting-physics-engineer.md | new | B, C, D, E

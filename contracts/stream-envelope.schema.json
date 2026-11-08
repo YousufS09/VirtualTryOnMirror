@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:stream-envelope:0.4.0",
+  "title": "StreamEnvelope",
+  "description": "v0.4.0 (ADR-0008, Accepted 2026-11-08: references session-common 0.2.0, whose DeletionReceipt no longer has a 'retained' member because people's data is never stored; the framing and all messages are otherwise unchanged from 0.3.0, ADR-0007). Size limits from ADR-0005 SEC-07. JSON header of every message on the per-session WebSocket GET /sessions/{sessionId}/stream (subprotocol 'vtm.v1'; the client authenticates the upgrade with the extra subprotocol entry 'vtm.auth.<sessionToken>', see session-api.openapi.yaml 0.5.0). 'vtm.v1' names the binary framing below; it changes only if the framing changes, not with every envelope minor version. WIRE FORMAT: a TEXT message is this JSON alone and has no blobs. A BINARY message is: bytes 0-3 ASCII magic 'VTM1'; bytes 4-7 uint32 little-endian N = header length; next N bytes UTF-8 JSON header (this schema); remaining bytes = blob section. ALIGNMENT AND BYTE ORDER (BA-08): the producer pads the JSON header with trailing ASCII spaces (0x20, valid JSON whitespace) so that the blob section starts at a byte offset (8 + N) that is a multiple of 8; every blobs[].byteOffset (relative to the start of the blob section) is a multiple of 8; every multi-byte dtype is little-endian. Payload refs of the form 'msg:<blobId>' point to blobs in the same message. SIZE AND BOUNDS LIMITS (SEC-07; enforced by the receiver BEFORE any parsing or allocation, most of them not expressible in JSON Schema): (1) the maximum WebSocket message size is set from the negotiated frame (hello_ack.maxMessageBytes = 8 + 65536 + processWidth x processHeight x 4; never the 16 MiB library default); (2) header length N <= 65536 bytes and N <= message length - 8, and 8 + N is a multiple of 8; (3) every blob satisfies byteOffset + byteLength <= blob-section length, and blobs do not overlap; (4) byteLength = product(shape) x size of dtype, every shape item >= 1; (5) for frame messages the blob shape is [height, width, channels] with channels 4 for RGBA8, 3 for RGB8 and 1 for GRAY8 (a 2-D [height, width] shape is also accepted for GRAY8), shape[0] == payload.height and shape[1] == payload.width, width/height <= the processWidth/processHeight accepted in hello_ack, and payload.pixelFormat == hello_ack.pixelFormat; (6) unknown fields are rejected (additionalProperties false); (7) header sessionId equals the stream path's sessionId (else error session_id_mismatch, close 4400); (8) permessage-deflate is not negotiated; (9) connection, message-rate and idle limits apply. A violation drops the message (frame_dropped{invalid}) or closes the stream with error{fatal} (close 1008); the error never echoes the offending values. HANDSHAKE (BA-07): the client sends hello first, within 2 s of the upgrade (else error hello_timeout, close 4408; the session stays 'created' and is ended by R1). The service answers hello_ack, then session_state. Versions: for EVERY contract named in hello.contracts, major.minor must equal the service's, else error contract_version_mismatch (fatal), close 4002. The service reads contractVersion and payload.contracts of a received hello leniently, BEFORE schema validation, so that a peer on another envelope version gets the polite mismatch error. The frontend compares GET /health contracts BEFORE POST /sessions, so a mismatch normally never creates a session. LIVENESS (BA-01): after hello_ack each side sends a heartbeat at least every 1 s, independently of frames and of maxInFlight. R6: no message of any type from the peer for 3 s, or the WebSocket closes, means the stream is lost: the service purges the session with reason stream_lost; the browser clears its session state. WebSocket protocol pings are only a backstop for a dead TCP peer (a browser answers them even when the page is hung). TIMERS (BA-02): the service owns every end timer (R1-R6). The client reports facts only (heartbeat payload: interaction, prompt, promptAnswered); the service reports state, deadlines and pending prompts or warnings in session_state, sent after hello_ack and on every change. The browser renders countdowns and prompts from session_state and runs no end timer of its own except the R6 loss detector. FLOW CONTROL (BA-05): the client sends a frame only while fewer than hello_ack.maxInFlight frames are unanswered. The service holds at most one frame in processing and one waiting; a newly received frame replaces the waiting one, which is answered frame_dropped{stale}; a waiting frame older than 500 ms is also dropped as stale (R7). busy is used only when a client exceeds its accepted maxInFlight, and then the NEW frame is dropped. SEQUENCING (BA-11): seq starts at 0 and increases by exactly 1 per message per sender per connection. frame.frameId is strictly increasing (a violation gives frame_dropped{invalid}). Every accepted frame gets exactly one perception_frame or frame_dropped, in frameId order, before any answer to a later frame, except that session_ended answers all outstanding frames. body_model N is sent only after perception_frame N. END: on every purge the service sends session_ended carrying the one DeletionReceipt of that purge (session-common 0.2.0), then closes with 1000 (1001 for service_shutdown). CLOSE CODES (BA-12): 1000 after session_ended; 1001 service shutdown; 1008 SEC-07 or protocol violation; 1011 internal error; 4002 contract version mismatch; 4400 header sessionId mismatch; 4408 hello deadline. The browser WebSocket API never exposes the HTTP status of a refused upgrade (it sees error and close 1006); the browser then decides with GET /sessions/{id} (401 = gone). The browser clears its session state on ANY close (PRIV-20). LOGGING: messages carrying customer-derived data are never logged with their payloads or blobs; heartbeat payloads are not logged, only resulting state transitions (PRIV-27). Payload schemas are referenced by URN; validators must load all contracts/*.schema.json into one registry.",
+  "type": "object",
+  "required": ["contractVersion", "type", "sessionId", "seq"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": "0.4.0" },
+    "type": {
+      "enum": ["hello", "hello_ack", "heartbeat", "session_state", "frame", "frame_dropped", "perception_frame", "body_model", "measurements_updated", "stage_status", "error", "session_ended"],
+      "description": "frontend->service: hello, heartbeat, frame. service->frontend: hello_ack, heartbeat, session_state, frame_dropped, perception_frame, body_model, measurements_updated, stage_status, error, session_ended."
+    },
+    "sessionId": { "$ref": "urn:vtom:contracts:session-common:0.2.0#/$defs/SessionIdString" },
+    "seq": { "type": "integer", "minimum": 0, "description": "Starts at 0 and increases by exactly 1 per message, per sender, per connection (BA-11; receiver-checked)." },
+    "frameId": { "type": ["integer", "null"], "minimum": 0, "description": "Capture frameId this message relates to; null or absent for frame-independent messages. On frame messages it is strictly increasing within the session." },
+    "timestampMs": { "type": ["number", "null"], "description": "Capture time of frameId, frontend performance.now() clock domain, copied unchanged." },
+    "payload": { "type": "object" },
+    "blobs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/blob" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "hello" } } },
+      "then": { "required": ["payload"], "properties": { "payload": { "$ref": "#/$defs/helloPayload" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "hello_ack" } } },
+      "then": { "required": ["payload"], "properties": { "payload": { "$ref": "#/$defs/helloAckPayload" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "heartbeat" } } },
+      "then": { "required": ["payload"], "properties": { "frameId": { "type": "null" }, "payload": { "$ref": "#/$defs/heartbeatPayload" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "session_state" } } },
+      "then": { "required": ["payload"], "properties": { "frameId": { "type": "null" }, "payload": { "$ref": "#/$defs/sessionStatePayload" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "frame" } } },
+      "then": {
+        "required": ["payload", "frameId", "timestampMs", "blobs"],
+        "properties": {
+          "frameId": { "type": "integer" },
+          "timestampMs": { "type": "number" },
+          "payload": { "$ref": "#/$defs/framePayload" },
+          "blobs": { "minItems": 1, "maxItems": 1, "items": { "required": ["shape"], "properties": { "dtype": { "const": "uint8" }, "shape": { "minItems": 2, "maxItems": 3 } } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "frame_dropped" } } },
+      "then": {
+        "required": ["payload", "frameId"],
+        "properties": { "frameId": { "type": "integer" }, "payload": { "$ref": "#/$defs/frameDroppedPayload" } }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "perception_frame" } } },
+      "then": {
+        "required": ["payload", "frameId", "timestampMs"],
+        "properties": { "frameId": { "type": "integer" }, "payload": { "$ref": "urn:vtom:contracts:perception-frame:0.2.0" } }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "body_model" } } },
+      "then": {
+        "required": ["payload", "frameId", "timestampMs"],
+        "properties": { "frameId": { "type": "integer" }, "payload": { "$ref": "urn:vtom:contracts:body-model:0.2.0" } }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "measurements_updated" } } },
+      "then": { "required": ["payload"], "properties": { "payload": { "$ref": "urn:vtom:contracts:measurements:0.2.0" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "stage_status" } } },
+      "then": { "required": ["payload"], "properties": { "payload": { "$ref": "#/$defs/stageStatusPayload" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "error" } } },
+      "then": { "required": ["payload"], "properties": { "payload": { "$ref": "#/$defs/errorPayload" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "session_ended" } } },
+      "then": { "required": ["payload"], "properties": { "payload": { "$ref": "#/$defs/sessionEndedPayload" } } }
+    },
+    {
+      "if": { "properties": { "type": { "enum": ["hello", "hello_ack", "heartbeat", "session_state", "frame_dropped", "measurements_updated", "stage_status", "error", "session_ended"] } } },
+      "then": { "properties": { "blobs": { "maxItems": 0 } } }
+    }
+  ],
+  "$defs": {
+    "blob": {
+      "type": "object",
+      "required": ["id", "byteOffset", "byteLength", "dtype"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$", "description": "Referenced from the payload as 'msg:<id>'." },
+        "byteOffset": { "type": "integer", "minimum": 0, "multipleOf": 8, "description": "Relative to the start of the blob section, which itself starts at a multiple of 8 (header space-padding), so typed-array views need no copy (BA-08)." },
+        "byteLength": { "type": "integer", "minimum": 1 },
+        "dtype": { "enum": ["uint8", "uint16", "int32", "float32"], "description": "Multi-byte dtypes are little-endian." },
+        "shape": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 }, "description": "Row-major array shape, e.g. [height, width, 4] for RGBA pixels; every dimension >= 1. REQUIRED on frame messages. byteLength must equal the product of shape times the dtype size (SEC-07; checked by the receiver)." }
+      }
+    },
+    "contractVersions": {
+      "type": "object",
+      "description": "Contract name -> semver, e.g. {'perception-frame': '0.2.0'}. Rule: for every contract named by both sides, major.minor must be equal (pre-1.0, a minor difference is a breaking difference).",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+    },
+    "requiredContractVersions": {
+      "allOf": [{ "$ref": "#/$defs/contractVersions" }],
+      "required": ["stream-envelope", "perception-frame", "body-model", "measurements", "session-api", "session-common"],
+      "description": "The contracts both sides of the stream depend on must all be named (BA-07)."
+    },
+    "stageKind": { "enum": ["live", "fixture", "mock"] },
+    "pixelFormat": { "enum": ["RGBA8", "RGB8", "GRAY8"] },
+    "helloPayload": {
+      "type": "object",
+      "required": ["contracts", "capture", "upload", "maxInFlight"],
+      "additionalProperties": false,
+      "properties": {
+        "contracts": { "$ref": "#/$defs/requiredContractVersions" },
+        "capture": {
+          "type": "object",
+          "required": ["width", "height"],
+          "additionalProperties": false,
+          "description": "Capture size at hello time. After a camera reconnect, frame.payload.captureWidth/captureHeight are authoritative per frame (BA-21).",
+          "properties": {
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 },
+            "frameRate": { "type": "number", "exclusiveMinimum": 0, "description": "Actual rate from MediaStreamTrack.getSettings()." },
+            "source": { "$ref": "#/$defs/stageKind", "description": "'fixture'/'mock' when a recorded video replaces the live camera." }
+          }
+        },
+        "upload": {
+          "type": "object",
+          "required": ["width", "height", "pixelFormats"],
+          "additionalProperties": false,
+          "description": "Requested upload (process) geometry: the downscaled size the client proposes, long edge <= 640 px (PRIV-06) with the capture aspect ratio, and the pixel formats it can produce in order of preference.",
+          "properties": {
+            "width": { "type": "integer", "minimum": 1, "maximum": 640 },
+            "height": { "type": "integer", "minimum": 1, "maximum": 640 },
+            "pixelFormats": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/pixelFormat" } }
+          }
+        },
+        "maxInFlight": { "type": "integer", "minimum": 1, "maximum": 2, "description": "Frames the frontend will send before receiving perception_frame or frame_dropped for the oldest. 1 is the provisional default (G35); 2 only if B-6 shows it meets the latency budget." }
+      }
+    },
+    "helloAckPayload": {
+      "type": "object",
+      "required": ["contracts", "maxInFlight", "processWidth", "processHeight", "pixelFormat", "maxMessageBytes", "stages"],
+      "additionalProperties": false,
+      "properties": {
+        "contracts": { "$ref": "#/$defs/requiredContractVersions" },
+        "maxInFlight": { "type": "integer", "minimum": 1, "maximum": 2, "description": "Accepted value (<= requested)." },
+        "processWidth": { "type": "integer", "minimum": 1, "maximum": 640, "description": "Upload width the frontend MUST downscale to (<= hello.upload.width; long edge <= 640, capture aspect ratio)." },
+        "processHeight": { "type": "integer", "minimum": 1, "maximum": 640 },
+        "pixelFormat": { "$ref": "#/$defs/pixelFormat", "description": "The one pixel format every frame of this stream must use; chosen from hello.upload.pixelFormats." },
+        "maxMessageBytes": { "type": "integer", "minimum": 1, "maximum": 1703944, "description": "Informative: the largest binary message the service accepts on this stream (8 + 65536 + processWidth x processHeight x 4). The service enforces its own limit (SEC-07)." },
+        "stages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["kind", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "$ref": "#/$defs/stageKind" },
+              "status": { "enum": ["ok", "degraded", "down"] }
+            }
+          }
+        }
+      }
+    },
+    "heartbeatPayload": {
+      "description": "Text message, no blobs, sent by each side at least every 1 s after hello_ack (R6 liveness). From the service the payload is {}. From the client it carries facts for the service-owned timers R3/R4; these are booleans and enums only and are not logged (PRIV-27).",
+      "oneOf": [
+        { "type": "object", "maxProperties": 0, "description": "Service heartbeat." },
+        { "$ref": "#/$defs/clientHeartbeat" }
+      ]
+    },
+    "clientHeartbeat": {
+      "type": "object",
+      "required": ["interaction", "prompt", "promptAnswered"],
+      "additionalProperties": false,
+      "properties": {
+        "interaction": { "type": "boolean", "description": "At least one touch interaction since the previous heartbeat (refreshes R3)." },
+        "prompt": { "enum": ["none", "still_trying_on", "continue_session"], "description": "The prompt that was on screen at any time since the previous heartbeat, as requested by session_state.pending." },
+        "promptAnswered": { "type": "boolean", "description": "The user tapped Continue on that prompt since the previous heartbeat. End is not reported here: it is a DELETE." }
+      },
+      "if": { "properties": { "prompt": { "const": "none" } } },
+      "then": { "properties": { "promptAnswered": { "const": false } } }
+    },
+    "sessionStatePayload": {
+      "type": "object",
+      "required": ["state", "expiresAt", "maxEndsAt", "pending", "deadline"],
+      "additionalProperties": false,
+      "description": "Sent by the service right after hello_ack and on every change of any field. The browser renders state, countdowns, prompts and the 14-minute warning from it. When several conditions are pending, 'pending' names the one with the earliest deadline. Times are wall-clock on the same machine as the browser.",
+      "properties": {
+        "state": { "$ref": "urn:vtom:contracts:session-common:0.2.0#/$defs/SessionState" },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "Earliest end deadline currently running (as Session.expiresAt)." },
+        "maxEndsAt": { "type": "string", "format": "date-time" },
+        "pending": {
+          "enum": [null, "no_person", "prompt_still_trying_on", "prompt_continue_session", "max_duration_warning"],
+          "description": "no_person = R2 countdown (shown from 20 s without a primary person); prompt_still_trying_on = R3 prompt; prompt_continue_session = R4 prompt (the browser hides personal results no later than on receipt; it may hide earlier from body_model.trackingState); max_duration_warning = R5 warning from 14 min."
+        },
+        "deadline": { "type": ["string", "null"], "format": "date-time", "description": "When the pending condition ends the session; null when pending is null. The deadline runs from the moment the service set 'pending', whether or not the browser displays the prompt." }
+      },
+      "if": { "properties": { "pending": { "const": null } } },
+      "then": { "properties": { "deadline": { "type": "null" } } },
+      "else": { "properties": { "deadline": { "type": "string" } } }
+    },
+    "framePayload": {
+      "type": "object",
+      "required": ["width", "height", "pixelFormat", "captureWidth", "captureHeight", "ref"],
+      "additionalProperties": false,
+      "description": "Raw (uncompressed) pixels of a downscaled, UNMIRRORED copy of capture frame frameId, at the processWidth/processHeight and pixelFormat accepted in hello_ack. Customer-derived; the service holds it only until perception has run (R7).",
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "maximum": 640, "description": "Must equal the blob shape[1] (receiver-checked)." },
+        "height": { "type": "integer", "minimum": 1, "maximum": 640, "description": "Must equal the blob shape[0] (receiver-checked)." },
+        "pixelFormat": { "$ref": "#/$defs/pixelFormat", "description": "Must equal hello_ack.pixelFormat (receiver-checked)." },
+        "captureWidth": { "type": "integer", "minimum": 1, "description": "Full capture-frame size; landmarks are returned in this pixel space. Authoritative per frame: if it changes (camera reconnect), the service re-evaluates calibration; the process size stays as accepted in hello_ack and the client letterboxes or pads (BA-21)." },
+        "captureHeight": { "type": "integer", "minimum": 1 },
+        "ref": { "type": "string", "pattern": "^msg:[A-Za-z0-9._-]{1,128}$" }
+      }
+    },
+    "frameDroppedPayload": {
+      "type": "object",
+      "required": ["reason"],
+      "additionalProperties": false,
+      "properties": {
+        "reason": { "enum": ["stale", "busy", "invalid", "session_not_active", "processing_error"], "description": "stale = replaced in the waiting slot by a newer frame, or waited more than 500 ms (R7); busy = the client exceeded its accepted maxInFlight (the new frame is dropped); invalid = failed a SEC-07 or sequencing check; session_not_active = no active session (e.g. purge running); processing_error = a stage raised an exception for this frame." }
+      }
+    },
+    "stageStatusPayload": {
+      "type": "object",
+      "required": ["stage", "status", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "stage": { "enum": ["capture", "perception", "body_reconstruction", "measurement", "fitting", "physics", "rendering"] },
+        "status": { "enum": ["ok", "degraded", "down"] },
+        "kind": { "$ref": "#/$defs/stageKind" },
+        "reason": { "enum": ["no_person", "multiple_persons", "partial_body", "too_close", "too_far", "over_budget", "uncalibrated", "model_error", "other"] },
+        "tier": { "type": "string", "maxLength": 64, "description": "Active quality tier, e.g. 'pose_only', 'pose_hands', 'pose_hands_seg'." },
+        "detail": { "type": "string", "maxLength": 200, "description": "Short operator-facing text. Must not contain customer-derived values." }
+      }
+    },
+    "errorPayload": {
+      "type": "object",
+      "required": ["code", "message", "fatal"],
+      "additionalProperties": false,
+      "description": "Same closed code list and fixed-text rule as the HTTP Error body (BA-14). Never echoes received values. The related frame, if any, is in the envelope frameId.",
+      "properties": {
+        "code": { "$ref": "urn:vtom:contracts:session-common:0.2.0#/$defs/ErrorCode" },
+        "message": { "$ref": "urn:vtom:contracts:session-common:0.2.0#/$defs/ErrorMessage" },
+        "fatal": { "type": "boolean", "description": "True if the connection will be closed (close code per the description above)." }
+      }
+    },
+    "sessionEndedPayload": {
+      "type": "object",
+      "required": ["receipt"],
+      "additionalProperties": false,
+      "description": "Sent by the service on every purge while the stream is open, before it closes the stream (BA-03). 'receipt' is the one DeletionReceipt of that purge, identical to the body a DELETE gets; it carries the end reason. The frontend clears its own session state (fit state, caches, buffers) on receipt, within 1 s (PRIV-20, R11), and never waits for anything else. With stream_lost (R6) it normally cannot be delivered; the browser detects the loss itself and clears.",
+      "properties": {
+        "receipt": { "$ref": "urn:vtom:contracts:session-common:0.2.0#/$defs/DeletionReceipt" }
+      }
+    }
+  }
+}

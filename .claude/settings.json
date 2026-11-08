@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/var/**)",
+      "Edit(/var/**)",
+      "Read(/captures/**)",
+      "Edit(/captures/**)",
+      "Read(/sessions/**)",
+      "Edit(/sessions/**)",
+      "Read(/recordings/**)",
+      "Edit(/recordings/**)",
+      "Read(/evidence/**/raw/**)",
+      "Edit(/evidence/**/raw/**)"
+    ]
+  }
+}

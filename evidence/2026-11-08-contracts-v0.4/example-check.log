@@ -1,0 +1,333 @@
+$ python -I evidence/2026-11-08-contracts-v0.4/check_examples.py .
+OK   registry: 8 JSON Schema contracts loaded (body-model, camera-calibration, fit-state, measurements, perception-frame, product-asset, session-common, stream-envelope) + session-api.openapi.yaml
+OK   check_schema on 16 OpenAPI component schemas and all path-parameter schemas
+--- JSON Schema contracts: valid
+PASS valid   perception-frame (primary + bystander with bbox only)
+PASS valid   body-model
+PASS valid   measurements
+PASS valid   fit-state
+PASS valid   camera-calibration
+PASS valid   product-asset 0.3.0 (glb)
+PASS valid   product-asset uri with dotted segments
+PASS valid   stream-envelope hello (upload size + formats, all six contracts)
+PASS valid   stream-envelope hello_ack (process size, pixelFormat, maxMessageBytes)
+PASS valid   stream-envelope hello maxInFlight 2, portrait 360x640, GRAY8
+PASS valid   stream-envelope heartbeat from service ({})
+PASS valid   stream-envelope heartbeat from client (interaction, no prompt)
+PASS valid   stream-envelope heartbeat from client (Continue tapped)
+PASS valid   stream-envelope heartbeat with frameId null
+PASS valid   stream-envelope session_state, nothing pending
+PASS valid   stream-envelope session_state, R4 prompt pending with deadline
+PASS valid   stream-envelope session_state pending=no_person
+PASS valid   stream-envelope session_state pending=prompt_still_trying_on
+PASS valid   stream-envelope session_state pending=max_duration_warning
+PASS valid   stream-envelope session_state state=created
+PASS valid   stream-envelope frame RGBA8 with shape
+PASS valid   stream-envelope frame GRAY8 with 2-D shape
+PASS valid   stream-envelope perception_frame
+PASS valid   stream-envelope second blob float32 at 8-aligned offset 36864
+PASS valid   stream-envelope stage_status
+PASS valid   stream-envelope body_model
+PASS valid   stream-envelope frame_dropped processing_error
+PASS valid   stream-envelope error (closed code, fixed text)
+PASS valid   stream-envelope session_ended carries receipt, reason=user_ended
+PASS valid   stream-envelope session_ended carries receipt, reason=start_timeout
+PASS valid   stream-envelope session_ended carries receipt, reason=idle_timeout
+PASS valid   stream-envelope session_ended carries receipt, reason=max_duration
+PASS valid   stream-envelope session_ended carries receipt, reason=stream_lost
+PASS valid   stream-envelope session_ended carries receipt, reason=operator
+PASS valid   stream-envelope session_ended carries receipt, reason=service_shutdown
+PASS valid   stream-envelope session_ended receipt with retained debug data, verified false
+PASS valid   session-common DeletionReceipt
+PASS valid   session-common SessionIdString
+--- JSON Schema contracts: deliberately invalid
+PASS reject  body-model: up=+y (non-canonical axes) -> '-y' was expected
+PASS reject  perception-frame: mask ref is a file path -> 'C:/temp/mask.bin' does not match '^(msg|res|mem):[A-Za-z0-9._-]{1,128}$'
+PASS reject  perception-frame: person with a faceMesh member -> Additional properties are not allowed ('faceMesh' was unexpected)
+PASS reject  measurements: non-metric scale with estimated girth -> 'user_provided' was expected
+PASS reject  product-asset uri: external URL -> 'https://cdn.example.com/x.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][
+PASS reject  product-asset uri: '..' traversal -> '/assets/../logs/service.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo
+PASS reject  product-asset uri: device name CON.glb -> '/assets/CON.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[
+PASS reject  product-asset uri: .gltf extension -> '/assets/x.gltf' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[L
+PASS reject  heartbeat: client payload missing promptAnswered -> {'interaction': True, 'prompt': 'none'} is not valid under any of the given schemas
+PASS reject  heartbeat: unknown payload member (e.g. a touch position) -> {'interaction': True, 'prompt': 'none', 'promptAnswered': False, 'x': 10} is not valid under any of the given schemas
+PASS reject  heartbeat: promptAnswered true while prompt none -> {'interaction': True, 'prompt': 'none', 'promptAnswered': True} is not valid under any of the given schemas
+PASS reject  heartbeat: unknown prompt value -> {'interaction': False, 'prompt': 'end_session', 'promptAnswered': False} is not valid under any of the given schemas
+PASS reject  heartbeat: without payload -> 'payload' is a required property
+PASS reject  heartbeat: carrying a blob -> [{'id': 'px', 'byteOffset': 0, 'byteLength': 921600, 'dtype': 'uint8', 'shape': [360, 640, 4]}] is expected to be empty
+PASS reject  heartbeat: with an integer frameId -> 42 is not of type 'null'
+PASS reject  session_state: pending prompt without deadline -> None is not of type 'string'
+PASS reject  session_state: deadline with nothing pending -> '2026-11-08T12:03:00Z' is not of type 'null'
+PASS reject  session_state: state 'ending' (service-internal or browser sub-state) -> 'ending' is not one of ['created', 'calibrating', 'active']
+PASS reject  session_state: state 'ended' (service-internal or browser sub-state) -> 'ended' is not one of ['created', 'calibrating', 'active']
+PASS reject  session_state: state 'prompt' (service-internal or browser sub-state) -> 'prompt' is not one of ['created', 'calibrating', 'active']
+PASS reject  session_state: without maxEndsAt -> 'maxEndsAt' is a required property
+PASS reject  session_state: carrying a blob -> [{'id': 'px', 'byteOffset': 0, 'byteLength': 921600, 'dtype': 'uint8', 'shape': [360, 640, 4]}] is expected to be empty
+PASS reject  session_ended: old 0.2.0 payload {reason, deletedAt} without receipt -> 'receipt' is a required property
+PASS reject  session_ended: receipt listing 'logs' -> 'logs' is not one of ['frames', 'landmarks', 'masks', 'meshes', 'body_shape', 'measurements', 'user_inputs', 'session_st
+PASS reject  session_ended: receipt without verified -> 'verified' is a required property
+PASS reject  session_ended: receipt reason 'crashed' -> 'crashed' is not one of ['user_ended', 'start_timeout', 'idle_timeout', 'max_duration', 'stream_lost', 'operator', 'serv
+PASS reject  session_ended: receipt plus an extra payload member -> Additional properties are not allowed ('reason' was unexpected)
+PASS reject  hello: missing upload -> 'upload' is a required property
+PASS reject  hello: missing contracts -> 'contracts' is a required property
+PASS reject  hello: missing capture -> 'capture' is a required property
+PASS reject  hello: missing maxInFlight -> 'maxInFlight' is a required property
+PASS reject  hello: upload missing width (size/format) -> 'width' is a required property
+PASS reject  hello: upload missing height (size/format) -> 'height' is a required property
+PASS reject  hello: upload missing pixelFormats (size/format) -> 'pixelFormats' is a required property
+PASS reject  hello: upload width 1280 > 640 (PRIV-06) -> 1280 is greater than the maximum of 640
+PASS reject  hello: empty pixelFormats -> [] should be non-empty
+PASS reject  hello: pixel format JPEG -> 'JPEG' is not one of ['RGBA8', 'RGB8', 'GRAY8']
+PASS reject  hello: empty contracts map -> 'body-model' is a required property
+PASS reject  hello: contracts missing 'session-common' -> 'session-common' is a required property
+PASS reject  hello: contracts missing 'session-api' -> 'session-api' is a required property
+PASS reject  hello: contracts missing 'perception-frame' -> 'perception-frame' is a required property
+PASS reject  hello: contract version not semver -> '0.3' does not match '^[0-9]+\\.[0-9]+\\.[0-9]+$'
+PASS reject  hello: maxInFlight 0 (allowed 1..2) -> 0 is less than the minimum of 1
+PASS reject  hello: maxInFlight 3 (allowed 1..2) -> 3 is greater than the maximum of 2
+PASS reject  hello: maxInFlight 4 (allowed 1..2) -> 4 is greater than the maximum of 2
+PASS reject  hello_ack: missing processWidth -> 'processWidth' is a required property
+PASS reject  hello_ack: missing processHeight -> 'processHeight' is a required property
+PASS reject  hello_ack: missing pixelFormat -> 'pixelFormat' is a required property
+PASS reject  hello_ack: missing maxMessageBytes -> 'maxMessageBytes' is a required property
+PASS reject  hello_ack: missing contracts -> 'contracts' is a required property
+PASS reject  hello_ack: processWidth 1280 > 640 -> 1280 is greater than the maximum of 640
+PASS reject  hello_ack: maxInFlight 4 (> 2) -> 4 is greater than the maximum of 2
+PASS reject  hello_ack: maxMessageBytes 16 MiB (library default) -> 16777216 is greater than the maximum of 1703944
+PASS reject  frame: degenerate shape [0,0,4] with byteLength 0 -> 0 is less than the minimum of 1
+PASS reject  frame: blob shape dimension 0 -> 0 is less than the minimum of 1
+PASS reject  perception_frame: blob byteLength 0 -> 0 is less than the minimum of 1
+PASS reject  perception_frame: float32 blob at byteOffset 3 (misaligned) -> 3 is not a multiple of 8
+PASS reject  perception_frame: blob at byteOffset 36868 (4-aligned, not 8-aligned) -> 36868 is not a multiple of 8
+PASS reject  frame: pixel blob at byteOffset 4 -> 4 is not a multiple of 8
+PASS reject  frame: pixel blob dtype float32 (frames are uint8) -> 'uint8' was expected
+PASS reject  frame: payload width 1280 > 640 -> 1280 is greater than the maximum of 640
+PASS reject  blob: empty shape -> [] should be non-empty
+PASS reject  envelope: sessionId 's1' (shared SessionIdString pattern) -> 's1' does not match '^[A-Za-z0-9_-]{22,64}$'
+PASS reject  frame_dropped: unknown reason 'timeout' -> 'timeout' is not one of ['stale', 'busy', 'invalid', 'session_not_active', 'processing_error']
+PASS reject  error: free-form code 'oops' -> 'oops' is not one of ['host_rejected', 'origin_rejected', 'not_found', 'method_not_allowed', 'unauthorized', 'body_too_l
+PASS reject  error: message longer than 200 characters -> 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+PASS reject  error: extra member echoing a value -> Additional properties are not allowed ('value' was unexpected)
+PASS reject  stage_status: detail longer than 200 characters -> 'ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+PASS reject  envelope: unknown type 'ping' -> 'ping' is not one of ['hello', 'hello_ack', 'heartbeat', 'session_state', 'frame', 'frame_dropped', 'perception_frame', 
+PASS reject  envelope: unknown type 'resume' -> 'resume' is not one of ['hello', 'hello_ack', 'heartbeat', 'session_state', 'frame', 'frame_dropped', 'perception_frame'
+PASS reject  envelope: old contractVersion 0.2.0 -> '0.3.0' was expected
+PASS reject  envelope: perception payload at old version 0.1.0 -> '0.2.0' was expected
+PASS reject  envelope: unknown header field -> Additional properties are not allowed ('token' was unexpected)
+PASS reject  session-common root rejects every instance (definitions container) -> {} should not be valid under {}
+--- OpenAPI components: valid
+PASS valid   CreateSessionRequest with noticeVersion
+PASS valid   SessionCreated (POST 201) with sessionToken
+PASS valid   Session (GET/PUT) without token
+PASS valid   Session state 'created'
+PASS valid   Session state 'calibrating'
+PASS valid   Session state 'active'
+PASS valid   EndSessionRequest {reason: user_ended}
+PASS valid   DeletionReceipt (via session-common), no debug capture
+PASS valid   DeletionReceipt, stream_lost with retained debug data
+PASS valid   DeletionReceipt, idle_timeout (DELETE that waited for a timer purge)
+PASS valid   DeletionReceipt, verified false (drain deadline missed)
+PASS valid   Selection with 10 unique ids and 10 overrides
+PASS valid   Error code host_rejected
+PASS valid   Error code origin_rejected
+PASS valid   Error code unauthorized
+PASS valid   Error code body_too_large
+PASS valid   Error code unsupported_media_type
+PASS valid   Error code service_starting
+PASS valid   Error code not_found
+PASS valid   Error with field path
+PASS valid   Health status starting
+PASS valid   SessionIdString (22-char base64url)
+PASS valid   assetFile 'placeholder-torus.glb'
+PASS valid   assetFile 'ring_01.v2.glb'
+PASS valid   assetFile 'console.glb'
+--- OpenAPI components: deliberately invalid
+PASS reject  EndSessionRequest: DELETE claiming reason 'idle_timeout' -> 'user_ended' was expected
+PASS reject  EndSessionRequest: DELETE claiming reason 'stream_lost' -> 'user_ended' was expected
+PASS reject  EndSessionRequest: DELETE claiming reason 'start_timeout' -> 'user_ended' was expected
+PASS reject  EndSessionRequest: DELETE claiming reason 'max_duration' -> 'user_ended' was expected
+PASS reject  EndSessionRequest: DELETE claiming reason 'operator' -> 'user_ended' was expected
+PASS reject  EndSessionRequest: DELETE claiming reason 'service_shutdown' -> 'user_ended' was expected
+PASS reject  EndSessionRequest: empty object (reason required when a body is sent) -> 'reason' is a required property
+PASS reject  EndSessionRequest: extra member -> Additional properties are not allowed ('verified' was unexpected)
+PASS reject  Session state 'ending' (service-internal, never returned) -> 'ending' is not one of ['created', 'calibrating', 'active']
+PASS reject  Session state 'ended' (service-internal, never returned) -> 'ended' is not one of ['created', 'calibrating', 'active']
+PASS reject  Selection: 10 000 product ids (A-8 probe) -> ['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p1
+PASS reject  Selection: 11 product ids -> ['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'] is too long
+PASS reject  Selection: duplicate product id -> ['p1', 'p1'] has non-unique elements
+PASS reject  Selection: product id with markup -> '<script>' does not match '^[A-Za-z0-9._-]{1,64}$'
+PASS reject  Selection: 11 size overrides -> {'p0': 'M', 'p1': 'M', 'p2': 'M', 'p3': 'M', 'p4': 'M', 'p5': 'M', 'p6': 'M', 'p7': 'M', 'p8': 'M', 'p9': 'M', 'p10': 'M
+PASS reject  Selection: size label longer than 16 -> 'XXXXXXXXXXXXXXXXX' does not match '^[A-Za-z0-9 ./+-]{1,16}$'
+PASS reject  Selection: size label with markup -> '<b>M</b>' does not match '^[A-Za-z0-9 ./+-]{1,16}$'
+PASS reject  Selection: override key with a path -> '../p1' does not match '^[A-Za-z0-9._-]{1,64}$'
+PASS reject  Error: free-form code 'oops' (closed list) -> 'oops' is not one of ['host_rejected', 'origin_rejected', 'not_found', 'method_not_allowed', 'unauthorized', 'body_too_l
+PASS reject  Error: message longer than 200 -> 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+PASS reject  Error echoing input (FastAPI-style 'input') -> Additional properties are not allowed ('input' was unexpected)
+PASS reject  CreateSessionRequest containing debugCapture -> Additional properties are not allowed ('debugCapture' was unexpected)
+PASS reject  CreateSessionRequest without noticeVersion -> 'noticeVersion' is a required property
+PASS reject  Session (GET) carrying sessionToken -> Unevaluated properties are not allowed ('sessionToken' was unexpected)
+PASS reject  Session with sessionId 's1' (pattern) -> 's1' does not match '^[A-Za-z0-9_-]{22,64}$'
+PASS reject  DeletionReceipt listing 'logs' -> 'logs' is not one of ['frames', 'landmarks', 'masks', 'meshes', 'body_shape', 'measurements', 'user_inputs', 'session_st
+PASS reject  DeletionReceipt with extra member -> Additional properties are not allowed ('userHeightCm' was unexpected)
+PASS reject  Health status 'ready' (not in enum) -> 'ready' is not one of ['starting', 'ok', 'degraded', 'down']
+PASS reject  Health contract version not semver -> 'latest' does not match '^[0-9]+\\.[0-9]+\\.[0-9]+$'
+PASS reject  assetFile '..' -> '..' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(?:\
+PASS reject  assetFile '../logs.glb' -> '../logs.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][
+PASS reject  assetFile 'CON.glb' -> 'CON.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile 'a.gltf' -> 'a.gltf' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])
+PASS reject  assetFile 'a b.glb' -> 'a b.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile '' -> '' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(?:\\.
+--- OpenAPI structure
+PASS check   info.version is 0.4.0
+PASS check   no 'streamToken' anywhere in session-api
+PASS check   info.description check list gives the order 421 > 403 > 404(/405) > 401 > 413 > 415 > 400 > 409 > 503 (found ['421', '403', '404', '401', '413', '415', '400', '409', '503', '500'])
+PASS check   info.description references stream-envelope 0.3.0 and session-common 0.1.0
+PASS check   GET /health documents a default response (Error + no-store)
+PASS check   GET /health 421 has Cache-Control no-store
+PASS check   GET /health default has Cache-Control no-store
+PASS check   GET /health documents 421 (Host)
+PASS check   GET /health documents no 403 (plain GET is not Origin-checked)
+PASS check   GET /calibration documents a default response (Error + no-store)
+PASS check   GET /calibration 400 has Cache-Control no-store
+PASS check   GET /calibration 404 has Cache-Control no-store
+PASS check   GET /calibration 421 has Cache-Control no-store
+PASS check   GET /calibration default has Cache-Control no-store
+PASS check   GET /calibration documents 421 (Host)
+PASS check   GET /calibration documents no 403 (plain GET is not Origin-checked)
+PASS check   POST /sessions documents a default response (Error + no-store)
+PASS check   POST /sessions 201 has Cache-Control no-store
+PASS check   POST /sessions 400 has Cache-Control no-store
+PASS check   POST /sessions 403 has Cache-Control no-store
+PASS check   POST /sessions 409 has Cache-Control no-store
+PASS check   POST /sessions 413 has Cache-Control no-store
+PASS check   POST /sessions 415 has Cache-Control no-store
+PASS check   POST /sessions 421 has Cache-Control no-store
+PASS check   POST /sessions 503 has Cache-Control no-store
+PASS check   POST /sessions default has Cache-Control no-store
+PASS check   POST /sessions documents 421 (Host)
+PASS check   POST /sessions documents 403 (Origin, check 2)
+PASS check   POST /sessions documents 413 and 415 (body ops)
+PASS check   GET /sessions/{sessionId} documents a default response (Error + no-store)
+PASS check   GET /sessions/{sessionId} 200 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} default has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} documents 421 (Host)
+PASS check   GET /sessions/{sessionId} documents no 403 (plain GET is not Origin-checked)
+PASS check   GET /sessions/{sessionId} requires sessionBearer
+PASS check   GET /sessions/{sessionId} documents 401
+PASS check   GET /sessions/{sessionId} has no 400 for a malformed sessionId unless it has a body or query
+PASS check   DELETE /sessions/{sessionId} documents a default response (Error + no-store)
+PASS check   DELETE /sessions/{sessionId} 200 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 400 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 401 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 403 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 413 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 415 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 421 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} default has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} documents 421 (Host)
+PASS check   DELETE /sessions/{sessionId} documents 403 (Origin, check 2)
+PASS check   DELETE /sessions/{sessionId} documents 413 and 415 (body ops)
+PASS check   DELETE /sessions/{sessionId} requires sessionBearer
+PASS check   DELETE /sessions/{sessionId} documents 401
+PASS check   DELETE /sessions/{sessionId} has no 400 for a malformed sessionId unless it has a body or query
+PASS check   PUT /sessions/{sessionId}/selection documents a default response (Error + no-store)
+PASS check   PUT /sessions/{sessionId}/selection 200 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 400 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 401 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 403 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 413 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 415 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 421 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection default has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection documents 421 (Host)
+PASS check   PUT /sessions/{sessionId}/selection documents 403 (Origin, check 2)
+PASS check   PUT /sessions/{sessionId}/selection documents 413 and 415 (body ops)
+PASS check   PUT /sessions/{sessionId}/selection requires sessionBearer
+PASS check   PUT /sessions/{sessionId}/selection documents 401
+PASS check   PUT /sessions/{sessionId}/selection has no 400 for a malformed sessionId unless it has a body or query
+PASS check   GET /sessions/{sessionId}/measurements documents a default response (Error + no-store)
+PASS check   GET /sessions/{sessionId}/measurements 200 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements 204 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements default has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements documents 421 (Host)
+PASS check   GET /sessions/{sessionId}/measurements documents no 403 (plain GET is not Origin-checked)
+PASS check   GET /sessions/{sessionId}/measurements requires sessionBearer
+PASS check   GET /sessions/{sessionId}/measurements documents 401
+PASS check   GET /sessions/{sessionId}/measurements has no 400 for a malformed sessionId unless it has a body or query
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} documents a default response (Error + no-store)
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 200 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 404 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} default has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} documents 421 (Host)
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} documents no 403 (plain GET is not Origin-checked)
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} requires sessionBearer
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} documents 401
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} has no 400 for a malformed sessionId unless it has a body or query
+PASS check   GET /sessions/{sessionId}/stream documents a default response (Error + no-store)
+PASS check   GET /sessions/{sessionId}/stream 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream 403 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream 409 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream default has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream documents 421 (Host)
+PASS check   GET /sessions/{sessionId}/stream documents 403 (Origin, check 2)
+PASS check   GET /sessions/{sessionId}/stream requires streamSubprotocol
+PASS check   GET /sessions/{sessionId}/stream documents 401
+PASS check   GET /sessions/{sessionId}/stream has no 400 for a malformed sessionId unless it has a body or query
+PASS check   GET /products documents a default response (Error + no-store)
+PASS check   GET /products 421 has Cache-Control no-store
+PASS check   GET /products default has Cache-Control no-store
+PASS check   GET /products documents 421 (Host)
+PASS check   GET /products documents no 403 (plain GET is not Origin-checked)
+PASS check   GET /assets/{assetFile} documents a default response (Error + no-store)
+PASS check   GET /assets/{assetFile} 400 has Cache-Control no-store
+PASS check   GET /assets/{assetFile} 404 has Cache-Control no-store
+PASS check   GET /assets/{assetFile} 421 has Cache-Control no-store
+PASS check   GET /assets/{assetFile} default has Cache-Control no-store
+PASS check   GET /assets/{assetFile} documents 421 (Host)
+PASS check   GET /assets/{assetFile} documents no 403 (plain GET is not Origin-checked)
+PASS check   sessionToken is returned only by POST /sessions 201
+PASS check   POST /sessions 409 carries Retry-After
+PASS check   POST /sessions 503 (service_starting) carries Retry-After
+PASS check   DELETE requestBody is optional and is EndSessionRequest
+PASS check   DELETE 200 body is DeletionReceipt
+PASS check   DELETE description states the purge race (waits and returns that purge's receipt)
+PASS check   stream operation documents vtm.v1, vtm.auth., hello deadline 2 s, R6 3 s and heartbeat 1 s
+PASS check   component SessionIdString is a $ref to session-common (defined once)
+PASS check   component SessionState is a $ref to session-common (defined once)
+PASS check   component EndReason is a $ref to session-common (defined once)
+PASS check   component DeletionCategory is a $ref to session-common (defined once)
+PASS check   component RetainedCategory is a $ref to session-common (defined once)
+PASS check   component DeletionReceipt is a $ref to session-common (defined once)
+PASS check   component ErrorCode is a $ref to session-common (defined once)
+PASS check   Error.code uses the shared ErrorCode
+PASS check   Health status has 'starting'
+PASS check   openapi external ref exists: ./measurements.schema.json
+PASS check   openapi external ref exists: ./product-asset.schema.json
+PASS check   openapi external ref exists: ./camera-calibration.schema.json
+PASS check   openapi external ref exists: ./session-common.schema.json
+--- cross-contract structure
+PASS check   stream-envelope $id is 0.3.0 and contractVersion const 0.3.0
+PASS check   session-common $id is urn:vtom:contracts:session-common:0.1.0
+PASS check   envelope type enum has heartbeat and session_state
+PASS check   envelope sessionId refs session-common SessionIdString
+PASS check   envelope session_ended payload refs session-common DeletionReceipt
+PASS check   EndReason enum defined only in session-common (not in session-api or stream-envelope)
+PASS check   blob byteOffset multipleOf 8, byteLength >= 1, shape items >= 1
+PASS check   hello and hello_ack maxInFlight maximum is 2
+PASS check   envelope description states 8-byte alignment, little-endian, close codes 4002/4400/4408
+--- framing (stdlib only; shows the alignment rule is satisfiable, tests no implementation)
+PASS check   frame: header N=328 padded by 0 space(s); blob section starts at 336 (multiple of 8); padded header parses to the same object
+PASS check   perception_frame: header N=888 padded by 7 space(s); blob section starts at 896 (multiple of 8); padded header parses to the same object
+PASS check   heartbeat: header N=168 padded by 7 space(s); blob section starts at 176 (multiple of 8); padded header parses to the same object
+PASS check   session_ended: header N=392 padded by 1 space(s); blob section starts at 400 (multiple of 8); padded header parses to the same object
+PASS check   float32 1.5 little-endian bytes are 00 00 c0 3f
+COUNTS valid=63 reject=109 structural/framing checks=148
+TOTAL failures: 0
+exit=0

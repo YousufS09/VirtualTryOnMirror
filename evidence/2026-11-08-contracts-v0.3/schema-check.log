@@ -1,0 +1,13 @@
+$ python -I -c "import json,glob; from jsonschema import Draft202012Validator as V; [ (V.check_schema(json.load(open(f,encoding='utf-8'))), print('OK',f)) for f in sorted(glob.glob('contracts/*.schema.json')) ]"
+OK contracts\body-model.schema.json
+OK contracts\camera-calibration.schema.json
+OK contracts\fit-state.schema.json
+OK contracts\measurements.schema.json
+OK contracts\perception-frame.schema.json
+OK contracts\product-asset.schema.json
+OK contracts\stream-envelope.schema.json
+exit=0
+
+$ python -I -c "import yaml; d=yaml.safe_load(open('contracts/session-api.openapi.yaml',encoding='utf-8')); print(d['openapi'], d['info']['version'], len(d['paths']))"
+3.1.0 0.3.0 10
+exit=0

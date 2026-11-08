@@ -1,0 +1,3 @@
+$ python -I evidence/2026-11-08-contracts-v0.3/check_links.py . $(find . -path ./.git -prune -o -name '*.md' -print)
+checked 524 relative links in 55 files; broken: 0
+exit=0

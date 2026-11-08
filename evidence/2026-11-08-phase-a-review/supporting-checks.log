@@ -1,0 +1,16 @@
+== contract examples (v0.3 checker)
+PASS check   openapi external ref exists: ./camera-calibration.schema.json
+TOTAL failures: 0
+exit=0
+== links
+checked 318 relative links in 46 files; broken: 0
+== agent lint
+Results: 0 error(s), 0 warning(s) in 16 files.
+PASSED
+== agent lock
+agents changed=0
+== boundaries
+upstream porcelain lines: 0, HEAD b37b5bb
+user-level agents: 118
+project commits: 0
+settings.json present: no

@@ -1,0 +1,34 @@
+# agency-agents.lock — provenance of agent definitions copied into .claude/agents/
+#
+# Upstream repository : https://github.com/msitarzewski/agency-agents
+# Local source clone  : C:\Users\Mohamed Yousuf\agency-agents   (READ ONLY — never edit)
+# Upstream commit     : b37b5bb33b78f2c1d6567d98e25ca818e3259219
+# Commit date         : 2026-10-24T19:37:22-05:00
+# Upstream licence    : see LICENSE in the upstream repository (record in docs/architecture/technology-register.md)
+# Copied on           : 2026-11-08
+#
+# Columns: status | project file | upstream path | upstream sha256 | project sha256 at copy/customise time
+#   copied     = byte-identical copy (project sha256 == upstream sha256)
+#   customised = project-specific derivative; upstream sha256 is the base it was derived from
+#
+# To check for drift:  compare each "copied" file's sha256 with the upstream file at the recorded commit.
+# To update from upstream: re-copy "copied" files deliberately; re-apply customisations by hand and re-hash.
+
+copied      .claude/agents/engineering-software-architect.md   engineering/engineering-software-architect.md   b85121691776147bacde26673e68fbbacd6a7f0816d1ca8e203c264d25ce1d30  b85121691776147bacde26673e68fbbacd6a7f0816d1ca8e203c264d25ce1d30
+copied      .claude/agents/security-architect.md               security/security-architect.md                  0f7cd89d723764da98f399a71378ec3dd26e2245f095f43421137db8267b8d93  0f7cd89d723764da98f399a71378ec3dd26e2245f095f43421137db8267b8d93
+copied      .claude/agents/security-appsec-engineer.md         security/security-appsec-engineer.md            a19f0bda46f4adca5737365dbc3c7ed93e9d93b71349536d92ff055dcf4e3b83  a19f0bda46f4adca5737365dbc3c7ed93e9d93b71349536d92ff055dcf4e3b83
+copied      .claude/agents/engineering-privacy-engineer.md     engineering/engineering-privacy-engineer.md     0d00d2f0d3008a55000eb01f13adac54f40daf471d240a7c073477efe92376a6  0d00d2f0d3008a55000eb01f13adac54f40daf471d240a7c073477efe92376a6
+copied      .claude/agents/engineering-backend-architect.md    engineering/engineering-backend-architect.md    45d94306c8f0f4c51efb76066008297fa4e87ce5b69f509cfede224084b74dfb  45d94306c8f0f4c51efb76066008297fa4e87ce5b69f509cfede224084b74dfb
+copied      .claude/agents/engineering-frontend-developer.md   engineering/engineering-frontend-developer.md   71eeb60cbeedd94b41b2e5852d8986c909e8d150c324b4bb99e3b184ae202094  71eeb60cbeedd94b41b2e5852d8986c909e8d150c324b4bb99e3b184ae202094
+customised  .claude/agents/xr-immersive-developer.md           spatial-computing/xr-immersive-developer.md     a9aa13187bfb774f3eb734ae9869ef249ec3290674f0bb3c1368b69bfa25a2b0  b5baa4d5432707791dff8bc0669bcfebaa17137ed1d38a0afd2fef7085a87e54
+copied      .claude/agents/engineering-code-reviewer.md        engineering/engineering-code-reviewer.md        7509fcc3ea1dda46511b2801996305bf3d4a125576f9655ff0b63df25602f446  7509fcc3ea1dda46511b2801996305bf3d4a125576f9655ff0b63df25602f446
+customised  .claude/agents/testing-evidence-collector.md       testing/testing-evidence-collector.md           ff1868ae89f3be62f6f0da1fc8693582f18578c77751b8a65a53169ef15ececd  600a6a038b89c99646a1ae380eee5f79d607f89a26bf945277856c2a5b845265
+customised  .claude/agents/testing-reality-checker.md          testing/testing-reality-checker.md              6d32fcdb114233e13902ec6372d50293b120e85d490b5e81d372c29808f988a1  9f87e5ccdb6129ce6b5f6887e1e71b3229488ba3a9bd51cf10041a9c24344075
+copied      .claude/agents/testing-test-automation-engineer.md testing/testing-test-automation-engineer.md     4299d038e88387546d645ccbe767b1dfdb7de10da55eba1ab103149972cd2b9b  4299d038e88387546d645ccbe767b1dfdb7de10da55eba1ab103149972cd2b9b
+copied      .claude/agents/testing-performance-benchmarker.md  testing/testing-performance-benchmarker.md      736fd1538678af699220803c0f6a84e1626eaf9346c5af88a2290c075cd55fd5  736fd1538678af699220803c0f6a84e1626eaf9346c5af88a2290c075cd55fd5
+
+# Project-native agents (no upstream source)
+native      .claude/agents/vtom-human-perception-engineer.md
+native      .claude/agents/vtom-body-reconstruction-measurement-engineer.md
+native      .claude/agents/vtom-product-digitisation-engineer.md
+native      .claude/agents/vtom-garment-jewellery-fitting-physics-engineer.md

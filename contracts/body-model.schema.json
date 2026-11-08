@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:body-model:0.2.0",
+  "title": "BodyModel",
+  "description": "v0.2.0 (pre-1.0, reviewed in Phase A task A-2). 3D body representation from the Body Reconstruction stage for one frame. Customer-derived data: local only, deleted at session end. Coordinate frame (ADR-0004): canonical camera frame, right-handed, metres, x right in the unmirrored image, y down, z forward from the camera into the scene (OpenCV convention); positions are up to scale when scale.metric is false. The renderer converts to Three.js axes in exactly one place. Per-frame data is the skeleton and colliders; the mesh is passed by reference and re-fetched only when mesh.version changes. Body representation itself is decided in a Phase B ADR (task B-2).",
+  "type": "object",
+  "required": ["contractVersion", "sessionId", "frameId", "timestampMs", "representation", "coordinateSpace", "scale", "skeleton", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": "0.2.0" },
+    "sessionId": { "type": "string", "minLength": 1 },
+    "frameId": { "type": "integer", "minimum": 0, "description": "frameId of the PerceptionFrame this body state was computed from." },
+    "timestampMs": { "type": "number", "description": "Capture time of that frame, frontend performance.now() clock domain, copied unchanged." },
+    "representation": {
+      "enum": ["proxy_capsules", "template_mesh", "parametric_model", "depth_mesh"],
+      "description": "Which body representation is in use. Parametric models may be licence-restricted; see technology-register.md."
+    },
+    "trackingState": {
+      "enum": ["initialising", "tracking", "coasting", "lost"],
+      "description": "'coasting' = no fresh perception, pose extrapolated/held; consumers should fade or hide products when 'lost'."
+    },
+    "coordinateSpace": {
+      "type": "object",
+      "required": ["frame", "handedness", "units", "up", "forward"],
+      "additionalProperties": false,
+      "properties": {
+        "frame": { "const": "camera", "description": "Canonical camera frame defined in contracts/README.md." },
+        "handedness": { "const": "right" },
+        "units": { "const": "m" },
+        "up": { "const": "-y", "description": "World up points along -y (image y grows downwards)." },
+        "forward": { "const": "+z", "description": "+z points from the camera into the scene, towards the person." },
+        "calibrationId": { "type": ["string", "null"], "description": "CameraCalibration used to lift 2D to 3D, or null if uncalibrated (nominal intrinsics)." }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "required": ["metric", "method"],
+      "additionalProperties": false,
+      "properties": {
+        "metric": { "type": "boolean", "description": "False means the geometry is only correct up to scale." },
+        "method": { "enum": ["none", "camera_height_calibration", "floor_plane", "reference_object", "user_height", "other"] },
+        "relativeUncertainty": { "type": ["number", "null"], "minimum": 0, "description": "1-sigma relative scale error, e.g. 0.03 = 3 %." }
+      }
+    },
+    "skeleton": {
+      "type": "object",
+      "required": ["joints"],
+      "additionalProperties": false,
+      "properties": {
+        "joints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "position"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "description": "Anatomical joint name, e.g. 'left_wrist' (person's left)." },
+              "parent": { "type": ["string", "null"] },
+              "position": { "$ref": "#/$defs/vec3" },
+              "rotation": { "$ref": "#/$defs/quat" },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "mesh": {
+      "type": ["object", "null"],
+      "required": ["ref", "version", "vertexCount", "faceCount"],
+      "additionalProperties": false,
+      "description": "Mesh geometry passed by local reference, never inline.",
+      "properties": {
+        "ref": { "$ref": "#/$defs/ref" },
+        "version": { "type": "integer", "minimum": 0, "description": "Increments whenever the geometry behind ref changes (e.g. new shape estimate). Consumers re-fetch only on change." },
+        "posed": { "type": "boolean", "description": "True if vertices are already posed for this frame; false if rest-pose geometry to be posed by the skeleton." },
+        "format": { "enum": ["float32-interleaved", "ply", "glb"] },
+        "vertexCount": { "type": "integer", "minimum": 0 },
+        "faceCount": { "type": "integer", "minimum": 0 },
+        "topologyId": { "type": "string", "description": "Stable identifier of the template topology, if any." }
+      }
+    },
+    "colliders": {
+      "type": "array",
+      "description": "Simplified collision proxies for the fitting/physics stage, in the same coordinate frame.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "joint"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["capsule", "sphere", "box"] },
+          "joint": { "type": "string" },
+          "joint2": { "type": "string" },
+          "radius": { "type": "number", "minimum": 0, "description": "Metres." },
+          "halfExtents": { "$ref": "#/$defs/vec3" }
+        }
+      }
+    },
+    "timings": {
+      "type": "object",
+      "description": "Processing DURATIONS in milliseconds inside the producing process.",
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["live", "fixture", "mock"] },
+        "name": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "[x, y, z, w], unit quaternion." },
+    "ref": {
+      "type": "string",
+      "pattern": "^(msg|res|mem):[A-Za-z0-9._-]{1,128}$",
+      "description": "Local by-reference handle (ADR-0002): msg:<blobId> | res:<resourceId> | mem:<id>."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:measurements:0.2.0",
+  "title": "Measurements",
+  "description": "v0.2.0 (pre-1.0, reviewed in Phase A task A-2). Physical body measurement ESTIMATES from a single RGB camera, produced by the warm (non-per-frame) loop. Every value carries an uncertainty and a validation status. Customer-derived personal data: local only, deleted at session end. Units are centimetres (garment-industry convention) while all 3D geometry contracts use metres. When scale.metric is false, only user_provided values may be emitted.",
+  "type": "object",
+  "required": ["contractVersion", "sessionId", "timestampMs", "bodyModelFrameId", "units", "scale", "measurements", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": "0.2.0" },
+    "sessionId": { "type": "string", "minLength": 1 },
+    "timestampMs": { "type": "number", "description": "Capture time of the frame named by bodyModelFrameId (frontend performance.now() clock domain)." },
+    "bodyModelFrameId": { "type": "integer", "minimum": 0, "description": "BodyModel frame (or last frame of the aggregation window) the measurements were derived from." },
+    "aggregation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frameCount": { "type": "integer", "minimum": 1 },
+        "firstFrameId": { "type": "integer", "minimum": 0, "description": "First frame of the aggregation window; the last is bodyModelFrameId." },
+        "method": { "enum": ["single_frame", "median", "mean", "robust_fit"] }
+      }
+    },
+    "units": { "const": "cm" },
+    "scale": {
+      "type": "object",
+      "required": ["metric", "method"],
+      "additionalProperties": false,
+      "description": "Scale provenance, copied from the BodyModel(s) used.",
+      "properties": {
+        "metric": { "type": "boolean" },
+        "method": { "enum": ["none", "camera_height_calibration", "floor_plane", "reference_object", "user_height", "other"] },
+        "relativeUncertainty": { "type": ["number", "null"], "minimum": 0 },
+        "calibrationId": { "type": ["string", "null"] }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "uncertainty", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "enum": ["height", "shoulder_width", "chest_girth", "bust_girth", "underbust_girth", "waist_girth", "hip_girth", "inseam", "arm_length", "neck_girth", "wrist_girth", "finger_girth"]
+          },
+          "value": { "type": "number", "minimum": 0 },
+          "uncertainty": { "type": "number", "minimum": 0, "description": "1-sigma, same units as value, including propagated scale error." },
+          "status": {
+            "enum": ["estimate_unvalidated", "estimate_validated", "user_provided"],
+            "description": "'estimate_validated' only when a ground-truth study for this measurement exists (link it in methodRef)."
+          },
+          "methodRef": { "type": "string", "description": "Algorithm id/version or ADR/evidence reference." },
+          "side": { "enum": ["left", "right", "n/a"] }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["live", "fixture", "mock"] },
+        "name": { "type": "string" }
+      }
+    }
+  },
+  "if": {
+    "properties": { "scale": { "properties": { "metric": { "const": false } } } }
+  },
+  "then": {
+    "properties": {
+      "measurements": { "items": { "properties": { "status": { "const": "user_provided" } } } }
+    }
+  }
+}

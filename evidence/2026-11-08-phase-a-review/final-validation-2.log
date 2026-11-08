@@ -1,0 +1,35 @@
+# Phase A final validation 2026-11-08T23:00:49+05:30
+== phase_a_review.py
+SUMMARY: 0 FAIL, 0 INFO
+exit=0
+== schemas
+valid: 8
+session-api 3.1.0 0.5.0
+== contract examples v0.5
+COUNTS valid=63 reject=120 structural/framing checks=157
+TOTAL failures: 0
+exit=0
+== links (all md)
+checked 525 relative links in 55 files; broken: 1
+== no-storage scan: live contract properties
+debugCapture/retained properties defined: none
+== A-8 experiments rerun
+exit=1
+== agent lint
+Results: 0 error(s), 0 warning(s) in 16 files.
+PASSED
+== agent lock
+changed agent files: 0
+== settings.json
+deny rules: 10
+== CR bytes (non-log)
+0 in 76 files
+== boundaries
+upstream porcelain: 0; HEAD b37b5bb; user-level agents: 118; project commits: 0
+checked 538 relative links in 56 files; broken: 0
+== re-run after agent alignment 2026-11-08T23:22:57+05:30
+SUMMARY: 0 FAIL, 0 INFO
+Results: 0 error(s), 0 warning(s) in 16 files.
+checked 543 relative links in 56 files; broken: 0
+CR 0 in 77 files
+upstream porcelain 0; project commits 0

@@ -1,0 +1,180 @@
+$ python -I evidence/2026-11-08-contracts-v0.3/check_examples.py .
+OK   check_schema on 13 OpenAPI component schemas and all path-parameter schemas
+--- JSON Schema contracts: valid
+PASS valid   perception-frame (primary + bystander with bbox only)
+PASS valid   body-model
+PASS valid   measurements
+PASS valid   fit-state
+PASS valid   camera-calibration
+PASS valid   product-asset 0.3.0 (glb)
+PASS valid   product-asset uri with dotted segments
+PASS valid   product-asset uri 'console.glb' (not a device name)
+PASS valid   stream-envelope frame RGBA8 with shape
+PASS valid   stream-envelope frame GRAY8 with 2-D shape
+PASS valid   stream-envelope perception_frame
+PASS valid   stream-envelope stage_status
+PASS valid   stream-envelope body_model
+PASS valid   stream-envelope session_ended reason=user_ended
+PASS valid   stream-envelope session_ended reason=start_timeout
+PASS valid   stream-envelope session_ended reason=idle_timeout
+PASS valid   stream-envelope session_ended reason=max_duration
+PASS valid   stream-envelope session_ended reason=stream_lost
+PASS valid   stream-envelope session_ended reason=operator
+PASS valid   stream-envelope session_ended reason=service_shutdown
+--- JSON Schema contracts: deliberately invalid
+PASS reject  body-model: up=+y (non-canonical axes) -> '-y' was expected
+PASS reject  perception-frame: mask ref is a file path -> 'C:/temp/mask.bin' does not match '^(msg|res|mem):[A-Za-z0-9._-]{1,128}$'
+PASS reject  perception-frame: pose3d without space -> 'space' is a required property
+PASS reject  perception-frame: person with a faceMesh member -> Additional properties are not allowed ('faceMesh' was unexpected)
+PASS reject  measurements: non-metric scale with estimated girth -> 'user_provided' was expected
+PASS reject  fit-state: item without visible -> 'visible' is a required property
+PASS reject  product-asset uri: external URL -> 'https://cdn.example.com/x.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][
+PASS reject  product-asset uri: '..' traversal -> '/assets/../logs/service.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo
+PASS reject  product-asset uri: '..' inside the name -> '/assets/a..glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[L
+PASS reject  product-asset uri: leading dot -> '/assets/.hidden.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-
+PASS reject  product-asset uri: trailing dot (Windows alias) -> '/assets/a.glb.' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[L
+PASS reject  product-asset uri: device name CON.glb -> '/assets/CON.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[
+PASS reject  product-asset uri: device name nul (lower case) -> '/assets/nul.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[
+PASS reject  product-asset uri: device name LPT1.glb -> '/assets/LPT1.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|
+PASS reject  product-asset uri: .gltf extension -> '/assets/x.gltf' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[L
+PASS reject  product-asset uri: upper-case .GLB -> '/assets/x.GLB' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll
+PASS reject  product-asset uri: percent-encoded traversal -> '/assets/%2e%2e%2fx.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm]
+PASS reject  product-asset uri: backslash -> '/assets/a\\b.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|
+PASS reject  product-asset uri: space -> '/assets/a b.glb' does not match '^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[
+PASS reject  product-asset: format gltf (glb only in 0.3.0) -> 'glb' was expected
+PASS reject  product-asset: old contractVersion 0.2.0 -> '0.3.0' was expected
+PASS reject  stream-envelope: frame without pixel blob -> 'blobs' is a required property
+PASS reject  stream-envelope: frame blob without shape -> 'shape' is a required property
+PASS reject  stream-envelope: frame blob with 1-D shape -> [921600] is too short
+PASS reject  stream-envelope: old contractVersion 0.1.0 -> '0.2.0' was expected
+PASS reject  stream-envelope: perception payload at old version 0.1.0 -> '0.2.0' was expected
+PASS reject  stream-envelope: stage_status carrying a blob -> [{'id': 'px', 'byteOffset': 0, 'byteLength': 921600, 'dtype': 'uint8', 'shape': [360, 640, 4]}] is expected to be empty
+PASS reject  stream-envelope: session_ended reason 'crashed' -> 'crashed' is not one of ['user_ended', 'start_timeout', 'idle_timeout', 'max_duration', 'stream_lost', 'operator', 'serv
+PASS reject  stream-envelope: unknown header field -> Additional properties are not allowed ('token' was unexpected)
+--- OpenAPI components: valid
+PASS valid   CreateSessionRequest with noticeVersion
+PASS valid   CreateSessionRequest noticeVersion only
+PASS valid   SessionCreated (POST 201) with sessionToken
+PASS valid   Session (GET/PUT) without token
+PASS valid   DeletionReceipt, no debug capture
+PASS valid   DeletionReceipt, stream_lost with retained debug data
+PASS valid   DeletionReceipt, start_timeout, verified false
+PASS valid   Error with field path
+PASS valid   Health
+PASS check   sessionId path parameter uses SessionIdString
+PASS valid   SessionIdString (22-char base64url)
+PASS valid   assetFile 'placeholder-torus.glb'
+PASS valid   assetFile 'ring_01.v2.glb'
+PASS valid   assetFile 'console.glb'
+PASS valid   assetFile 'CON1.glb'
+PASS valid   assetFile 'a.glb'
+--- OpenAPI components: deliberately invalid
+PASS reject  CreateSessionRequest containing debugCapture -> Additional properties are not allowed ('debugCapture' was unexpected)
+PASS reject  CreateSessionRequest without noticeVersion -> 'noticeVersion' is a required property
+PASS reject  CreateSessionRequest noticeVersion with markup -> '<b>v1</b>' does not match '^[A-Za-z0-9._-]{1,32}$'
+PASS reject  Session (GET) carrying sessionToken -> Unevaluated properties are not allowed ('sessionToken' was unexpected)
+PASS reject  Session carrying legacy streamToken -> Unevaluated properties are not allowed ('streamToken' was unexpected)
+PASS reject  Session without debugCapture -> 'debugCapture' is a required property
+PASS reject  Session without maxEndsAt -> 'maxEndsAt' is a required property
+PASS reject  SessionCreated without sessionToken -> 'sessionToken' is a required property
+PASS reject  SessionCreated with a short (128-bit) token -> 'short-token-22-chars-x' does not match '^[A-Za-z0-9_-]{43,128}$'
+PASS reject  Session with sessionId 's1' (pattern) -> 's1' does not match '^[A-Za-z0-9_-]{22,64}$'
+PASS reject  DeletionReceipt listing 'logs' -> 'logs' is not one of ['frames', 'landmarks', 'masks', 'meshes', 'body_shape', 'measurements', 'user_inputs', 'session_st
+PASS reject  DeletionReceipt without retained -> 'retained' is a required property
+PASS reject  DeletionReceipt without verified -> 'verified' is a required property
+PASS reject  DeletionReceipt reason 'timeout' -> 'timeout' is not one of ['user_ended', 'start_timeout', 'idle_timeout', 'max_duration', 'stream_lost', 'operator', 'serv
+PASS reject  DeletionReceipt retained 'logs' -> 'logs' is not one of ['frames', 'landmarks', 'masks', 'meshes', 'timings']
+PASS reject  DeletionReceipt with extra member -> Additional properties are not allowed ('userHeightCm' was unexpected)
+PASS reject  DeletionReceipt duplicate category -> ['frames', 'frames'] has non-unique elements
+PASS reject  Error echoing input (FastAPI-style 'input') -> Additional properties are not allowed ('input' was unexpected)
+PASS reject  SessionIdString '../x' -> '../x' does not match '^[A-Za-z0-9_-]{22,64}$'
+PASS reject  assetFile '..' -> '..' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(?:\
+PASS reject  assetFile '../logs.glb' -> '../logs.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][
+PASS reject  assetFile '.hidden.glb' -> '.hidden.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][
+PASS reject  assetFile 'a..glb' -> 'a..glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])
+PASS reject  assetFile 'a.glb.' -> 'a.glb.' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])
+PASS reject  assetFile 'CON' -> 'CON' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(?:
+PASS reject  assetFile 'CON.glb' -> 'CON.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile 'con.glb' -> 'con.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile 'nul.glb' -> 'nul.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile 'Aux.glb' -> 'Aux.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile 'PRN.v1.glb' -> 'PRN.v1.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0
+PASS reject  assetFile 'COM1.glb' -> 'COM1.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9
+PASS reject  assetFile 'lpt9.glb' -> 'lpt9.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9
+PASS reject  assetFile 'a.GLB' -> 'a.GLB' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(
+PASS reject  assetFile 'a.gltf' -> 'a.gltf' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])
+PASS reject  assetFile 'a b.glb' -> 'a b.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile '%2e%2e%2fa.glb' -> '%2e%2e%2fa.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][T
+PASS reject  assetFile 'a\b.glb' -> 'a\\b.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9
+PASS reject  assetFile 'a/b.glb' -> 'a/b.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9]
+PASS reject  assetFile '-x.glb' -> '-x.glb' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])
+PASS reject  assetFile 'xxxxxxxxxxxx...(134 chars)' -> 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS reject  assetFile '' -> '' does not match '^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(?:\\.
+--- OpenAPI structure
+PASS check   info.version is 0.3.0
+PASS check   no 'streamToken' anywhere in session-api
+PASS check   CreateSessionRequest has no debugCapture property
+PASS check   POST /sessions requestBody is required
+PASS check   GET /health documents 421 (Host)
+PASS check   GET /calibration documents 421 (Host)
+PASS check   POST /sessions 201 has Cache-Control no-store
+PASS check   POST /sessions 400 has Cache-Control no-store
+PASS check   POST /sessions 409 has Cache-Control no-store
+PASS check   POST /sessions 421 has Cache-Control no-store
+PASS check   POST /sessions documents 421 (Host)
+PASS check   GET /sessions/{sessionId} 200 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} 400 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId} requires sessionBearer
+PASS check   GET /sessions/{sessionId} documents 401
+PASS check   GET /sessions/{sessionId} documents 421 (Host)
+PASS check   DELETE /sessions/{sessionId} 200 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 400 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 401 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} 421 has Cache-Control no-store
+PASS check   DELETE /sessions/{sessionId} requires sessionBearer
+PASS check   DELETE /sessions/{sessionId} documents 401
+PASS check   DELETE /sessions/{sessionId} documents 421 (Host)
+PASS check   PUT /sessions/{sessionId}/selection 200 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 400 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 401 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection 421 has Cache-Control no-store
+PASS check   PUT /sessions/{sessionId}/selection requires sessionBearer
+PASS check   PUT /sessions/{sessionId}/selection documents 401
+PASS check   PUT /sessions/{sessionId}/selection documents 421 (Host)
+PASS check   GET /sessions/{sessionId}/measurements 200 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements 204 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements 400 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/measurements requires sessionBearer
+PASS check   GET /sessions/{sessionId}/measurements documents 401
+PASS check   GET /sessions/{sessionId}/measurements documents 421 (Host)
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 200 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 400 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 404 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} requires sessionBearer
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} documents 401
+PASS check   GET /sessions/{sessionId}/resources/{resourceId} documents 421 (Host)
+PASS check   GET /sessions/{sessionId}/stream 400 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream 401 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream 403 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream 409 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream 421 has Cache-Control no-store
+PASS check   GET /sessions/{sessionId}/stream requires streamSubprotocol
+PASS check   GET /sessions/{sessionId}/stream documents 401
+PASS check   GET /sessions/{sessionId}/stream documents 421 (Host)
+PASS check   GET /products documents 421 (Host)
+PASS check   GET /assets/{assetFile} documents 421 (Host)
+PASS check   sessionToken is returned only by POST /sessions 201
+PASS check   stream operation documents vtm.v1 and vtm.auth.
+PASS check   DeletionCategory has no 'logs' and has body_shape/user_inputs/session_state
+PASS check   EndReason enum equals stream-envelope sessionEndedPayload.reason enum
+PASS check   openapi external ref exists: ./measurements.schema.json
+PASS check   openapi external ref exists: ./product-asset.schema.json
+PASS check   openapi external ref exists: ./camera-calibration.schema.json
+TOTAL failures: 0
+exit=0

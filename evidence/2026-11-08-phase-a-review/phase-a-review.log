@@ -1,0 +1,60 @@
+PASS  deliverable exists: docs/architecture/overview.md
+PASS  deliverable exists: docs/architecture/threat-model.md
+PASS  deliverable exists: docs/architecture/privacy/data-inventory.md
+PASS  deliverable exists: docs/architecture/privacy/privacy-requirements.md
+PASS  deliverable exists: docs/architecture/privacy/ground-truth-consent-protocol.md
+PASS  deliverable exists: docs/architecture/phase-a-gate.md
+PASS  deliverable exists: docs/architecture/decisions/0001-runtime-placement.md
+PASS  deliverable exists: docs/architecture/decisions/0002-local-transport.md
+PASS  deliverable exists: docs/architecture/decisions/0003-stack-baseline.md
+PASS  deliverable exists: docs/architecture/decisions/0004-contract-conventions-v0-2.md
+PASS  deliverable exists: docs/architecture/decisions/0005-security-baseline.md
+PASS  deliverable exists: docs/architecture/decisions/0006-contract-changes-v0-3.md
+PASS  ADR 0001 status = Proposed (expect Proposed until gate)
+PASS  ADR 0001 listed in decisions index
+PASS  ADR 0002 status = Proposed (expect Proposed until gate)
+PASS  ADR 0002 listed in decisions index
+PASS  ADR 0003 status = Proposed (expect Proposed until gate)
+PASS  ADR 0003 listed in decisions index
+PASS  ADR 0004 status = Proposed (expect Proposed until gate)
+PASS  ADR 0004 listed in decisions index
+PASS  ADR 0005 status = Proposed (expect Proposed until gate)
+PASS  ADR 0005 listed in decisions index
+PASS  ADR 0006 status = Proposed (expect Proposed until gate)
+PASS  ADR 0006 listed in decisions index
+PASS  schema valid 2020-12: body-model.schema.json (0.2.0)
+PASS  contractVersion const matches $id: body-model.schema.json
+PASS  schema valid 2020-12: camera-calibration.schema.json (0.1.0)
+PASS  contractVersion const matches $id: camera-calibration.schema.json
+PASS  schema valid 2020-12: fit-state.schema.json (0.2.0)
+PASS  contractVersion const matches $id: fit-state.schema.json
+PASS  schema valid 2020-12: measurements.schema.json (0.2.0)
+PASS  contractVersion const matches $id: measurements.schema.json
+PASS  schema valid 2020-12: perception-frame.schema.json (0.2.0)
+PASS  contractVersion const matches $id: perception-frame.schema.json
+PASS  schema valid 2020-12: product-asset.schema.json (0.3.0)
+PASS  contractVersion const matches $id: product-asset.schema.json
+PASS  schema valid 2020-12: stream-envelope.schema.json (0.2.0)
+PASS  contractVersion const matches $id: stream-envelope.schema.json
+PASS  session-api parses, openapi 3.1.0, version 0.3.0
+PASS  CreateSessionRequest has no debugCapture (SEC-06 / PRIV-29)
+PASS  CreateSessionRequest requires noticeVersion (PRIV-12)
+PASS  Session debugCapture is read-only (defined in component(s) ['SessionCommon'])
+PASS  DeletionReceipt categories exclude 'logs' (PRIV-21)
+PASS  DeletionReceipt has 'retained'
+PASS  DeletionReceipt has 'verified'
+PASS  session-api uses sessionToken, no streamToken
+PASS  bearer security scheme declared (SEC-05)
+PASS  Cache-Control no-store documented (PRIV-25)
+PASS  product-asset format GLB only (const=glb, enum=None)
+PASS  stream-envelope has start_timeout and stream_lost reasons
+PASS  stream-envelope at 0.2.0
+INFO  privacy docs still mention 'streamToken' 5x (contract now 'sessionToken'; ADR-0006 C1)
+INFO  privacy-requirements still expects 404 after purge; contract returns 401 (ADR-0006 C3, gate item G25)
+INFO  data-inventory does not list DS15 (screen contents) added by the merge
+PASS  SEC-01..37 all present (37 distinct)
+PASS  PRIV-01..37 all present (37 distinct)
+PASS  no CR bytes in authored files ([])
+
+SUMMARY: 0 FAIL, 3 INFO
+review exit=0

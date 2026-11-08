@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:product-asset:0.3.0",
+  "title": "ProductAsset",
+  "description": "v0.3.0 (pre-1.0; PROPOSED in ADR-0006, security baseline ADR-0005 SEC-09/SEC-11/SEC-21; awaiting the Phase A exit gate). Catalogue entry for a digitised clothing or jewellery product, including physical dimensions, the GLB asset, fitting anchors and full provenance. Produced offline by the product pipeline; not customer data (but source images may be commercially confidential). Asset space follows glTF: right-handed, metres, +y up, front of the product faces +z.",
+  "type": "object",
+  "required": ["contractVersion", "productId", "sku", "category", "name", "dimensions", "asset", "provenance", "approval"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": "0.3.0" },
+    "productId": { "type": "string", "minLength": 1 },
+    "sku": { "type": "string" },
+    "category": {
+      "enum": ["top", "dress", "outerwear", "bottom", "necklace", "earring", "ring", "bracelet", "watch", "other"]
+    },
+    "name": { "type": "string" },
+    "sizes": {
+      "type": "array",
+      "description": "Garment size chart, used by size selection in the fitting stage. Units: cm. Keys used for size selection should be Measurements names (e.g. chest_girth, waist_girth) and describe the BODY the size is meant for, not garment flat measurements.",
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "chartCm": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["boundingBoxM", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "boundingBoxM": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 3, "description": "[x, y, z] metres, after scaling." },
+        "source": { "enum": ["catalogue", "measured", "estimated"] },
+        "toleranceRelative": { "type": "number", "minimum": 0 }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["uri", "format", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "uri": { "type": "string", "maxLength": 136, "pattern": "^/assets/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(?:\\.|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*\\.glb$", "description": "Same-origin URL path served by the mirror service from the local catalogue (GET /assets/{assetFile}); the file-name part uses the same pattern as the Session API assetFile parameter (SEC-09): dot-separated segments of [A-Za-z0-9_-] starting with a letter or digit, ending in lower-case .glb; no '..', no leading or trailing dot, no Windows device names. Never an external URL, so rendering cannot trigger network egress." },
+        "format": { "const": "glb", "description": "Binary glTF only, with embedded buffers and images and no external URIs (SEC-11, SEC-21). Separate .gltf files were removed in 0.3.0 because their external buffer/image URIs could point outside the assets folder or off the machine. The offline approval gate (Khronos glTF Validator plus project checks) enforces what the schema cannot see inside the file." },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "triangleCount": { "type": "integer", "minimum": 0 },
+        "textureMaxSize": { "type": "integer", "minimum": 0 },
+        "upAxis": { "const": "+y" },
+        "units": { "const": "m" },
+        "placeholder": { "type": "boolean", "description": "True for mock/primitive assets used by the walking skeleton." }
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "description": "Attachment points used by fitting, e.g. 'clasp', 'pendant', 'ring_centre', 'collar', 'shoulder_left'. Positions are metres in asset space (glTF axes).",
+      "items": {
+        "type": "object",
+        "required": ["name", "position"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "bodyTarget": { "type": "string", "description": "BodyModel joint or PerceptionFrame landmark name this anchor binds to (anatomical left/right)." }
+        }
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "massKg": { "type": "number", "minimum": 0 },
+        "material": { "type": "string", "description": "e.g. 'cotton_jersey', 'gold_chain'." },
+        "stiffness": { "type": "number", "minimum": 0 },
+        "simulate": { "enum": ["none", "rigid", "chain", "cloth"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["sourceImages", "imageRights", "method", "processingSteps"],
+      "additionalProperties": false,
+      "properties": {
+        "sourceImages": { "type": "array", "items": { "type": "string" } },
+        "imageRights": { "type": "string", "description": "Owner and licence/permission for the source images." },
+        "method": { "enum": ["triposr", "photogrammetry", "artist_authored", "template", "other_generator", "placeholder"] },
+        "generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "version": { "type": "string" },
+            "weightsSha256": { "type": "string" },
+            "licence": { "type": "string" }
+          }
+        },
+        "processingSteps": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["draft", "approved", "rejected"] },
+        "approvedBy": { "type": "string" },
+        "approvedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:camera-calibration:0.1.0",
+  "title": "CameraCalibration",
+  "description": "v0.1.0 (new in Phase A task A-2). Intrinsics and mounting of the mirror camera for ONE capture resolution, produced offline by the calibration tool (ADR-0001) and served read-only by the mirror service (GET /calibration). Consumed by Body Reconstruction (2D-to-3D lifting, scale recovery) and the XR renderer (projection matrix). Not customer data: calibration images must not contain customers and are not referenced here. No device serial numbers. Changing the camera, lens, mount or resolution invalidates the calibration. Intrinsics are in pixels of the unmirrored capture frame; extrinsics use the canonical camera frame (right-handed, metres, x right, y down, z forward).",
+  "type": "object",
+  "required": ["contractVersion", "calibrationId", "status", "image", "intrinsics", "createdAt"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": "0.1.0" },
+    "calibrationId": { "type": "string", "minLength": 1, "description": "Referenced as calibrationId by PerceptionFrame, BodyModel and Measurements." },
+    "status": {
+      "enum": ["calibrated", "nominal_estimate"],
+      "description": "'nominal_estimate' = intrinsics derived from a nominal FOV, not measured; every evidence report using it must say so."
+    },
+    "cameraLabel": { "type": "string", "description": "Human-readable model name, e.g. 'HP Wide Vision HD Camera'. No serial numbers." },
+    "image": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "intrinsics": {
+      "type": "object",
+      "required": ["fx", "fy", "cx", "cy"],
+      "additionalProperties": false,
+      "properties": {
+        "fx": { "type": "number", "exclusiveMinimum": 0 },
+        "fy": { "type": "number", "exclusiveMinimum": 0 },
+        "cx": { "type": "number" },
+        "cy": { "type": "number" },
+        "nominalHorizontalFovDeg": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180, "description": "Only for status 'nominal_estimate': the FOV the intrinsics were derived from." }
+      }
+    },
+    "distortion": {
+      "type": "object",
+      "required": ["model", "coefficients"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "enum": ["none", "opencv_plumb_bob", "opencv_rational", "opencv_fisheye"], "description": "plumb_bob = [k1, k2, p1, p2, k3]." },
+        "coefficients": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "reprojectionErrorPx": { "type": ["number", "null"], "minimum": 0, "description": "RMS reprojection error of the calibration fit; null for nominal estimates." },
+    "method": { "enum": ["checkerboard", "charuco", "nominal_fov", "other"] },
+    "mounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Physical mounting, used for metric scale recovery. Measured by the operator; each field optional.",
+      "properties": {
+        "heightAboveFloorM": { "type": "number", "minimum": 0 },
+        "heightUncertaintyM": { "type": "number", "minimum": 0 },
+        "pitchDeg": { "type": "number", "description": "Rotation about camera x; positive = camera tilted down." },
+        "rollDeg": { "type": "number" },
+        "floorPlane": {
+          "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4,
+          "description": "[a, b, c, d] with a*x + b*y + c*z + d = 0 in the camera frame, (a, b, c) unit normal pointing up (towards -y)."
+        }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "toolVersion": { "type": "string", "description": "Calibration tool id/version." }
+  }
+}

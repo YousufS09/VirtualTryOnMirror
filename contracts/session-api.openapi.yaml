@@ -1,0 +1,883 @@
+openapi: 3.1.0
+info:
+  title: Virtual Try-On Mirror — Local Session API
+  version: 0.5.0
+  description: |-
+    v0.5.0 (pre-1.0; ADR-0008 "No storage of people's data", Accepted
+    2026-11-08 by human decision; breaking change from 0.4.0: Session /
+    SessionCreated no longer have debugCapture, and the RetainedCategory alias
+    and DeletionReceipt.retained are gone, because debug capture no longer
+    exists). v0.4.0 was ADR-0007 "Session lifecycle and stream v0.4", Accepted
+    2026-11-08 at the Phase A gate, item G34; it builds on ADR-0005 and
+    ADR-0006. People's data is temporary and session-only: the service never
+    writes it to disk, logs or any store, and no feature exists that saves
+    images or other data of people (PRIV-29, SEC-06).
+    Local-only API between the browser frontend and the local Python mirror
+    service on the mirror machine. The service binds to 127.0.0.1 only and
+    serves the frontend build from the same origin; it never sends CORS headers
+    (ADR-0002, ADR-0005 SEC-01..SEC-04). Customer-derived data never leaves the
+    machine. Control plane = this HTTP/JSON API; per-frame data = the WebSocket
+    at /sessions/{sessionId}/stream using the binary envelope in
+    stream-envelope.schema.json (0.4.0). Shared definitions (session id, state,
+    end reason, deletion receipt, error codes) live in
+    session-common.schema.json (0.2.0). Large payloads are passed by reference
+    (msg:/res:/mem: handles, see contracts/README.md). At most ONE session is
+    active at a time.
+
+    REQUEST CHECK ORDER (normative, BA-06; identical for HTTP and the WebSocket
+    upgrade, implemented as one pure ASGI middleware before any route code).
+    The first failing check decides the answer:
+      1. Host is exactly 127.0.0.1:<port> (exactly one Host header; an
+         absolute-form request target is rejected; localhost is not served)
+         -> 421 host_rejected.
+      2. Origin = http://127.0.0.1:<port> on WS upgrades and every non-GET
+         request, and Sec-Fetch-Site = same-origin when present on those
+         requests -> 403 origin_rejected (on every route; was 400 in 0.3.0).
+      3. Route and method exist -> 404 not_found / 405 method_not_allowed.
+      4. Session token (Authorization: Bearer, or the vtm.auth.* subprotocol
+         entry) for /sessions/{sessionId}/**. A malformed sessionId also gives
+         401, not 400 -> 401 unauthorized.
+      5. Body size <= 16 KiB on every route, checked against Content-Length and
+         while streaming the body -> 413 body_too_large.
+      6. Content-Type when a body is present: media type application/json,
+         parameters (e.g. charset=utf-8) ignored. A request without a body
+         (every GET, a body-less DELETE) needs none -> 415
+         unsupported_media_type.
+      7. Body and parameter validation -> 400 invalid_request (or a more
+         specific 400 code such as invalid_notice_version).
+      8. State conflicts (second session, second stream) -> 409.
+      9. Service not ready (models still loading) -> 503 service_starting with
+         Retry-After.
+    Unhandled exceptions -> 500 internal_error. Every operation also documents
+    a "default" response (Error body, Cache-Control no-store), so 404, 405 and
+    500 answers keep the contract's body and headers.
+
+    Session authentication (SEC-05): POST /sessions returns a sessionToken
+    exactly once. Every /sessions/{sessionId}/** request must carry it as
+    "Authorization: Bearer <sessionToken>"; the stream upgrade carries it as a
+    WebSocket subprotocol (see openStream). A request without a token that is
+    valid for a live session with that sessionId gets 401. Unknown, ended and
+    purged sessions are not distinguished from a wrong token, so the API is not
+    an oracle for which sessionIds exist (ADR-0006 resolution C3).
+
+    Session end (ADR-0007, BA-02/BA-03/BA-04): the service owns every end timer
+    (R1..R6). The browser reports touches and prompt answers in stream
+    heartbeats and learns state changes from the stream message session_state.
+    Every end trigger runs ONE purge that builds exactly ONE DeletionReceipt;
+    it is returned by DELETE and sent in the stream message session_ended.
+    While a purge runs, the token is refused (401) on every route except
+    DELETE, which waits for that purge and returns its receipt. The browser
+    treats ANY 401 from a /sessions/** route, and any stream close, as "the
+    session has ended" and clears its own state (PRIV-20).
+
+    Caching (SEC-10, PRIV-25): every response under /sessions/** (including
+    POST /sessions and error responses) carries Cache-Control: no-store. Error
+    responses on the other routes carry it too.
+
+    Errors (SEC-08, PRIV-27): the Error body carries a code from the closed list
+    session-common ErrorCode, its fixed text and an optional field path only. It
+    never echoes request input (no "input" member, no values from the request,
+    no stack traces). Interactive docs (/docs, /redoc, /openapi.json) are not
+    served in store mode.
+
+    Retention values quoted below are those of
+    docs/architecture/privacy/privacy-requirements.md PRIV-17 (R1..R11),
+    approved at the Phase A gate (G22, 2026-11-08).
+servers:
+  - url: http://127.0.0.1:8765
+    description: Local mirror service (loopback only; port configurable, default proposed in ADR-0002)
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Service liveness, readiness, per-stage status, contract versions and live/fixture/mock labelling
+      description: >-
+        Public (no token). The frontend reads it before enabling Start: Start
+        stays disabled while status is "starting", and the frontend compares
+        the major.minor of every contract it uses with "contracts" BEFORE
+        POST /sessions, so a version mismatch never creates a session (BA-07).
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /calibration:
+    get:
+      operationId: getCalibration
+      summary: Active camera calibration (see contracts/camera-calibration.schema.json)
+      description: >-
+        Returns the calibration for the capture resolution the frontend reports.
+        404 means none is configured; the frontend must then use nominal
+        intrinsics and label the session "uncalibrated". Not customer data, so
+        no session token is needed.
+      security: []
+      parameters:
+        - name: width
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: height
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "./camera-calibration.schema.json"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /sessions:
+    post:
+      operationId: createSession
+      summary: Start a try-on session (explicit user action after the notice; no session = no backend processing)
+      description: >-
+        Sent only from the user's tap on Start after the first-layer notice is
+        on screen (PRIV-10, PRIV-12). The request must name the noticeVersion
+        the user saw; a missing or unknown version is rejected with 400. Any
+        member other than noticeVersion and userHeightCm (including the old
+        debugCapture, which no longer exists anywhere, ADR-0008) is rejected
+        with 400 (additionalProperties false); no request can make the service
+        save data of people (SEC-06, PRIV-29).
+        The 201 response is the ONLY response that contains the sessionToken.
+        The new session is "created"; it must receive an accepted stream hello
+        within 30 s or it is purged with reason start_timeout (R1).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSessionRequest"
+      responses:
+        "201":
+          description: Session created. The body contains the sessionToken (returned once, never again).
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionCreated"
+        "400":
+          $ref: "#/components/responses/SessionBadRequest"
+        "403":
+          $ref: "#/components/responses/OriginRejected"
+        "409":
+          description: >-
+            Another session is already active (single active session per
+            mirror; code session_already_active). Retry-After gives the seconds
+            until the earliest deadline of that session (for example R1 or R6
+            after a page reload), so the frontend can retry (BA-22).
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          $ref: "#/components/responses/BodyTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        "503":
+          $ref: "#/components/responses/ServiceStarting"
+        default:
+          $ref: "#/components/responses/Default"
+  /sessions/{sessionId}:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+    get:
+      operationId: getSession
+      summary: Get session state (never includes the sessionToken)
+      description: >-
+        Returns state, expiresAt and maxEndsAt. The stream message
+        session_state carries the same information as it changes, so polling
+        is not needed while the stream is open. A 401 means the session has
+        ended (or never existed); the browser then clears its state.
+      security:
+        - sessionBearer: []
+      responses:
+        "200":
+          description: OK
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+    delete:
+      operationId: endSession
+      summary: End the session (user End) and delete all customer-derived data the service holds for it
+      description: >-
+        The user's End. The request has no body, or the body
+        {"reason": "user_ended"}; a client can never claim a timeout or any
+        other reason (any other value -> 400). Runs the single purge path
+        (PRIV-18, ADR-0007): marks the session ending and refuses its token on
+        every other route (401); stops accepting frames; advances the session
+        generation so late worker results are discarded; deletes frames in
+        flight, perception and body history, aggregates, body shape
+        parameters, res: resources, measurements, userHeightCm, selection,
+        overrides and reported interaction facts, in this process and in the
+        warm-loop child process; waits up to 800 ms for in-flight work to
+        drain; counts what is left; builds the one receipt of this purge; sends
+        session_ended (carrying that receipt) on the stream if it is open and
+        closes it; and returns the same receipt. Purge completes within 1 s of
+        the trigger (R10). RACE: if another trigger (a timer, the operator,
+        shutdown) has already started the purge when this DELETE arrives with
+        the session's token, the DELETE waits for that purge (<= R10) and
+        returns 200 with THAT purge's receipt, whose reason is the real one
+        (for example idle_timeout). After the purge has completed, the token
+        is dead: a repeated DELETE (e.g. a retry after a lost response) and any
+        request for the session or its resources get 401, which the browser
+        treats as "already ended" and clears. The receipt covers the
+        mirror-service process tree only (PRIV-21); the frontend clears its own
+        state independently within 1 s (PRIV-20, R11) and never waits for the
+        receipt to do so.
+      security:
+        - sessionBearer: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EndSessionRequest"
+      responses:
+        "200":
+          description: Session ended and the service's copy of the data deleted; the body is the one receipt of the purge
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletionReceipt"
+        "400":
+          $ref: "#/components/responses/SessionBadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/OriginRejected"
+        "413":
+          $ref: "#/components/responses/BodyTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /sessions/{sessionId}/selection:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+    put:
+      operationId: setSelection
+      summary: Select the products to try on
+      security:
+        - sessionBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Selection"
+      responses:
+        "200":
+          description: Selection applied
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "400":
+          $ref: "#/components/responses/SessionBadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/OriginRejected"
+        "413":
+          $ref: "#/components/responses/BodyTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /sessions/{sessionId}/measurements:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+    get:
+      operationId: getMeasurements
+      summary: Latest measurement estimates (see contracts/measurements.schema.json)
+      security:
+        - sessionBearer: []
+      responses:
+        "200":
+          description: OK
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+          content:
+            application/json:
+              schema:
+                $ref: "./measurements.schema.json"
+        "204":
+          description: No estimate available yet (e.g. still in the calibrating state)
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /sessions/{sessionId}/resources/{resourceId}:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+      - name: resourceId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[A-Za-z0-9._-]{1,128}$"
+    get:
+      operationId: getSessionResource
+      summary: Fetch a by-reference payload ('res:<resourceId>'), e.g. a body mesh
+      description: >-
+        Session-scoped, held in mirror-service memory only, deleted with the
+        session. Responses carry Cache-Control no-store so the browser HTTP
+        cache never holds customer-derived data. Rules (BA-16): a resourceId is
+        immutable (a new version of a resource gets a new id); the service
+        keeps at most the current and the previous version per resource kind
+        (bounded, PRIV-19); fetching an evicted id gives 404, and the browser
+        then waits for the next body_model that references the current id. The
+        Content-Type is fixed per resource kind and stated in the description
+        of the contract field that references it (e.g. body-model mesh.ref).
+      security:
+        - sessionBearer: []
+      responses:
+        "200":
+          description: Raw bytes; layout described by the referencing contract field
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                contentMediaType: application/octet-stream
+            model/gltf-binary:
+              schema:
+                type: string
+                contentMediaType: model/gltf-binary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/SessionNotFound"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /sessions/{sessionId}/stream:
+    parameters:
+      - $ref: "#/components/parameters/SessionId"
+    get:
+      operationId: openStream
+      summary: Per-frame WebSocket stream (protocol in ADR-0002 and ADR-0007, messages in stream-envelope.schema.json 0.4.0)
+      description: >-
+        WebSocket upgrade, checked in the normative order of info.description
+        (421, 403, 404, 401, 409). Browsers cannot set an Authorization header
+        on a WebSocket, so the client authenticates with subprotocols (SEC-05):
+        it offers exactly two entries in Sec-WebSocket-Protocol, "vtm.v1" and
+        "vtm.auth.<sessionToken>" (JS: new WebSocket(url, ["vtm.v1",
+        "vtm.auth." + token])). The service accepts the entries in any order,
+        rejects anything other than exactly one "vtm.v1" and exactly one
+        "vtm.auth.*" entry (401), compares the token in constant time and
+        replies with Sec-WebSocket-Protocol: vtm.v1. It NEVER echoes the
+        vtm.auth entry, and it must select vtm.v1, because Chromium fails the
+        connection when it offered subprotocols and the server selects none.
+        "vtm.v1" names the binary framing; it does not change with envelope
+        minor versions. The token never appears in the URL. One stream per
+        session (a second upgrade while one is open gets 409); while the
+        session is still "created" (no accepted hello yet), a new upgrade is
+        allowed after a close. permessage-deflate is not negotiated. A refused
+        upgrade answers with the status and no-store; the Error body is
+        optional, because it needs the ASGI WebSocket denial-response
+        extension, and because the browser WebSocket API never exposes it (the
+        page sees close 1006 and checks GET /sessions/{sessionId}). After the
+        upgrade the frontend must send hello within 2 s (else close 4408; the
+        session stays "created" until R1). The service answers hello_ack and
+        session_state. Then both sides send a heartbeat at least every 1 s;
+        the client sends frame messages subject to maxInFlight; the service
+        sends perception_frame, body_model, frame_dropped, stage_status,
+        measurements_updated, session_state, error and session_ended. Message
+        size, framing, alignment, sequencing and close codes are in
+        stream-envelope.schema.json (SEC-07). R6: after hello_ack, if the
+        stream closes or no message of any type arrives from the client for
+        3 s, the service purges the session with reason stream_lost within 1 s
+        (R10); there is no resume in the PoC.
+      security:
+        - streamSubprotocol: []
+      responses:
+        "101":
+          description: Switching protocols (WebSocket); the reply selects subprotocol vtm.v1
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/OriginRejected"
+        "409":
+          description: A stream is already open for this session (code stream_already_open)
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /products:
+    get:
+      operationId: listProducts
+      summary: List approved catalogue products (see contracts/product-asset.schema.json)
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "./product-asset.schema.json"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+  /assets/{assetFile}:
+    parameters:
+      - name: assetFile
+        in: path
+        required: true
+        description: >-
+          File name of an approved catalogue GLB (SEC-09). The service looks the
+          name up in the approved catalogue entries (allowlist lookup, never a
+          path join), checks the resolved path is inside the assets directory
+          and verifies the SHA-256 before serving. The pattern allows one or
+          more dot-separated segments of [A-Za-z0-9_-], starting with a letter
+          or digit and ending in lower-case ".glb"; it rejects "..", a leading
+          dot, trailing dots, and Windows device names (CON, PRN, AUX, NUL,
+          COM0-9, LPT0-9, any case, with or without an extension).
+        schema:
+          type: string
+          maxLength: 128
+          pattern: "^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])(?:\\.|$))[A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*\\.glb$"
+    get:
+      operationId: getAsset
+      summary: Serve an approved catalogue GLB referenced by ProductAsset.asset.uri (not customer data)
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            model/gltf-binary:
+              schema:
+                type: string
+                contentMediaType: model/gltf-binary
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "421":
+          $ref: "#/components/responses/HostRejected"
+        default:
+          $ref: "#/components/responses/Default"
+components:
+  securitySchemes:
+    sessionBearer:
+      type: http
+      scheme: bearer
+      description: >-
+        The sessionToken returned once by POST /sessions, sent as
+        "Authorization: Bearer <sessionToken>" on every /sessions/{sessionId}/**
+        HTTP request (SEC-05). Kept in browser memory only (never web storage,
+        never a cookie, never a URL). Dies with the session; refused by every
+        route except DELETE while a purge runs.
+    streamSubprotocol:
+      type: apiKey
+      in: header
+      name: Sec-WebSocket-Protocol
+      description: >-
+        WebSocket upgrade only. The header offers exactly "vtm.v1" and
+        "vtm.auth.<sessionToken>" (any order). The server selects "vtm.v1" in
+        its reply and never echoes the token (SEC-05).
+  parameters:
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      description: A value that does not match the pattern is answered 401 (check 4), not 400.
+      schema:
+        $ref: "#/components/schemas/SessionIdString"
+  headers:
+    NoStore:
+      description: Always "no-store" on every response under /sessions/** and on every error response (SEC-10, PRIV-25)
+      schema:
+        type: string
+        const: no-store
+    RetryAfter:
+      description: Seconds after which a retry may succeed (RFC 9110 delay-seconds form only)
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 900
+  responses:
+    Default:
+      description: >-
+        Any other error (e.g. 404 not_found for an unknown route, 405
+        method_not_allowed, 500 internal_error). Always the closed Error body
+        and Cache-Control no-store, never the framework's text/plain default.
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Unknown calibration or catalogue asset (not customer data)
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    SessionNotFound:
+      description: Unknown or evicted resource within an authenticated, live session
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    BadRequest:
+      description: >-
+        Request failed validation (check 7). Origin and Sec-Fetch-Site failures
+        are 403 since 0.4.0 and Content-Type failures 415. The body never
+        echoes request input.
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    SessionBadRequest:
+      description: >-
+        As BadRequest, for routes under /sessions/**. Includes a missing or
+        unknown noticeVersion and any unknown member on POST /sessions,
+        Selection bounds, and a DELETE body whose reason is not user_ended.
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    OriginRejected:
+      description: >-
+        Origin is not exactly http://127.0.0.1:<port>, or Sec-Fetch-Site is
+        present and not same-origin, on a WebSocket upgrade or a non-GET
+        request (check 2, SEC-04; code origin_rejected).
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: >-
+        No sessionToken, a malformed one or a malformed sessionId, or a token
+        that is not valid for a live session with this sessionId (unknown,
+        ending, ended and purged sessions get the same answer, except that a
+        DELETE during a purge waits for its receipt). Includes
+        WWW-Authenticate: Bearer on HTTP routes. The browser treats any 401
+        under /sessions/** as "session ended" and clears (PRIV-20).
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    BodyTooLarge:
+      description: Request body larger than 16 KiB (check 5, BA-13; code body_too_large)
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    UnsupportedMediaType:
+      description: A body is present and its media type is not application/json (check 6; code unsupported_media_type)
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ServiceStarting:
+      description: Models are still loading (check 9; code service_starting). The launcher should open the kiosk browser only after the service reports ready (BA-22)
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+        Retry-After:
+          $ref: "#/components/headers/RetryAfter"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    HostRejected:
+      description: >-
+        Misdirected request: the Host header is not exactly 127.0.0.1:<port>
+        (DNS-rebinding defence, SEC-03; code host_rejected). Also used for a
+        missing or duplicated Host header and an absolute-form request target.
+        Carries Cache-Control no-store on every route.
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/NoStore"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    SessionIdString:
+      $ref: "./session-common.schema.json#/$defs/SessionIdString"
+    SessionState:
+      $ref: "./session-common.schema.json#/$defs/SessionState"
+    EndReason:
+      $ref: "./session-common.schema.json#/$defs/EndReason"
+    DeletionCategory:
+      $ref: "./session-common.schema.json#/$defs/DeletionCategory"
+    DeletionReceipt:
+      $ref: "./session-common.schema.json#/$defs/DeletionReceipt"
+    ErrorCode:
+      $ref: "./session-common.schema.json#/$defs/ErrorCode"
+    StageKind:
+      enum: [live, fixture, mock]
+      description: Exposes which stages are mocked or replaying fixtures.
+    Health:
+      type: object
+      required: [status, components, contracts]
+      properties:
+        status:
+          enum: [starting, ok, degraded, down]
+          description: >-
+            starting = models still loading; POST /sessions answers 503 and the
+            frontend keeps Start disabled (BA-22).
+        serviceVersion:
+          type: string
+        contracts:
+          type: object
+          description: >-
+            Contract name -> semver implemented by the service. The frontend
+            requires equal major.minor for every contract it uses before it
+            calls POST /sessions (BA-07).
+          additionalProperties:
+            type: string
+            pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        activeSession:
+          type: boolean
+          description: Whether a session is active. Never exposes session data, ids or tokens.
+        calibration:
+          enum: [calibrated, nominal_estimate, missing]
+        components:
+          type: object
+          description: Keyed by stage name (perception, body_reconstruction, measurement, ...).
+          additionalProperties:
+            type: object
+            required: [status, kind]
+            properties:
+              status:
+                enum: [ok, degraded, down]
+              kind:
+                $ref: "#/components/schemas/StageKind"
+              name:
+                type: string
+                description: Implementation id, e.g. MockPerceptionSource.
+    CreateSessionRequest:
+      type: object
+      required: [noticeVersion]
+      additionalProperties: false
+      description: >-
+        Unknown members fail validation (400). debugCapture was removed from
+        the request in 0.3.0 and from the API entirely in 0.5.0 (ADR-0008,
+        SEC-06, PRIV-29); a request that still contains it gets 400.
+      properties:
+        noticeVersion:
+          type: string
+          pattern: "^[A-Za-z0-9._-]{1,32}$"
+          description: >-
+            Version id of the first-layer notice that was on screen when the
+            user tapped Start (PRIV-12). The service accepts only versions it
+            knows (the versioned, human-approved notice texts) and logs the
+            value in the session-created event.
+        userHeightCm:
+          type: [number, "null"]
+          minimum: 0
+          description: >-
+            Optional user-provided height for scale recovery (customer-derived).
+            Never logged and never echoed in errors (PRIV-27).
+    EndSessionRequest:
+      type: object
+      required: [reason]
+      additionalProperties: false
+      description: >-
+        Optional body of DELETE /sessions/{sessionId}. The only reason a client
+        may send is user_ended, so a DELETE never claims a timeout or any
+        other reason (BA-02). A body-less DELETE means the same.
+      properties:
+        reason:
+          const: user_ended
+    SessionCommon:
+      type: object
+      required: [sessionId, state, createdAt, expiresAt, maxEndsAt]
+      description: >-
+        Fields shared by Session and SessionCreated. Not used on its own. The
+        read-only debugCapture flag was removed in 0.5.0 (ADR-0008): debug
+        capture does not exist, so a Session containing it is invalid.
+      properties:
+        sessionId:
+          $ref: "#/components/schemas/SessionIdString"
+        state:
+          $ref: "#/components/schemas/SessionState"
+        createdAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+          description: >-
+            Earliest end deadline currently running; data is purged within 1 s
+            when it is reached (R10). Computed and owned by the service
+            (ADR-0007). PRIV-17 values: in state created, createdAt + 30 s
+            unless an accepted stream hello arrives (R1, start_timeout);
+            afterwards the earliest of: 30 s with no primary person, including
+            while no frames arrive (R2); 180 s with no touch interaction
+            reported in client heartbeats plus a 20 s "Still trying on?" prompt
+            (R3); primary track lost 10 s plus a 20 s "Continue your session?"
+            prompt (R4). Refreshed by reported interaction and by a Continue
+            answer; never later than maxEndsAt. Changes are pushed in the
+            stream message session_state.
+        maxEndsAt:
+          type: string
+          format: date-time
+          description: >-
+            Absolute maximum end regardless of activity: createdAt + 15 min,
+            with a warning at 14 min sent as session_state pending
+            max_duration_warning (R5, max_duration). Never extended; a new
+            session needs a new Start.
+        selection:
+          $ref: "#/components/schemas/Selection"
+    Session:
+      description: Session state as returned by GET and PUT. Never contains the sessionToken.
+      allOf:
+        - $ref: "#/components/schemas/SessionCommon"
+      unevaluatedProperties: false
+    SessionCreated:
+      description: Response of POST /sessions only. The only place the sessionToken ever appears.
+      allOf:
+        - $ref: "#/components/schemas/SessionCommon"
+      required: [sessionToken]
+      properties:
+        sessionToken:
+          type: string
+          pattern: "^[A-Za-z0-9_-]{43,128}$"
+          description: >-
+            At least 256 bits from a CSPRNG, base64url (e.g. Python
+            secrets.token_urlsafe(32) = 43 characters). Returned once. Never
+            logged, never in a URL, never in a GET response (SEC-05, SEC-17,
+            PRIV-27). Invalid after the purge.
+      unevaluatedProperties: false
+    Selection:
+      type: object
+      required: [productIds]
+      additionalProperties: false
+      description: Bounded (BA-13) so an unauthenticated or buggy client cannot make the service hold unbounded input.
+      properties:
+        productIds:
+          type: array
+          maxItems: 10
+          uniqueItems: true
+          items:
+            type: string
+            pattern: "^[A-Za-z0-9._-]{1,64}$"
+        sizeOverrides:
+          type: object
+          description: productId -> size label chosen by the user (customer-derived, never logged).
+          maxProperties: 10
+          propertyNames:
+            pattern: "^[A-Za-z0-9._-]{1,64}$"
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 16
+            pattern: "^[A-Za-z0-9 ./+-]{1,16}$"
+    Error:
+      type: object
+      required: [code, message]
+      additionalProperties: false
+      description: >-
+        Never echoes request input (no "input" member; framework default
+        validation handlers that return input must be replaced), never contains
+        customer-derived values, tokens or stack traces (SEC-08, PRIV-27). The
+        code list is shared with the stream error payload (session-common
+        ErrorCode).
+      properties:
+        code:
+          $ref: "#/components/schemas/ErrorCode"
+        message:
+          $ref: "./session-common.schema.json#/$defs/ErrorMessage"
+        field:
+          type: string
+          maxLength: 128
+          description: Optional path of the failing request field (e.g. "noticeVersion"); never its value.

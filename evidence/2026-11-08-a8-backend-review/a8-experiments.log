@@ -1,0 +1,62 @@
+python 3.11.4 | Windows-10-10.0.26300-SP0 | jsonschema 4.21.1
+cpu_count 12 | switchinterval_s 0.005
+
+=== 1. Schema gap probes (claim -> observed)
+EXPECTED   accepted: hello_ack WITHOUT processWidth/processHeight (SEC-07 limit 5 then undefined)
+EXPECTED   accepted: hello with contracts = {} (no required contract keys)
+EXPECTED   accepted: hello maxInFlight = 4 (ADR-0002 says max 2)
+EXPECTED   accepted: envelope sessionId 's1' (SessionIdString would reject)
+EXPECTED   rejected: SessionIdString rejects 's1'  ['s1' does not match '^[A-Za-z0-9_-]{22,64}$']
+EXPECTED   accepted: stream error payload with free-form code and value-echoing message
+EXPECTED   rejected: HTTP Error with the same free-form code  ['Bad Thing!' does not match '^[a-z][a-z0-9_]{0,63}$']
+EXPECTED   accepted: frame blob with shape [0,0,4] and byteLength 0
+EXPECTED   accepted: frame payload width 320 but blob shape width 640 (cross-field, C-0 only)
+EXPECTED   rejected: message type 'heartbeat' (no liveness message exists)  ['heartbeat' is not one of ['hello', 'hello_ack', 'frame', 'frame_dropped', 'perception_fra]
+EXPECTED   rejected: message type 'session_state' (no state-change message exists)  ['session_state' is not one of ['hello', 'hello_ack', 'frame', 'frame_dropped', 'perception]
+EXPECTED   rejected: session_ended carrying receipt fields (verified/categories)  [Additional properties are not allowed ('verified' was unexpected)]
+EXPECTED   accepted: float32 mask blob at byteOffset 3 (no alignment rule; JS Float32Array view would throw)
+EXPECTED   accepted: Selection with 10000 productIds (no bounds)
+UNEXPECTED count: 0
+
+=== 2. Per-message cost (Python side, single thread, best of 5 repeats)
+frame example valid against stream-envelope 0.2.0: True
+perception_frame example valid against stream-envelope 0.2.0: True
+body_model example valid against stream-envelope 0.2.0: True
+header sizes (compact JSON): frame 328 B, perception_frame 17260 B, body_model 3483 B
+frame message total 921936 B; blob section starts at byte 336 (mod 4 = 0, mod 8 = 0)
+frame: magic+length check, json.loads header, bounds check, zero-copy view       5.1 us
+frame: bytes(view) copy of 921600 B pixel blob (memcpy baseline)              47.4 us
+perception_frame: json.dumps envelope (compact)                              308.4 us
+body_model: json.dumps envelope (compact)                                     64.8 us
+perception_frame: json.loads envelope                                        185.8 us
+jsonschema: validate frame envelope (pre-built validator)                    345.5 us
+jsonschema: validate perception_frame envelope (pre-built validator)        6538.5 us
+jsonschema: validate body_model envelope (pre-built validator)              1757.1 us
+padding check: header padded with 0 spaces -> blob section at byte 336 (mod 8 = 0); json.loads(padded) == json.loads(unpadded): True
+
+=== 3. RFC 6455 client->server unmasking of one 921600 B frame in pure Python
+per-byte generator loop:     73.6 ms
+big-int XOR trick:            2.5 ms   (results equal: True)
+(a C implementation such as the websockets 'speedups' extension is expected to be far below 1 ms; NOT TESTED here, not installed)
+
+=== 4. Clocks and asyncio on this machine
+clock monotonic    implementation=GetTickCount64()             resolution=0.015625000 s
+clock perf_counter implementation=QueryPerformanceCounter()    resolution=0.000000100 s
+clock time         implementation=GetSystemTimeAsFileTime()    resolution=0.015625000 s
+observed time.monotonic() step: min 15.000 ms, median 16.000 ms (20 steps)
+idle                                   loop=ProactorEventLoop    sleep(2ms) lateness p50  13.64 p95  14.20 max  14.72 ms | thread->loop handoff p50  0.071 p95  0.122 max   0.16 ms
+background thread: pure-Python loop    loop=ProactorEventLoop    sleep(2ms) lateness p50  29.34 p95  30.24 max  45.52 ms | thread->loop handoff p50 15.629 p95 50.654 max  79.14 ms
+background thread: hashlib (GIL released) loop=ProactorEventLoop    sleep(2ms) lateness p50  13.74 p95  14.16 max  14.48 ms | thread->loop handoff p50  0.071 p95  0.121 max   0.14 ms
+
+=== 5. SIMULATION (model only): maxInFlight vs rate and capture->result latency
+model: camera ticks at 1000/fps ms; client reads back (4 ms, serial) and uploads (3 ms) only while unanswered < M;
+service: one perception worker, N(50, 5) ms clipped >= 30; one waiting slot, newest wins (older -> stale); downlink 3 ms.
+fps 30  maxInFlight 1   :  processed  14.3 Hz | capture->result-at-browser p50  60.0 ms p95  68.3 ms | stale drops  0.0/s
+fps 30  maxInFlight 2   :  processed  20.0 Hz | capture->result-at-browser p50  83.7 ms p95 103.2 ms | stale drops  0.0/s
+fps 30  send every frame:  processed  20.0 Hz | capture->result-at-browser p50  76.7 ms p95  94.2 ms | stale drops 10.0/s
+fps 60  maxInFlight 1   :  processed  14.8 Hz | capture->result-at-browser p50  60.0 ms p95  68.3 ms | stale drops  0.0/s
+fps 60  maxInFlight 2   :  processed  20.0 Hz | capture->result-at-browser p50  91.4 ms p95 105.6 ms | stale drops  0.0/s
+fps 60  send every frame:  processed  20.0 Hz | capture->result-at-browser p50  68.8 ms p95  79.5 ms | stale drops 40.0/s
+note: 'capture->result' starts at the rVFC callback, so it covers budget lines 2-5 and 7 only (not 1, 6, 8-10).
+
+DONE

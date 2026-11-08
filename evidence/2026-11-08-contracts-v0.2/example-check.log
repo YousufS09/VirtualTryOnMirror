@@ -1,0 +1,26 @@
+$ python -I evidence/2026-11-08-contracts-v0.2/check_examples.py .
+PASS valid   perception-frame
+PASS valid   body-model
+PASS valid   measurements
+PASS valid   fit-state
+PASS valid   camera-calibration
+PASS valid   product-asset
+PASS valid   stream-envelope
+PASS valid   stream-envelope
+PASS valid   stream-envelope
+PASS valid   stream-envelope
+PASS valid   stream-envelope
+PASS reject  body-model: up=+y (non-canonical axes) -> '-y' was expected
+PASS reject  perception-frame: mask ref is a file path -> 'C:/temp/mask.bin' does not match '^(msg|res|mem):[A-Za-z0-9._-]{1,128}$'
+PASS reject  perception-frame: pose3d without space -> 'space' is a required property
+PASS reject  measurements: non-metric scale with estimated girth -> 'user_provided' was expected
+PASS reject  product-asset: external asset URL -> 'https://cdn.example.com/x.glb' does not match '^/assets/[A-Za-z0-9._-]+$'
+PASS reject  fit-state: item without visible -> 'visible' is a required property
+PASS reject  stream-envelope: frame without pixel blob -> 'blobs' is a required property
+PASS reject  stream-envelope: perception payload at old version 0.1.0 -> '0.2.0' was expected
+PASS reject  stream-envelope: stage_status carrying a blob -> [{'id': 'px', 'byteOffset': 0, 'byteLength': 921600, 'dtype': 'uint8', 'shape': [360, 640, 4]}] is expected to
+PASS openapi external ref exists: ./measurements.schema.json
+PASS openapi external ref exists: ./product-asset.schema.json
+PASS openapi external ref exists: ./camera-calibration.schema.json
+TOTAL failures: 0
+exit=0
