@@ -1,0 +1,5597 @@
+{
+ "task": "B-2",
+ "data": "synthetic Anny bodies only (no real people); seed-reproducible",
+ "seed": 20261109,
+ "n_bodies": 60,
+ "rejected_by_stature_filter": 37,
+ "gt_level_fallbacks": 2,
+ "population": {
+  "phenotype_ranges": "gender U(0,1), age U(0.62,0.9), muscle U(0.2,0.8), weight U(0.15,0.85), height U(0.1,0.9), proportions U(0,0.6); stature filter 150-200 cm",
+  "gt_summary_cm": {
+   "height": {
+    "min": 150.6,
+    "mean": 175.4,
+    "max": 199.3
+   },
+   "chest_girth": {
+    "min": 83.3,
+    "mean": 93.2,
+    "max": 105.5
+   },
+   "waist_girth": {
+    "min": 64.3,
+    "mean": 75.8,
+    "max": 97.8
+   },
+   "hip_girth": {
+    "min": 87.1,
+    "mean": 99.0,
+    "max": 113.6
+   },
+   "inseam": {
+    "min": 69.4,
+    "mean": 84.6,
+    "max": 99.3
+   },
+   "shoulder_width": {
+    "min": 31.5,
+    "mean": 37.3,
+    "max": 42.1
+   },
+   "arm_length": {
+    "min": 46.9,
+    "mean": 55.8,
+    "max": 63.3
+   },
+   "neck_girth": {
+    "min": 29.1,
+    "mean": 34.1,
+    "max": 39.7
+   },
+   "wrist_girth": {
+    "min": 12.7,
+    "mean": 14.7,
+    "max": 17.9
+   }
+  }
+ },
+ "camera": {
+  "fx": 914.0,
+  "fy": 914.0,
+  "cx": 360.0,
+  "cy": 640.0,
+  "width": 720,
+  "height": 1280,
+  "camera_height_m": 1.3,
+  "distance_m": 2.6
+ },
+ "gt_scan_step_m": 0.002,
+ "production_scan_step_m": 0.005,
+ "algorithm_checks": {
+  "scan_5mm_vs_2mm_cm": {
+   "height": {
+    "n": 60,
+    "bias": 0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   },
+   "chest_girth": {
+    "n": 60,
+    "bias": 0.147,
+    "mae": 0.147,
+    "sd": 0.086,
+    "p95_abs": 0.278,
+    "max_abs": 0.346
+   },
+   "waist_girth": {
+    "n": 60,
+    "bias": 0.005,
+    "mae": 0.005,
+    "sd": 0.006,
+    "p95_abs": 0.019,
+    "max_abs": 0.026
+   },
+   "hip_girth": {
+    "n": 60,
+    "bias": -0.004,
+    "mae": 0.004,
+    "sd": 0.006,
+    "p95_abs": 0.013,
+    "max_abs": 0.032
+   },
+   "inseam": {
+    "n": 60,
+    "bias": 0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   },
+   "shoulder_width": {
+    "n": 60,
+    "bias": 0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   },
+   "arm_length": {
+    "n": 60,
+    "bias": 0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   },
+   "neck_girth": {
+    "n": 60,
+    "bias": 0.011,
+    "mae": 0.012,
+    "sd": 0.015,
+    "p95_abs": 0.034,
+    "max_abs": 0.057
+   },
+   "wrist_girth": {
+    "n": 60,
+    "bias": 0.003,
+    "mae": 0.005,
+    "sd": 0.006,
+    "p95_abs": 0.015,
+    "max_abs": 0.021
+   }
+  },
+  "open3d_slice_vs_project_slice_cm": {
+   "chest": {
+    "n": 60,
+    "bias": -0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   },
+   "hip": {
+    "n": 60,
+    "bias": 0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   }
+  },
+  "naver_anthropometry_minus_project_cm": {
+   "height": {
+    "n": 60,
+    "bias": 0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   },
+   "waist_girth": {
+    "n": 60,
+    "bias": 3.714,
+    "mae": 3.714,
+    "sd": 1.343,
+    "p95_abs": 5.967,
+    "max_abs": 8.03
+   }
+  },
+  "pose_perturbation_minus_gt_cm": {
+   "height": {
+    "n": 20,
+    "bias": -0.113,
+    "mae": 0.272,
+    "sd": 0.33,
+    "p95_abs": 0.638,
+    "max_abs": 0.784
+   },
+   "chest_girth": {
+    "n": 20,
+    "bias": -0.324,
+    "mae": 0.819,
+    "sd": 0.967,
+    "p95_abs": 1.842,
+    "max_abs": 2.454
+   },
+   "waist_girth": {
+    "n": 20,
+    "bias": -0.006,
+    "mae": 0.015,
+    "sd": 0.022,
+    "p95_abs": 0.041,
+    "max_abs": 0.065
+   },
+   "hip_girth": {
+    "n": 20,
+    "bias": -0.006,
+    "mae": 0.006,
+    "sd": 0.008,
+    "p95_abs": 0.015,
+    "max_abs": 0.032
+   },
+   "inseam": {
+    "n": 20,
+    "bias": 0.0,
+    "mae": 0.0,
+    "sd": 0.0,
+    "p95_abs": 0.0,
+    "max_abs": 0.0
+   },
+   "shoulder_width": {
+    "n": 20,
+    "bias": 0.005,
+    "mae": 0.005,
+    "sd": 0.011,
+    "p95_abs": 0.028,
+    "max_abs": 0.029
+   },
+   "arm_length": {
+    "n": 20,
+    "bias": -0.213,
+    "mae": 0.443,
+    "sd": 0.477,
+    "p95_abs": 0.826,
+    "max_abs": 0.888
+   },
+   "neck_girth": {
+    "n": 20,
+    "bias": 0.015,
+    "mae": 0.017,
+    "sd": 0.015,
+    "p95_abs": 0.035,
+    "max_abs": 0.039
+   },
+   "wrist_girth": {
+    "n": 20,
+    "bias": 0.003,
+    "mae": 0.005,
+    "sd": 0.007,
+    "p95_abs": 0.009,
+    "max_abs": 0.021
+   }
+  }
+ },
+ "end_to_end": {
+  "ideal|kp": {
+   "noise": {
+    "name": "ideal",
+    "kp_bias_px": 0.0,
+    "kp_jitter_px": 0.0,
+    "frames": 30,
+    "mask_edge_px": 0.0
+   },
+   "silhouette_breadths": false,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.68,
+     "mae": 1.152,
+     "sd": 1.247,
+     "p95_abs": 2.772,
+     "max_abs": 3.298
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": 0.041,
+     "mae": 0.21,
+     "sd": 0.257,
+     "p95_abs": 0.491,
+     "max_abs": 0.574
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.164,
+     "mae": 1.106,
+     "sd": 1.424,
+     "p95_abs": 2.726,
+     "max_abs": 3.522
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": -0.39,
+     "mae": 1.647,
+     "sd": 2.094,
+     "p95_abs": 3.955,
+     "max_abs": 5.822
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": -0.5,
+     "mae": 2.645,
+     "sd": 3.334,
+     "p95_abs": 6.785,
+     "max_abs": 8.878
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 1.211,
+      "mae": 2.05,
+      "sd": 2.234,
+      "p95_abs": 4.83,
+      "max_abs": 5.894
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.112,
+      "mae": 1.692,
+      "sd": 2.367,
+      "p95_abs": 4.165,
+      "max_abs": 7.954
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.099,
+      "mae": 2.614,
+      "sd": 3.129,
+      "p95_abs": 5.466,
+      "max_abs": 11.758
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.235,
+      "mae": 2.577,
+      "sd": 3.201,
+      "p95_abs": 5.858,
+      "max_abs": 9.101
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.441,
+      "mae": 0.959,
+      "sd": 1.123,
+      "p95_abs": 2.531,
+      "max_abs": 2.925
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.31,
+      "mae": 0.666,
+      "sd": 0.791,
+      "p95_abs": 1.657,
+      "max_abs": 2.095
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.139,
+      "mae": 1.203,
+      "sd": 0.931,
+      "p95_abs": 2.573,
+      "max_abs": 3.629
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.09,
+      "mae": 0.692,
+      "sd": 0.827,
+      "p95_abs": 1.484,
+      "max_abs": 1.67
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.242,
+      "mae": 0.463,
+      "sd": 0.536,
+      "p95_abs": 1.11,
+      "max_abs": 1.685
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": 0.074,
+      "mae": 0.367,
+      "sd": 0.449,
+      "p95_abs": 0.858,
+      "max_abs": 1.046
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.487,
+      "mae": 1.285,
+      "sd": 2.043,
+      "p95_abs": 3.047,
+      "max_abs": 9.144
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.611,
+      "mae": 2.289,
+      "sd": 2.95,
+      "p95_abs": 5.302,
+      "max_abs": 12.653
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.868,
+      "mae": 2.246,
+      "sd": 2.732,
+      "p95_abs": 6.185,
+      "max_abs": 8.025
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.11,
+      "mae": 0.273,
+      "sd": 0.323,
+      "p95_abs": 0.648,
+      "max_abs": 1.145
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.548,
+      "mae": 0.672,
+      "sd": 0.583,
+      "p95_abs": 1.355,
+      "max_abs": 1.582
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.773,
+      "mae": 0.852,
+      "sd": 0.8,
+      "p95_abs": 2.027,
+      "max_abs": 2.255
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.129,
+      "mae": 0.529,
+      "sd": 0.664,
+      "p95_abs": 1.282,
+      "max_abs": 2.088
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.147,
+      "mae": 0.422,
+      "sd": 0.533,
+      "p95_abs": 1.119,
+      "max_abs": 1.699
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 0.242,
+      "mae": 1.89,
+      "sd": 2.405,
+      "p95_abs": 4.579,
+      "max_abs": 5.396
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.389,
+      "mae": 1.485,
+      "sd": 2.018,
+      "p95_abs": 3.598,
+      "max_abs": 7.736
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.697,
+      "mae": 2.156,
+      "sd": 2.872,
+      "p95_abs": 4.69,
+      "max_abs": 12.724
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.762,
+      "mae": 2.423,
+      "sd": 2.887,
+      "p95_abs": 5.4,
+      "max_abs": 8.79
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.036,
+      "mae": 0.909,
+      "sd": 1.091,
+      "p95_abs": 1.854,
+      "max_abs": 2.509
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.508,
+      "mae": 0.768,
+      "sd": 0.762,
+      "p95_abs": 1.577,
+      "max_abs": 1.857
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.827,
+      "mae": 1.1,
+      "sd": 1.144,
+      "p95_abs": 2.712,
+      "max_abs": 3.683
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.091,
+      "mae": 0.664,
+      "sd": 0.81,
+      "p95_abs": 1.571,
+      "max_abs": 2.306
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.164,
+      "mae": 0.446,
+      "sd": 0.552,
+      "p95_abs": 1.235,
+      "max_abs": 1.684
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": -0.691,
+      "mae": 2.878,
+      "sd": 3.677,
+      "p95_abs": 6.803,
+      "max_abs": 10.894
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.891,
+      "mae": 2.247,
+      "sd": 2.855,
+      "p95_abs": 5.933,
+      "max_abs": 11.402
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.275,
+      "mae": 2.326,
+      "sd": 3.129,
+      "p95_abs": 4.965,
+      "max_abs": 12.679
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -1.291,
+      "mae": 2.702,
+      "sd": 3.14,
+      "p95_abs": 6.797,
+      "max_abs": 8.008
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.481,
+      "mae": 1.43,
+      "sd": 1.816,
+      "p95_abs": 3.362,
+      "max_abs": 5.768
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.706,
+      "mae": 1.051,
+      "sd": 1.056,
+      "p95_abs": 2.335,
+      "max_abs": 2.752
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.524,
+      "mae": 1.235,
+      "sd": 1.394,
+      "p95_abs": 2.706,
+      "max_abs": 3.588
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.277,
+      "mae": 0.797,
+      "sd": 1.015,
+      "p95_abs": 1.944,
+      "max_abs": 3.871
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.084,
+      "mae": 0.435,
+      "sd": 0.58,
+      "p95_abs": 1.229,
+      "max_abs": 1.886
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": -0.891,
+      "mae": 4.686,
+      "sd": 6.034,
+      "p95_abs": 12.13,
+      "max_abs": 17.621
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -1.008,
+      "mae": 3.16,
+      "sd": 4.126,
+      "p95_abs": 7.976,
+      "max_abs": 12.984
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.159,
+      "mae": 2.975,
+      "sd": 4.216,
+      "p95_abs": 7.024,
+      "max_abs": 19.234
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -1.397,
+      "mae": 3.746,
+      "sd": 4.665,
+      "p95_abs": 8.164,
+      "max_abs": 15.05
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.579,
+      "mae": 2.297,
+      "sd": 2.957,
+      "p95_abs": 5.95,
+      "max_abs": 8.375
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.762,
+      "mae": 1.315,
+      "sd": 1.474,
+      "p95_abs": 3.378,
+      "max_abs": 3.714
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.453,
+      "mae": 1.458,
+      "sd": 1.896,
+      "p95_abs": 3.86,
+      "max_abs": 5.294
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.329,
+      "mae": 1.059,
+      "sd": 1.354,
+      "p95_abs": 2.476,
+      "max_abs": 4.709
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.063,
+      "mae": 0.558,
+      "sd": 0.733,
+      "p95_abs": 1.391,
+      "max_abs": 2.511
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.284,
+      "mae": 6.842,
+      "sd": 7.947,
+      "p95_abs": 12.89,
+      "max_abs": 13.452
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.847,
+      "mae": 6.138,
+      "sd": 7.585,
+      "p95_abs": 12.981,
+      "max_abs": 20.668
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.643,
+      "mae": 7.58,
+      "sd": 8.795,
+      "p95_abs": 14.459,
+      "max_abs": 17.474
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.289,
+      "mae": 5.989,
+      "sd": 6.857,
+      "p95_abs": 10.868,
+      "max_abs": 11.788
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.481,
+      "mae": 2.647,
+      "sd": 3.003,
+      "p95_abs": 4.821,
+      "max_abs": 5.397
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.739,
+      "mae": 4.063,
+      "sd": 4.771,
+      "p95_abs": 8.007,
+      "max_abs": 9.839
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.059,
+      "mae": 2.622,
+      "sd": 3.026,
+      "p95_abs": 4.855,
+      "max_abs": 5.771
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.173,
+      "mae": 1.151,
+      "sd": 1.41,
+      "p95_abs": 2.579,
+      "max_abs": 3.285
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.527,
+      "mae": 1.269,
+      "sd": 2.003,
+      "p95_abs": 2.89,
+      "max_abs": 8.914
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.58,
+      "mae": 2.247,
+      "sd": 2.933,
+      "p95_abs": 5.313,
+      "max_abs": 12.832
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.908,
+      "mae": 2.225,
+      "sd": 2.694,
+      "p95_abs": 6.13,
+      "max_abs": 7.99
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.146,
+      "mae": 0.204,
+      "sd": 0.238,
+      "p95_abs": 0.592,
+      "max_abs": 0.96
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.564,
+      "mae": 0.691,
+      "sd": 0.577,
+      "p95_abs": 1.308,
+      "max_abs": 1.576
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.749,
+      "mae": 0.831,
+      "sd": 0.796,
+      "p95_abs": 1.979,
+      "max_abs": 2.303
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.143,
+      "mae": 0.523,
+      "sd": 0.656,
+      "p95_abs": 1.164,
+      "max_abs": 2.038
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.141,
+      "mae": 0.413,
+      "sd": 0.528,
+      "p95_abs": 1.104,
+      "max_abs": 1.683
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {},
+   "phenotype_param_mae": {
+    "gender": 0.063,
+    "age": 0.12,
+    "muscle": 0.155,
+    "weight": 0.155,
+    "height": 0.066,
+    "proportions": 0.09
+   }
+  },
+  "ideal|kp+sil": {
+   "noise": {
+    "name": "ideal",
+    "kp_bias_px": 0.0,
+    "kp_jitter_px": 0.0,
+    "frames": 30,
+    "mask_edge_px": 0.0
+   },
+   "silhouette_breadths": true,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.89,
+     "mae": 1.158,
+     "sd": 1.105,
+     "p95_abs": 2.643,
+     "max_abs": 3.298
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": 0.016,
+     "mae": 0.206,
+     "sd": 0.268,
+     "p95_abs": 0.543,
+     "max_abs": 0.727
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.47,
+     "mae": 1.083,
+     "sd": 1.359,
+     "p95_abs": 2.899,
+     "max_abs": 4.209
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": 0.209,
+     "mae": 1.612,
+     "sd": 2.01,
+     "p95_abs": 3.816,
+     "max_abs": 5.41
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": 0.096,
+     "mae": 2.842,
+     "sd": 3.524,
+     "p95_abs": 6.503,
+     "max_abs": 7.173
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 1.517,
+      "mae": 2.007,
+      "sd": 1.92,
+      "p95_abs": 4.183,
+      "max_abs": 6.198
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.243,
+      "mae": 1.398,
+      "sd": 1.167,
+      "p95_abs": 3.466,
+      "max_abs": 4.25
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.065,
+      "mae": 1.214,
+      "sd": 1.042,
+      "p95_abs": 2.573,
+      "max_abs": 3.554
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 1.23,
+      "mae": 1.502,
+      "sd": 1.372,
+      "p95_abs": 3.331,
+      "max_abs": 4.242
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.546,
+      "mae": 0.938,
+      "sd": 1.011,
+      "p95_abs": 1.974,
+      "max_abs": 2.992
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.255,
+      "mae": 0.416,
+      "sd": 0.481,
+      "p95_abs": 1.191,
+      "max_abs": 1.433
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.581,
+      "mae": 0.784,
+      "sd": 0.777,
+      "p95_abs": 1.697,
+      "max_abs": 3.154
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.268,
+      "mae": 0.485,
+      "sd": 0.544,
+      "p95_abs": 1.138,
+      "max_abs": 1.524
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.201,
+      "mae": 0.268,
+      "sd": 0.337,
+      "p95_abs": 0.677,
+      "max_abs": 1.84
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": 0.034,
+      "mae": 0.358,
+      "sd": 0.462,
+      "p95_abs": 1.005,
+      "max_abs": 1.139
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.44,
+      "mae": 0.688,
+      "sd": 0.864,
+      "p95_abs": 1.992,
+      "max_abs": 3.268
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.409,
+      "mae": 0.589,
+      "sd": 0.674,
+      "p95_abs": 1.402,
+      "max_abs": 3.224
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.378,
+      "mae": 0.629,
+      "sd": 0.789,
+      "p95_abs": 1.845,
+      "max_abs": 2.355
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.164,
+      "mae": 0.316,
+      "sd": 0.407,
+      "p95_abs": 0.99,
+      "max_abs": 1.569
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.065,
+      "mae": 0.26,
+      "sd": 0.345,
+      "p95_abs": 0.777,
+      "max_abs": 0.911
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.109,
+      "mae": 0.275,
+      "sd": 0.479,
+      "p95_abs": 1.071,
+      "max_abs": 2.236
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.024,
+      "mae": 0.252,
+      "sd": 0.386,
+      "p95_abs": 0.781,
+      "max_abs": 1.822
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.074,
+      "mae": 0.18,
+      "sd": 0.31,
+      "p95_abs": 0.665,
+      "max_abs": 1.592
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 0.834,
+      "mae": 1.861,
+      "sd": 2.289,
+      "p95_abs": 4.784,
+      "max_abs": 6.385
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.878,
+      "mae": 1.31,
+      "sd": 1.388,
+      "p95_abs": 3.376,
+      "max_abs": 3.827
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.774,
+      "mae": 1.063,
+      "sd": 1.09,
+      "p95_abs": 2.973,
+      "max_abs": 3.108
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.843,
+      "mae": 1.321,
+      "sd": 1.511,
+      "p95_abs": 2.853,
+      "max_abs": 5.238
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.223,
+      "mae": 0.842,
+      "sd": 1.075,
+      "p95_abs": 2.107,
+      "max_abs": 2.943
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.108,
+      "mae": 0.453,
+      "sd": 0.571,
+      "p95_abs": 1.167,
+      "max_abs": 1.391
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.365,
+      "mae": 0.707,
+      "sd": 0.818,
+      "p95_abs": 1.971,
+      "max_abs": 2.148
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.136,
+      "mae": 0.478,
+      "sd": 0.596,
+      "p95_abs": 1.11,
+      "max_abs": 1.905
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.143,
+      "mae": 0.251,
+      "sd": 0.336,
+      "p95_abs": 0.774,
+      "max_abs": 1.52
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": 0.412,
+      "mae": 2.823,
+      "sd": 3.517,
+      "p95_abs": 6.682,
+      "max_abs": 9.245
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.626,
+      "mae": 1.596,
+      "sd": 1.995,
+      "p95_abs": 4.281,
+      "max_abs": 5.943
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.551,
+      "mae": 1.306,
+      "sd": 1.643,
+      "p95_abs": 3.644,
+      "max_abs": 5.276
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.57,
+      "mae": 1.744,
+      "sd": 2.141,
+      "p95_abs": 4.316,
+      "max_abs": 5.43
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.026,
+      "mae": 1.356,
+      "sd": 1.729,
+      "p95_abs": 3.299,
+      "max_abs": 4.343
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.01,
+      "mae": 0.618,
+      "sd": 0.791,
+      "p95_abs": 1.529,
+      "max_abs": 2.138
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.229,
+      "mae": 1.004,
+      "sd": 1.263,
+      "p95_abs": 2.627,
+      "max_abs": 3.293
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.043,
+      "mae": 0.615,
+      "sd": 0.775,
+      "p95_abs": 1.732,
+      "max_abs": 1.765
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.103,
+      "mae": 0.344,
+      "sd": 0.455,
+      "p95_abs": 0.818,
+      "max_abs": 1.878
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": 0.118,
+      "mae": 4.955,
+      "sd": 6.135,
+      "p95_abs": 11.245,
+      "max_abs": 12.247
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.524,
+      "mae": 2.648,
+      "sd": 3.326,
+      "p95_abs": 6.257,
+      "max_abs": 7.209
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.511,
+      "mae": 2.004,
+      "sd": 2.468,
+      "p95_abs": 4.407,
+      "max_abs": 5.691
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.47,
+      "mae": 2.775,
+      "sd": 3.417,
+      "p95_abs": 6.386,
+      "max_abs": 7.493
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.13,
+      "mae": 2.44,
+      "sd": 3.001,
+      "p95_abs": 5.269,
+      "max_abs": 6.121
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.033,
+      "mae": 1.1,
+      "sd": 1.394,
+      "p95_abs": 2.543,
+      "max_abs": 3.325
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.137,
+      "mae": 1.593,
+      "sd": 1.951,
+      "p95_abs": 3.508,
+      "max_abs": 3.98
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.014,
+      "mae": 1.051,
+      "sd": 1.301,
+      "p95_abs": 2.116,
+      "max_abs": 3.664
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.087,
+      "mae": 0.471,
+      "sd": 0.592,
+      "p95_abs": 1.029,
+      "max_abs": 1.655
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.659,
+      "mae": 6.538,
+      "sd": 7.646,
+      "p95_abs": 12.349,
+      "max_abs": 14.827
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.612,
+      "mae": 5.49,
+      "sd": 6.448,
+      "p95_abs": 11.627,
+      "max_abs": 12.933
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.619,
+      "mae": 7.246,
+      "sd": 8.374,
+      "p95_abs": 14.471,
+      "max_abs": 16.261
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.316,
+      "mae": 6.085,
+      "sd": 6.957,
+      "p95_abs": 11.598,
+      "max_abs": 11.794
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.018,
+      "mae": 2.641,
+      "sd": 3.064,
+      "p95_abs": 4.658,
+      "max_abs": 5.943
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.075,
+      "mae": 3.967,
+      "sd": 4.566,
+      "p95_abs": 7.459,
+      "max_abs": 8.308
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.046,
+      "mae": 2.522,
+      "sd": 2.889,
+      "p95_abs": 4.881,
+      "max_abs": 5.375
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.093,
+      "mae": 1.05,
+      "sd": 1.222,
+      "p95_abs": 2.151,
+      "max_abs": 2.652
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.422,
+      "mae": 0.65,
+      "sd": 0.812,
+      "p95_abs": 1.866,
+      "max_abs": 3.478
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.393,
+      "mae": 0.561,
+      "sd": 0.651,
+      "p95_abs": 1.151,
+      "max_abs": 3.299
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.358,
+      "mae": 0.643,
+      "sd": 0.811,
+      "p95_abs": 1.972,
+      "max_abs": 2.244
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.18,
+      "mae": 0.269,
+      "sd": 0.398,
+      "p95_abs": 0.938,
+      "max_abs": 1.654
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.072,
+      "mae": 0.238,
+      "sd": 0.323,
+      "p95_abs": 0.72,
+      "max_abs": 0.936
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.098,
+      "mae": 0.238,
+      "sd": 0.443,
+      "p95_abs": 0.761,
+      "max_abs": 2.036
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.031,
+      "mae": 0.251,
+      "sd": 0.398,
+      "p95_abs": 0.764,
+      "max_abs": 1.853
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.071,
+      "mae": 0.177,
+      "sd": 0.302,
+      "p95_abs": 0.663,
+      "max_abs": 1.538
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {
+    "armpit": 2
+   },
+   "phenotype_param_mae": {
+    "gender": 0.028,
+    "age": 0.031,
+    "muscle": 0.094,
+    "weight": 0.065,
+    "height": 0.015,
+    "proportions": 0.029
+   }
+  },
+  "good|kp": {
+   "noise": {
+    "name": "good",
+    "kp_bias_px": 3.0,
+    "kp_jitter_px": 3.0,
+    "frames": 30,
+    "mask_edge_px": 1.0
+   },
+   "silhouette_breadths": false,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.541,
+     "mae": 0.936,
+     "sd": 1.042,
+     "p95_abs": 2.126,
+     "max_abs": 2.985
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": -0.036,
+     "mae": 0.219,
+     "sd": 0.269,
+     "p95_abs": 0.505,
+     "max_abs": 0.723
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.562,
+     "mae": 1.346,
+     "sd": 1.678,
+     "p95_abs": 3.74,
+     "max_abs": 4.664
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": -0.809,
+     "mae": 1.668,
+     "sd": 1.925,
+     "p95_abs": 3.709,
+     "max_abs": 5.323
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": -0.749,
+     "mae": 2.621,
+     "sd": 3.212,
+     "p95_abs": 6.405,
+     "max_abs": 7.257
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 0.943,
+      "mae": 1.632,
+      "sd": 1.812,
+      "p95_abs": 3.788,
+      "max_abs": 4.735
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.082,
+      "mae": 2.026,
+      "sd": 2.866,
+      "p95_abs": 4.748,
+      "max_abs": 10.71
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.924,
+      "mae": 2.996,
+      "sd": 4.03,
+      "p95_abs": 9.677,
+      "max_abs": 14.832
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.382,
+      "mae": 2.884,
+      "sd": 3.699,
+      "p95_abs": 8.009,
+      "max_abs": 8.947
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.191,
+      "mae": 0.869,
+      "sd": 1.138,
+      "p95_abs": 2.149,
+      "max_abs": 3.241
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.469,
+      "mae": 0.811,
+      "sd": 0.946,
+      "p95_abs": 2.204,
+      "max_abs": 2.435
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.044,
+      "mae": 1.188,
+      "sd": 1.081,
+      "p95_abs": 2.755,
+      "max_abs": 3.416
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.253,
+      "mae": 0.912,
+      "sd": 1.105,
+      "p95_abs": 2.106,
+      "max_abs": 2.629
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.244,
+      "mae": 0.498,
+      "sd": 0.593,
+      "p95_abs": 1.392,
+      "max_abs": 1.659
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": -0.055,
+      "mae": 0.383,
+      "sd": 0.468,
+      "p95_abs": 0.872,
+      "max_abs": 1.184
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.607,
+      "mae": 1.885,
+      "sd": 2.789,
+      "p95_abs": 4.126,
+      "max_abs": 12.504
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.486,
+      "mae": 2.703,
+      "sd": 3.824,
+      "p95_abs": 8.043,
+      "max_abs": 14.53
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.948,
+      "mae": 2.743,
+      "sd": 3.416,
+      "p95_abs": 7.831,
+      "max_abs": 8.567
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.289,
+      "mae": 0.696,
+      "sd": 0.772,
+      "p95_abs": 1.404,
+      "max_abs": 1.831
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.677,
+      "mae": 0.957,
+      "sd": 0.902,
+      "p95_abs": 2.22,
+      "max_abs": 2.343
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.723,
+      "mae": 0.889,
+      "sd": 0.895,
+      "p95_abs": 2.288,
+      "max_abs": 2.612
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.058,
+      "mae": 0.82,
+      "sd": 1.018,
+      "p95_abs": 1.881,
+      "max_abs": 2.411
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.158,
+      "mae": 0.467,
+      "sd": 0.578,
+      "p95_abs": 1.332,
+      "max_abs": 1.642
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 0.965,
+      "mae": 2.347,
+      "sd": 2.911,
+      "p95_abs": 6.682,
+      "max_abs": 7.395
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.051,
+      "mae": 2.311,
+      "sd": 3.409,
+      "p95_abs": 6.594,
+      "max_abs": 14.108
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.943,
+      "mae": 3.017,
+      "sd": 4.104,
+      "p95_abs": 8.76,
+      "max_abs": 15.405
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.375,
+      "mae": 2.976,
+      "sd": 3.698,
+      "p95_abs": 6.598,
+      "max_abs": 9.773
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.197,
+      "mae": 1.044,
+      "sd": 1.388,
+      "p95_abs": 2.889,
+      "max_abs": 3.81
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.456,
+      "mae": 0.986,
+      "sd": 1.108,
+      "p95_abs": 2.138,
+      "max_abs": 2.532
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.054,
+      "mae": 1.341,
+      "sd": 1.345,
+      "p95_abs": 3.449,
+      "max_abs": 4.479
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.261,
+      "mae": 0.99,
+      "sd": 1.175,
+      "p95_abs": 2.407,
+      "max_abs": 2.846
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.246,
+      "mae": 0.545,
+      "sd": 0.661,
+      "p95_abs": 1.408,
+      "max_abs": 2.213
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": -1.428,
+      "mae": 2.946,
+      "sd": 3.434,
+      "p95_abs": 6.291,
+      "max_abs": 10.269
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -1.32,
+      "mae": 2.512,
+      "sd": 3.462,
+      "p95_abs": 5.967,
+      "max_abs": 14.286
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": -0.095,
+      "mae": 2.912,
+      "sd": 4.091,
+      "p95_abs": 8.699,
+      "max_abs": 14.072
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -1.714,
+      "mae": 3.239,
+      "sd": 3.949,
+      "p95_abs": 9.89,
+      "max_abs": 12.409
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.951,
+      "mae": 1.533,
+      "sd": 1.693,
+      "p95_abs": 3.6,
+      "max_abs": 5.847
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.956,
+      "mae": 1.156,
+      "sd": 1.054,
+      "p95_abs": 2.537,
+      "max_abs": 3.43
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.284,
+      "mae": 1.293,
+      "sd": 1.523,
+      "p95_abs": 2.816,
+      "max_abs": 3.426
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.199,
+      "mae": 1.017,
+      "sd": 1.292,
+      "p95_abs": 2.689,
+      "max_abs": 3.173
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.044,
+      "mae": 0.538,
+      "sd": 0.687,
+      "p95_abs": 1.212,
+      "max_abs": 2.022
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": -1.377,
+      "mae": 4.62,
+      "sd": 5.657,
+      "p95_abs": 10.939,
+      "max_abs": 13.101
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -1.312,
+      "mae": 3.573,
+      "sd": 4.183,
+      "p95_abs": 8.038,
+      "max_abs": 10.239
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": -0.108,
+      "mae": 3.407,
+      "sd": 4.672,
+      "p95_abs": 9.016,
+      "max_abs": 16.45
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -1.648,
+      "mae": 4.174,
+      "sd": 5.054,
+      "p95_abs": 10.174,
+      "max_abs": 12.15
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.938,
+      "mae": 2.419,
+      "sd": 2.902,
+      "p95_abs": 6.108,
+      "max_abs": 6.384
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.965,
+      "mae": 1.477,
+      "sd": 1.589,
+      "p95_abs": 3.757,
+      "max_abs": 4.12
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.282,
+      "mae": 1.342,
+      "sd": 1.709,
+      "p95_abs": 3.686,
+      "max_abs": 3.811
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.218,
+      "mae": 1.122,
+      "sd": 1.374,
+      "p95_abs": 2.642,
+      "max_abs": 3.33
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.046,
+      "mae": 0.536,
+      "sd": 0.69,
+      "p95_abs": 1.41,
+      "max_abs": 1.709
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.33,
+      "mae": 7.155,
+      "sd": 8.253,
+      "p95_abs": 13.156,
+      "max_abs": 14.262
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.795,
+      "mae": 6.645,
+      "sd": 8.157,
+      "p95_abs": 14.057,
+      "max_abs": 22.531
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.629,
+      "mae": 8.072,
+      "sd": 9.3,
+      "p95_abs": 14.698,
+      "max_abs": 18.415
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.412,
+      "mae": 6.0,
+      "sd": 6.821,
+      "p95_abs": 10.829,
+      "max_abs": 11.721
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.574,
+      "mae": 2.81,
+      "sd": 3.189,
+      "p95_abs": 5.13,
+      "max_abs": 5.554
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.732,
+      "mae": 4.091,
+      "sd": 4.813,
+      "p95_abs": 8.097,
+      "max_abs": 10.106
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.154,
+      "mae": 2.677,
+      "sd": 3.128,
+      "p95_abs": 5.258,
+      "max_abs": 5.854
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.199,
+      "mae": 1.222,
+      "sd": 1.463,
+      "p95_abs": 2.58,
+      "max_abs": 3.234
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.577,
+      "mae": 1.913,
+      "sd": 2.802,
+      "p95_abs": 4.298,
+      "max_abs": 11.919
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.511,
+      "mae": 2.719,
+      "sd": 3.877,
+      "p95_abs": 8.385,
+      "max_abs": 14.884
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.915,
+      "mae": 2.779,
+      "sd": 3.46,
+      "p95_abs": 7.16,
+      "max_abs": 8.809
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.263,
+      "mae": 0.641,
+      "sd": 0.727,
+      "p95_abs": 1.383,
+      "max_abs": 1.755
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.665,
+      "mae": 0.954,
+      "sd": 0.908,
+      "p95_abs": 2.178,
+      "max_abs": 2.429
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.74,
+      "mae": 0.886,
+      "sd": 0.886,
+      "p95_abs": 2.16,
+      "max_abs": 2.779
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.069,
+      "mae": 0.851,
+      "sd": 1.049,
+      "p95_abs": 1.923,
+      "max_abs": 2.529
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.163,
+      "mae": 0.467,
+      "sd": 0.578,
+      "p95_abs": 1.401,
+      "max_abs": 1.636
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {},
+   "phenotype_param_mae": {
+    "gender": 0.072,
+    "age": 0.145,
+    "muscle": 0.203,
+    "weight": 0.182,
+    "height": 0.075,
+    "proportions": 0.098
+   }
+  },
+  "good|kp+sil": {
+   "noise": {
+    "name": "good",
+    "kp_bias_px": 3.0,
+    "kp_jitter_px": 3.0,
+    "frames": 30,
+    "mask_edge_px": 1.0
+   },
+   "silhouette_breadths": true,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.598,
+     "mae": 1.143,
+     "sd": 1.275,
+     "p95_abs": 2.639,
+     "max_abs": 3.492
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": -0.055,
+     "mae": 0.216,
+     "sd": 0.259,
+     "p95_abs": 0.474,
+     "max_abs": 0.571
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.293,
+     "mae": 1.11,
+     "sd": 1.351,
+     "p95_abs": 2.568,
+     "max_abs": 3.422
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": -0.127,
+     "mae": 1.591,
+     "sd": 1.921,
+     "p95_abs": 3.239,
+     "max_abs": 4.24
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": 0.086,
+     "mae": 2.886,
+     "sd": 3.616,
+     "p95_abs": 7.371,
+     "max_abs": 8.782
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 1.053,
+      "mae": 1.993,
+      "sd": 2.198,
+      "p95_abs": 4.616,
+      "max_abs": 6.101
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.531,
+      "mae": 1.594,
+      "sd": 1.846,
+      "p95_abs": 2.977,
+      "max_abs": 3.962
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.913,
+      "mae": 1.43,
+      "sd": 1.542,
+      "p95_abs": 3.247,
+      "max_abs": 5.166
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.858,
+      "mae": 1.483,
+      "sd": 1.638,
+      "p95_abs": 3.54,
+      "max_abs": 4.592
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.298,
+      "mae": 1.245,
+      "sd": 1.524,
+      "p95_abs": 2.664,
+      "max_abs": 4.032
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.043,
+      "mae": 0.629,
+      "sd": 0.76,
+      "p95_abs": 1.421,
+      "max_abs": 1.711
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.559,
+      "mae": 0.821,
+      "sd": 0.832,
+      "p95_abs": 1.87,
+      "max_abs": 2.28
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.217,
+      "mae": 0.549,
+      "sd": 0.646,
+      "p95_abs": 1.119,
+      "max_abs": 2.372
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.189,
+      "mae": 0.32,
+      "sd": 0.374,
+      "p95_abs": 0.719,
+      "max_abs": 1.429
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": -0.092,
+      "mae": 0.375,
+      "sd": 0.449,
+      "p95_abs": 0.838,
+      "max_abs": 0.966
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.082,
+      "mae": 0.917,
+      "sd": 1.198,
+      "p95_abs": 2.511,
+      "max_abs": 2.743
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.41,
+      "mae": 0.925,
+      "sd": 1.181,
+      "p95_abs": 2.326,
+      "max_abs": 4.374
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.209,
+      "mae": 0.928,
+      "sd": 1.158,
+      "p95_abs": 2.26,
+      "max_abs": 3.011
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.255,
+      "mae": 0.678,
+      "sd": 0.821,
+      "p95_abs": 1.716,
+      "max_abs": 2.039
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.199,
+      "mae": 0.468,
+      "sd": 0.535,
+      "p95_abs": 1.076,
+      "max_abs": 1.364
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.193,
+      "mae": 0.423,
+      "sd": 0.577,
+      "p95_abs": 1.36,
+      "max_abs": 1.838
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.006,
+      "mae": 0.416,
+      "sd": 0.581,
+      "p95_abs": 1.037,
+      "max_abs": 2.372
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.093,
+      "mae": 0.265,
+      "sd": 0.373,
+      "p95_abs": 0.696,
+      "max_abs": 1.39
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 0.545,
+      "mae": 1.946,
+      "sd": 2.35,
+      "p95_abs": 4.466,
+      "max_abs": 5.361
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.26,
+      "mae": 1.549,
+      "sd": 1.822,
+      "p95_abs": 3.219,
+      "max_abs": 5.1
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.691,
+      "mae": 1.086,
+      "sd": 1.219,
+      "p95_abs": 2.621,
+      "max_abs": 4.7
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.566,
+      "mae": 1.28,
+      "sd": 1.475,
+      "p95_abs": 2.778,
+      "max_abs": 4.102
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.052,
+      "mae": 1.051,
+      "sd": 1.289,
+      "p95_abs": 2.47,
+      "max_abs": 3.1
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.063,
+      "mae": 0.642,
+      "sd": 0.806,
+      "p95_abs": 1.494,
+      "max_abs": 2.375
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.397,
+      "mae": 0.766,
+      "sd": 0.918,
+      "p95_abs": 1.898,
+      "max_abs": 2.522
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.119,
+      "mae": 0.581,
+      "sd": 0.721,
+      "p95_abs": 1.348,
+      "max_abs": 2.65
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.147,
+      "mae": 0.32,
+      "sd": 0.401,
+      "p95_abs": 0.945,
+      "max_abs": 1.342
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": -0.27,
+      "mae": 2.806,
+      "sd": 3.384,
+      "p95_abs": 6.136,
+      "max_abs": 7.127
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.172,
+      "mae": 1.826,
+      "sd": 2.205,
+      "p95_abs": 4.106,
+      "max_abs": 4.86
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.335,
+      "mae": 1.512,
+      "sd": 1.88,
+      "p95_abs": 3.184,
+      "max_abs": 6.631
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.116,
+      "mae": 1.578,
+      "sd": 1.949,
+      "p95_abs": 3.519,
+      "max_abs": 4.45
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.351,
+      "mae": 1.427,
+      "sd": 1.735,
+      "p95_abs": 3.264,
+      "max_abs": 4.169
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.238,
+      "mae": 0.796,
+      "sd": 0.958,
+      "p95_abs": 1.8,
+      "max_abs": 2.276
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.134,
+      "mae": 0.927,
+      "sd": 1.165,
+      "p95_abs": 2.025,
+      "max_abs": 3.248
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": -0.041,
+      "mae": 0.62,
+      "sd": 0.819,
+      "p95_abs": 1.332,
+      "max_abs": 2.934
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.078,
+      "mae": 0.349,
+      "sd": 0.467,
+      "p95_abs": 1.069,
+      "max_abs": 1.3
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": 0.135,
+      "mae": 5.022,
+      "sd": 6.267,
+      "p95_abs": 12.055,
+      "max_abs": 14.282
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.065,
+      "mae": 2.93,
+      "sd": 3.531,
+      "p95_abs": 6.128,
+      "max_abs": 8.502
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.547,
+      "mae": 2.381,
+      "sd": 2.895,
+      "p95_abs": 5.407,
+      "max_abs": 8.566
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.344,
+      "mae": 2.855,
+      "sd": 3.563,
+      "p95_abs": 7.003,
+      "max_abs": 8.149
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.148,
+      "mae": 2.477,
+      "sd": 3.109,
+      "p95_abs": 6.02,
+      "max_abs": 7.734
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.134,
+      "mae": 1.192,
+      "sd": 1.466,
+      "p95_abs": 2.868,
+      "max_abs": 3.518
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.268,
+      "mae": 1.644,
+      "sd": 2.074,
+      "p95_abs": 4.385,
+      "max_abs": 5.075
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.046,
+      "mae": 1.028,
+      "sd": 1.328,
+      "p95_abs": 2.552,
+      "max_abs": 3.404
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.113,
+      "mae": 0.49,
+      "sd": 0.664,
+      "p95_abs": 1.033,
+      "max_abs": 2.563
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.19,
+      "mae": 6.556,
+      "sd": 7.512,
+      "p95_abs": 12.303,
+      "max_abs": 13.751
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.66,
+      "mae": 5.483,
+      "sd": 6.4,
+      "p95_abs": 10.905,
+      "max_abs": 13.115
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.52,
+      "mae": 7.255,
+      "sd": 8.377,
+      "p95_abs": 14.312,
+      "max_abs": 17.694
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.355,
+      "mae": 5.908,
+      "sd": 6.916,
+      "p95_abs": 11.434,
+      "max_abs": 12.137
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.1,
+      "mae": 2.588,
+      "sd": 2.957,
+      "p95_abs": 4.434,
+      "max_abs": 5.371
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.2,
+      "mae": 3.986,
+      "sd": 4.575,
+      "p95_abs": 7.469,
+      "max_abs": 8.512
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.084,
+      "mae": 2.488,
+      "sd": 2.877,
+      "p95_abs": 4.77,
+      "max_abs": 7.172
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.127,
+      "mae": 1.101,
+      "sd": 1.3,
+      "p95_abs": 2.157,
+      "max_abs": 2.999
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.031,
+      "mae": 0.958,
+      "sd": 1.253,
+      "p95_abs": 2.572,
+      "max_abs": 2.956
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.452,
+      "mae": 0.917,
+      "sd": 1.183,
+      "p95_abs": 2.408,
+      "max_abs": 4.361
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.263,
+      "mae": 0.943,
+      "sd": 1.148,
+      "p95_abs": 2.373,
+      "max_abs": 2.826
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.212,
+      "mae": 0.623,
+      "sd": 0.786,
+      "p95_abs": 1.79,
+      "max_abs": 2.253
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.18,
+      "mae": 0.455,
+      "sd": 0.537,
+      "p95_abs": 1.03,
+      "max_abs": 1.437
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.223,
+      "mae": 0.386,
+      "sd": 0.549,
+      "p95_abs": 1.284,
+      "max_abs": 1.884
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.012,
+      "mae": 0.394,
+      "sd": 0.559,
+      "p95_abs": 0.98,
+      "max_abs": 2.273
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.101,
+      "mae": 0.271,
+      "sd": 0.375,
+      "p95_abs": 0.658,
+      "max_abs": 1.425
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {
+    "armpit": 2
+   },
+   "phenotype_param_mae": {
+    "gender": 0.051,
+    "age": 0.058,
+    "muscle": 0.117,
+    "weight": 0.096,
+    "height": 0.034,
+    "proportions": 0.061
+   }
+  },
+  "typical|kp": {
+   "noise": {
+    "name": "typical",
+    "kp_bias_px": 8.0,
+    "kp_jitter_px": 5.0,
+    "frames": 30,
+    "mask_edge_px": 2.0
+   },
+   "silhouette_breadths": false,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.683,
+     "mae": 1.007,
+     "sd": 1.167,
+     "p95_abs": 2.583,
+     "max_abs": 4.4
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": 0.014,
+     "mae": 0.224,
+     "sd": 0.267,
+     "p95_abs": 0.475,
+     "max_abs": 0.631
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.37,
+     "mae": 1.481,
+     "sd": 2.077,
+     "p95_abs": 4.114,
+     "max_abs": 7.775
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": 0.454,
+     "mae": 1.703,
+     "sd": 2.091,
+     "p95_abs": 4.079,
+     "max_abs": 5.485
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": -0.729,
+     "mae": 2.601,
+     "sd": 3.184,
+     "p95_abs": 6.122,
+     "max_abs": 7.272
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 1.203,
+      "mae": 1.746,
+      "sd": 1.991,
+      "p95_abs": 4.245,
+      "max_abs": 7.299
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.045,
+      "mae": 4.069,
+      "sd": 8.027,
+      "p95_abs": 9.959,
+      "max_abs": 51.711
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 2.451,
+      "mae": 5.033,
+      "sd": 6.84,
+      "p95_abs": 13.88,
+      "max_abs": 26.186
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 1.486,
+      "mae": 4.49,
+      "sd": 5.616,
+      "p95_abs": 11.388,
+      "max_abs": 18.085
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.371,
+      "mae": 1.633,
+      "sd": 1.975,
+      "p95_abs": 3.5,
+      "max_abs": 5.671
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.421,
+      "mae": 1.426,
+      "sd": 1.745,
+      "p95_abs": 3.531,
+      "max_abs": 5.134
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.369,
+      "mae": 1.579,
+      "sd": 1.338,
+      "p95_abs": 3.7,
+      "max_abs": 4.249
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.467,
+      "mae": 1.946,
+      "sd": 2.065,
+      "p95_abs": 4.832,
+      "max_abs": 5.839
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.691,
+      "mae": 1.008,
+      "sd": 1.091,
+      "p95_abs": 2.351,
+      "max_abs": 3.868
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": 0.025,
+      "mae": 0.39,
+      "sd": 0.46,
+      "p95_abs": 0.741,
+      "max_abs": 1.032
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.436,
+      "mae": 4.148,
+      "sd": 8.127,
+      "p95_abs": 9.943,
+      "max_abs": 51.772
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.937,
+      "mae": 4.78,
+      "sd": 6.857,
+      "p95_abs": 15.108,
+      "max_abs": 26.227
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.83,
+      "mae": 4.366,
+      "sd": 5.77,
+      "p95_abs": 10.835,
+      "max_abs": 18.132
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.196,
+      "mae": 1.297,
+      "sd": 1.727,
+      "p95_abs": 3.592,
+      "max_abs": 5.47
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.662,
+      "mae": 1.493,
+      "sd": 1.717,
+      "p95_abs": 3.476,
+      "max_abs": 4.142
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.987,
+      "mae": 1.221,
+      "sd": 1.081,
+      "p95_abs": 2.459,
+      "max_abs": 3.404
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.23,
+      "mae": 1.793,
+      "sd": 1.979,
+      "p95_abs": 4.603,
+      "max_abs": 5.436
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.589,
+      "mae": 0.958,
+      "sd": 1.101,
+      "p95_abs": 2.264,
+      "max_abs": 3.875
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 0.706,
+      "mae": 2.604,
+      "sd": 3.622,
+      "p95_abs": 7.717,
+      "max_abs": 12.185
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.802,
+      "mae": 4.705,
+      "sd": 8.38,
+      "p95_abs": 9.765,
+      "max_abs": 50.133
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 2.267,
+      "mae": 5.325,
+      "sd": 7.307,
+      "p95_abs": 14.136,
+      "max_abs": 25.86
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 1.23,
+      "mae": 4.915,
+      "sd": 6.547,
+      "p95_abs": 12.636,
+      "max_abs": 20.636
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.131,
+      "mae": 1.695,
+      "sd": 2.113,
+      "p95_abs": 3.938,
+      "max_abs": 5.685
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.516,
+      "mae": 1.591,
+      "sd": 1.935,
+      "p95_abs": 3.756,
+      "max_abs": 4.805
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.204,
+      "mae": 1.554,
+      "sd": 1.458,
+      "p95_abs": 3.276,
+      "max_abs": 4.232
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.37,
+      "mae": 1.957,
+      "sd": 2.148,
+      "p95_abs": 4.759,
+      "max_abs": 7.008
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.65,
+      "mae": 1.033,
+      "sd": 1.17,
+      "p95_abs": 2.224,
+      "max_abs": 3.677
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": 0.789,
+      "mae": 2.977,
+      "sd": 3.649,
+      "p95_abs": 7.613,
+      "max_abs": 8.533
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.895,
+      "mae": 4.687,
+      "sd": 9.018,
+      "p95_abs": 10.98,
+      "max_abs": 56.528
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 2.304,
+      "mae": 4.991,
+      "sd": 7.27,
+      "p95_abs": 14.676,
+      "max_abs": 29.454
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 1.297,
+      "mae": 4.911,
+      "sd": 6.724,
+      "p95_abs": 13.153,
+      "max_abs": 21.834
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.165,
+      "mae": 1.923,
+      "sd": 2.389,
+      "p95_abs": 4.547,
+      "max_abs": 6.087
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.496,
+      "mae": 1.619,
+      "sd": 1.959,
+      "p95_abs": 3.467,
+      "max_abs": 5.003
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.232,
+      "mae": 1.541,
+      "sd": 1.342,
+      "p95_abs": 2.931,
+      "max_abs": 3.922
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.385,
+      "mae": 1.927,
+      "sd": 2.095,
+      "p95_abs": 5.004,
+      "max_abs": 6.342
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.66,
+      "mae": 0.967,
+      "sd": 1.155,
+      "p95_abs": 2.627,
+      "max_abs": 4.448
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": -1.242,
+      "mae": 4.484,
+      "sd": 5.486,
+      "p95_abs": 11.012,
+      "max_abs": 13.067
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.24,
+      "mae": 4.815,
+      "sd": 8.904,
+      "p95_abs": 11.57,
+      "max_abs": 56.068
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.351,
+      "mae": 5.139,
+      "sd": 7.323,
+      "p95_abs": 13.971,
+      "max_abs": 29.142
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.118,
+      "mae": 5.462,
+      "sd": 7.222,
+      "p95_abs": 13.837,
+      "max_abs": 21.476
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.807,
+      "mae": 2.562,
+      "sd": 3.068,
+      "p95_abs": 5.756,
+      "max_abs": 7.369
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.939,
+      "mae": 1.794,
+      "sd": 1.964,
+      "p95_abs": 3.927,
+      "max_abs": 4.307
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.571,
+      "mae": 1.511,
+      "sd": 1.795,
+      "p95_abs": 3.476,
+      "max_abs": 4.306
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.958,
+      "mae": 1.76,
+      "sd": 2.094,
+      "p95_abs": 4.751,
+      "max_abs": 6.227
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.479,
+      "mae": 0.982,
+      "sd": 1.216,
+      "p95_abs": 2.719,
+      "max_abs": 4.393
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.807,
+      "mae": 8.321,
+      "sd": 12.93,
+      "p95_abs": 18.154,
+      "max_abs": 72.396
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 2.219,
+      "mae": 7.324,
+      "sd": 10.19,
+      "p95_abs": 22.776,
+      "max_abs": 40.222
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 1.072,
+      "mae": 7.698,
+      "sd": 10.188,
+      "p95_abs": 19.291,
+      "max_abs": 34.185
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.331,
+      "mae": 6.165,
+      "sd": 7.31,
+      "p95_abs": 12.419,
+      "max_abs": 14.661
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.574,
+      "mae": 3.002,
+      "sd": 3.509,
+      "p95_abs": 6.324,
+      "max_abs": 7.409
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.982,
+      "mae": 4.203,
+      "sd": 4.972,
+      "p95_abs": 9.417,
+      "max_abs": 10.338
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.308,
+      "mae": 2.966,
+      "sd": 3.546,
+      "p95_abs": 6.974,
+      "max_abs": 10.308
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.615,
+      "mae": 1.363,
+      "sd": 1.683,
+      "p95_abs": 3.355,
+      "max_abs": 6.362
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.42,
+      "mae": 4.113,
+      "sd": 8.052,
+      "p95_abs": 9.741,
+      "max_abs": 51.105
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.928,
+      "mae": 4.799,
+      "sd": 6.857,
+      "p95_abs": 15.241,
+      "max_abs": 25.775
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.814,
+      "mae": 4.419,
+      "sd": 5.759,
+      "p95_abs": 10.99,
+      "max_abs": 17.613
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.207,
+      "mae": 1.336,
+      "sd": 1.754,
+      "p95_abs": 3.329,
+      "max_abs": 5.739
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.666,
+      "mae": 1.488,
+      "sd": 1.707,
+      "p95_abs": 3.505,
+      "max_abs": 4.213
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.979,
+      "mae": 1.227,
+      "sd": 1.084,
+      "p95_abs": 2.35,
+      "max_abs": 3.216
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.226,
+      "mae": 1.796,
+      "sd": 1.972,
+      "p95_abs": 4.574,
+      "max_abs": 5.392
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.587,
+      "mae": 0.955,
+      "sd": 1.096,
+      "p95_abs": 2.214,
+      "max_abs": 3.795
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {
+    "armpit": 6
+   },
+   "phenotype_param_mae": {
+    "gender": 0.164,
+    "age": 0.161,
+    "muscle": 0.233,
+    "weight": 0.261,
+    "height": 0.116,
+    "proportions": 0.17
+   }
+  },
+  "typical|kp+sil": {
+   "noise": {
+    "name": "typical",
+    "kp_bias_px": 8.0,
+    "kp_jitter_px": 5.0,
+    "frames": 30,
+    "mask_edge_px": 2.0
+   },
+   "silhouette_breadths": true,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.74,
+     "mae": 1.087,
+     "sd": 1.093,
+     "p95_abs": 2.379,
+     "max_abs": 3.898
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": 0.003,
+     "mae": 0.266,
+     "sd": 0.326,
+     "p95_abs": 0.547,
+     "max_abs": 0.89
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.318,
+     "mae": 1.694,
+     "sd": 2.257,
+     "p95_abs": 4.418,
+     "max_abs": 7.903
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": 0.133,
+     "mae": 1.843,
+     "sd": 2.266,
+     "p95_abs": 3.548,
+     "max_abs": 7.574
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": 1.019,
+     "mae": 2.626,
+     "sd": 3.103,
+     "p95_abs": 6.415,
+     "max_abs": 7.096
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 1.282,
+      "mae": 1.894,
+      "sd": 1.886,
+      "p95_abs": 4.083,
+      "max_abs": 6.182
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.369,
+      "mae": 2.45,
+      "sd": 3.298,
+      "p95_abs": 6.961,
+      "max_abs": 9.592
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.843,
+      "mae": 2.409,
+      "sd": 2.931,
+      "p95_abs": 5.636,
+      "max_abs": 7.558
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 1.138,
+      "mae": 1.977,
+      "sd": 2.287,
+      "p95_abs": 5.35,
+      "max_abs": 7.494
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.187,
+      "mae": 1.529,
+      "sd": 1.89,
+      "p95_abs": 3.868,
+      "max_abs": 4.177
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.035,
+      "mae": 0.936,
+      "sd": 1.244,
+      "p95_abs": 2.781,
+      "max_abs": 3.453
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.854,
+      "mae": 1.123,
+      "sd": 1.073,
+      "p95_abs": 2.509,
+      "max_abs": 3.219
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.577,
+      "mae": 1.096,
+      "sd": 1.492,
+      "p95_abs": 4.225,
+      "max_abs": 5.562
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.31,
+      "mae": 0.645,
+      "sd": 0.784,
+      "p95_abs": 1.573,
+      "max_abs": 2.544
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": 0.007,
+      "mae": 0.468,
+      "sd": 0.571,
+      "p95_abs": 1.081,
+      "max_abs": 1.394
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.312,
+      "mae": 2.434,
+      "sd": 3.224,
+      "p95_abs": 6.575,
+      "max_abs": 9.617
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.276,
+      "mae": 2.195,
+      "sd": 2.866,
+      "p95_abs": 5.827,
+      "max_abs": 7.683
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.413,
+      "mae": 1.74,
+      "sd": 2.228,
+      "p95_abs": 4.022,
+      "max_abs": 7.663
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.426,
+      "mae": 1.235,
+      "sd": 1.54,
+      "p95_abs": 2.96,
+      "max_abs": 3.563
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.309,
+      "mae": 0.93,
+      "sd": 1.192,
+      "p95_abs": 2.572,
+      "max_abs": 3.463
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.445,
+      "mae": 0.815,
+      "sd": 0.949,
+      "p95_abs": 2.244,
+      "max_abs": 2.75
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.324,
+      "mae": 1.06,
+      "sd": 1.533,
+      "p95_abs": 4.103,
+      "max_abs": 6.03
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.201,
+      "mae": 0.61,
+      "sd": 0.78,
+      "p95_abs": 1.505,
+      "max_abs": 2.741
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 0.525,
+      "mae": 2.957,
+      "sd": 4.001,
+      "p95_abs": 7.912,
+      "max_abs": 15.335
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.017,
+      "mae": 3.036,
+      "sd": 3.979,
+      "p95_abs": 7.322,
+      "max_abs": 14.642
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.522,
+      "mae": 2.68,
+      "sd": 3.525,
+      "p95_abs": 6.577,
+      "max_abs": 12.361
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.695,
+      "mae": 2.268,
+      "sd": 3.06,
+      "p95_abs": 6.47,
+      "max_abs": 11.183
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.173,
+      "mae": 1.991,
+      "sd": 2.644,
+      "p95_abs": 5.597,
+      "max_abs": 7.273
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.18,
+      "mae": 1.209,
+      "sd": 1.528,
+      "p95_abs": 2.839,
+      "max_abs": 5.124
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.618,
+      "mae": 1.364,
+      "sd": 1.843,
+      "p95_abs": 3.925,
+      "max_abs": 7.806
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.444,
+      "mae": 1.337,
+      "sd": 1.949,
+      "p95_abs": 3.499,
+      "max_abs": 9.392
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.246,
+      "mae": 0.655,
+      "sd": 0.936,
+      "p95_abs": 1.762,
+      "max_abs": 4.153
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": 0.202,
+      "mae": 3.185,
+      "sd": 3.869,
+      "p95_abs": 5.996,
+      "max_abs": 12.009
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.213,
+      "mae": 2.895,
+      "sd": 3.75,
+      "p95_abs": 7.52,
+      "max_abs": 11.599
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.35,
+      "mae": 2.499,
+      "sd": 3.274,
+      "p95_abs": 7.389,
+      "max_abs": 8.285
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.507,
+      "mae": 2.395,
+      "sd": 3.122,
+      "p95_abs": 6.295,
+      "max_abs": 8.474
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.336,
+      "mae": 1.897,
+      "sd": 2.434,
+      "p95_abs": 4.838,
+      "max_abs": 6.388
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.262,
+      "mae": 1.109,
+      "sd": 1.436,
+      "p95_abs": 2.755,
+      "max_abs": 4.253
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.508,
+      "mae": 1.282,
+      "sd": 1.609,
+      "p95_abs": 3.688,
+      "max_abs": 4.224
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.368,
+      "mae": 1.293,
+      "sd": 1.8,
+      "p95_abs": 4.062,
+      "max_abs": 6.885
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.217,
+      "mae": 0.62,
+      "sd": 0.835,
+      "p95_abs": 1.536,
+      "max_abs": 3.1
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": 1.784,
+      "mae": 4.631,
+      "sd": 5.555,
+      "p95_abs": 11.695,
+      "max_abs": 13.652
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.624,
+      "mae": 3.262,
+      "sd": 4.345,
+      "p95_abs": 8.5,
+      "max_abs": 11.78
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.065,
+      "mae": 3.12,
+      "sd": 3.849,
+      "p95_abs": 7.921,
+      "max_abs": 10.784
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 1.415,
+      "mae": 2.995,
+      "sd": 3.673,
+      "p95_abs": 8.735,
+      "max_abs": 11.533
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.422,
+      "mae": 2.324,
+      "sd": 2.957,
+      "p95_abs": 5.811,
+      "max_abs": 8.461
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.072,
+      "mae": 1.336,
+      "sd": 1.684,
+      "p95_abs": 2.964,
+      "max_abs": 4.275
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.02,
+      "mae": 1.842,
+      "sd": 2.137,
+      "p95_abs": 4.611,
+      "max_abs": 5.613
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.684,
+      "mae": 1.537,
+      "sd": 1.99,
+      "p95_abs": 3.441,
+      "max_abs": 7.139
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.352,
+      "mae": 0.737,
+      "sd": 0.932,
+      "p95_abs": 1.69,
+      "max_abs": 3.207
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.121,
+      "mae": 6.396,
+      "sd": 7.75,
+      "p95_abs": 14.038,
+      "max_abs": 18.011
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.423,
+      "mae": 5.058,
+      "sd": 6.197,
+      "p95_abs": 10.939,
+      "max_abs": 14.852
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.661,
+      "mae": 7.249,
+      "sd": 8.55,
+      "p95_abs": 14.821,
+      "max_abs": 15.581
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.573,
+      "mae": 6.203,
+      "sd": 7.023,
+      "p95_abs": 11.592,
+      "max_abs": 12.818
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.235,
+      "mae": 2.55,
+      "sd": 3.061,
+      "p95_abs": 5.558,
+      "max_abs": 6.869
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.421,
+      "mae": 4.013,
+      "sd": 4.656,
+      "p95_abs": 7.718,
+      "max_abs": 10.345
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.392,
+      "mae": 2.71,
+      "sd": 3.133,
+      "p95_abs": 5.278,
+      "max_abs": 6.417
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.213,
+      "mae": 1.076,
+      "sd": 1.307,
+      "p95_abs": 2.515,
+      "max_abs": 2.848
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": -0.316,
+      "mae": 2.398,
+      "sd": 3.166,
+      "p95_abs": 6.391,
+      "max_abs": 9.266
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.271,
+      "mae": 2.157,
+      "sd": 2.818,
+      "p95_abs": 5.589,
+      "max_abs": 7.457
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.406,
+      "mae": 1.661,
+      "sd": 2.163,
+      "p95_abs": 4.102,
+      "max_abs": 7.358
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.429,
+      "mae": 1.258,
+      "sd": 1.54,
+      "p95_abs": 2.843,
+      "max_abs": 3.611
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.309,
+      "mae": 0.917,
+      "sd": 1.175,
+      "p95_abs": 2.583,
+      "max_abs": 3.323
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.443,
+      "mae": 0.828,
+      "sd": 0.965,
+      "p95_abs": 2.265,
+      "max_abs": 2.676
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.322,
+      "mae": 1.053,
+      "sd": 1.522,
+      "p95_abs": 4.109,
+      "max_abs": 5.98
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.2,
+      "mae": 0.606,
+      "sd": 0.777,
+      "p95_abs": 1.416,
+      "max_abs": 2.72
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {
+    "armpit": 3
+   },
+   "phenotype_param_mae": {
+    "gender": 0.127,
+    "age": 0.102,
+    "muscle": 0.198,
+    "weight": 0.206,
+    "height": 0.074,
+    "proportions": 0.136
+   }
+  },
+  "poor|kp": {
+   "noise": {
+    "name": "poor",
+    "kp_bias_px": 15.0,
+    "kp_jitter_px": 8.0,
+    "frames": 30,
+    "mask_edge_px": 4.0
+   },
+   "silhouette_breadths": false,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.824,
+     "mae": 1.074,
+     "sd": 1.102,
+     "p95_abs": 2.557,
+     "max_abs": 4.006
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": 0.081,
+     "mae": 0.232,
+     "sd": 0.294,
+     "p95_abs": 0.573,
+     "max_abs": 0.954
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.45,
+     "mae": 2.661,
+     "sd": 3.233,
+     "p95_abs": 6.361,
+     "max_abs": 7.877
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": -0.232,
+     "mae": 2.216,
+     "sd": 2.781,
+     "p95_abs": 5.158,
+     "max_abs": 9.048
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": 0.14,
+     "mae": 3.335,
+     "sd": 4.094,
+     "p95_abs": 7.394,
+     "max_abs": 9.722
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 1.427,
+      "mae": 1.885,
+      "sd": 1.949,
+      "p95_abs": 4.389,
+      "max_abs": 6.679
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.84,
+      "mae": 8.073,
+      "sd": 12.288,
+      "p95_abs": 18.133,
+      "max_abs": 66.338
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.678,
+      "mae": 8.012,
+      "sd": 11.001,
+      "p95_abs": 23.23,
+      "max_abs": 35.262
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.443,
+      "mae": 8.386,
+      "sd": 11.188,
+      "p95_abs": 21.193,
+      "max_abs": 36.452
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.827,
+      "mae": 2.703,
+      "sd": 3.164,
+      "p95_abs": 5.741,
+      "max_abs": 7.134
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.535,
+      "mae": 2.167,
+      "sd": 2.679,
+      "p95_abs": 5.03,
+      "max_abs": 6.893
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.988,
+      "mae": 1.285,
+      "sd": 1.378,
+      "p95_abs": 3.704,
+      "max_abs": 4.06
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.668,
+      "mae": 2.879,
+      "sd": 3.684,
+      "p95_abs": 7.089,
+      "max_abs": 8.792
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.545,
+      "mae": 1.242,
+      "sd": 1.502,
+      "p95_abs": 2.913,
+      "max_abs": 4.511
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": 0.143,
+      "mae": 0.4,
+      "sd": 0.503,
+      "p95_abs": 0.93,
+      "max_abs": 1.595
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.145,
+      "mae": 7.729,
+      "sd": 12.246,
+      "p95_abs": 16.357,
+      "max_abs": 67.535
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.101,
+      "mae": 7.812,
+      "sd": 10.879,
+      "p95_abs": 21.637,
+      "max_abs": 36.07
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.271,
+      "mae": 8.417,
+      "sd": 11.17,
+      "p95_abs": 19.464,
+      "max_abs": 36.367
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.437,
+      "mae": 2.641,
+      "sd": 2.911,
+      "p95_abs": 6.082,
+      "max_abs": 7.437
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.811,
+      "mae": 2.132,
+      "sd": 2.538,
+      "p95_abs": 4.973,
+      "max_abs": 7.118
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.575,
+      "mae": 1.098,
+      "sd": 1.225,
+      "p95_abs": 2.608,
+      "max_abs": 3.249
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.404,
+      "mae": 2.778,
+      "sd": 3.54,
+      "p95_abs": 7.017,
+      "max_abs": 9.022
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.433,
+      "mae": 1.179,
+      "sd": 1.476,
+      "p95_abs": 2.804,
+      "max_abs": 4.552
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 0.863,
+      "mae": 4.657,
+      "sd": 5.688,
+      "p95_abs": 10.058,
+      "max_abs": 14.624
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.54,
+      "mae": 8.46,
+      "sd": 12.45,
+      "p95_abs": 19.733,
+      "max_abs": 63.161
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.44,
+      "mae": 8.174,
+      "sd": 11.205,
+      "p95_abs": 23.334,
+      "max_abs": 33.117
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.177,
+      "mae": 8.958,
+      "sd": 12.065,
+      "p95_abs": 22.846,
+      "max_abs": 33.991
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.107,
+      "mae": 2.856,
+      "sd": 3.35,
+      "p95_abs": 7.544,
+      "max_abs": 9.365
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.656,
+      "mae": 2.295,
+      "sd": 2.791,
+      "p95_abs": 5.463,
+      "max_abs": 7.67
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.8,
+      "mae": 1.703,
+      "sd": 1.962,
+      "p95_abs": 4.109,
+      "max_abs": 5.47
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.559,
+      "mae": 2.931,
+      "sd": 3.732,
+      "p95_abs": 7.095,
+      "max_abs": 9.413
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.502,
+      "mae": 1.361,
+      "sd": 1.636,
+      "p95_abs": 3.18,
+      "max_abs": 4.808
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": -0.371,
+      "mae": 3.866,
+      "sd": 4.864,
+      "p95_abs": 9.696,
+      "max_abs": 15.838
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.914,
+      "mae": 8.132,
+      "sd": 12.809,
+      "p95_abs": 18.025,
+      "max_abs": 67.231
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.938,
+      "mae": 8.263,
+      "sd": 11.519,
+      "p95_abs": 20.48,
+      "max_abs": 41.48
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.466,
+      "mae": 9.14,
+      "sd": 12.508,
+      "p95_abs": 22.988,
+      "max_abs": 47.891
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.701,
+      "mae": 2.891,
+      "sd": 3.119,
+      "p95_abs": 6.776,
+      "max_abs": 8.949
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.908,
+      "mae": 2.315,
+      "sd": 2.736,
+      "p95_abs": 5.407,
+      "max_abs": 6.617
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.408,
+      "mae": 1.51,
+      "sd": 1.803,
+      "p95_abs": 3.574,
+      "max_abs": 4.045
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.307,
+      "mae": 2.813,
+      "sd": 3.657,
+      "p95_abs": 7.381,
+      "max_abs": 9.277
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.4,
+      "mae": 1.27,
+      "sd": 1.626,
+      "p95_abs": 3.086,
+      "max_abs": 5.489
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": 0.267,
+      "mae": 5.819,
+      "sd": 7.138,
+      "p95_abs": 13.167,
+      "max_abs": 15.471
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.22,
+      "mae": 8.108,
+      "sd": 13.145,
+      "p95_abs": 21.257,
+      "max_abs": 70.116
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.183,
+      "mae": 8.559,
+      "sd": 11.922,
+      "p95_abs": 22.805,
+      "max_abs": 37.839
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.133,
+      "mae": 9.635,
+      "sd": 12.791,
+      "p95_abs": 23.55,
+      "max_abs": 43.467
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.402,
+      "mae": 3.455,
+      "sd": 3.866,
+      "p95_abs": 6.865,
+      "max_abs": 10.159
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.808,
+      "mae": 2.155,
+      "sd": 2.513,
+      "p95_abs": 4.686,
+      "max_abs": 6.254
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.61,
+      "mae": 2.132,
+      "sd": 2.467,
+      "p95_abs": 4.551,
+      "max_abs": 5.384
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.418,
+      "mae": 2.967,
+      "sd": 3.739,
+      "p95_abs": 7.522,
+      "max_abs": 9.891
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.452,
+      "mae": 1.348,
+      "sd": 1.722,
+      "p95_abs": 3.537,
+      "max_abs": 4.862
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.265,
+      "mae": 9.862,
+      "sd": 14.37,
+      "p95_abs": 22.476,
+      "max_abs": 72.155
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.368,
+      "mae": 10.08,
+      "sd": 13.353,
+      "p95_abs": 30.197,
+      "max_abs": 39.189
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.01,
+      "mae": 11.374,
+      "sd": 14.658,
+      "p95_abs": 29.394,
+      "max_abs": 36.241
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.686,
+      "mae": 6.003,
+      "sd": 7.07,
+      "p95_abs": 12.088,
+      "max_abs": 16.264
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.784,
+      "mae": 3.057,
+      "sd": 3.636,
+      "p95_abs": 6.397,
+      "max_abs": 8.193
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.528,
+      "mae": 4.223,
+      "sd": 4.967,
+      "p95_abs": 8.593,
+      "max_abs": 9.47
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.447,
+      "mae": 3.657,
+      "sd": 4.536,
+      "p95_abs": 9.349,
+      "max_abs": 9.939
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.452,
+      "mae": 1.626,
+      "sd": 1.975,
+      "p95_abs": 3.857,
+      "max_abs": 5.096
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 1.06,
+      "mae": 7.672,
+      "sd": 12.141,
+      "p95_abs": 16.11,
+      "max_abs": 66.656
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.035,
+      "mae": 7.783,
+      "sd": 10.832,
+      "p95_abs": 21.413,
+      "max_abs": 35.477
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.355,
+      "mae": 8.356,
+      "sd": 11.1,
+      "p95_abs": 19.816,
+      "max_abs": 36.007
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.505,
+      "mae": 2.671,
+      "sd": 2.914,
+      "p95_abs": 6.298,
+      "max_abs": 7.333
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.842,
+      "mae": 2.137,
+      "sd": 2.536,
+      "p95_abs": 5.014,
+      "max_abs": 7.113
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.529,
+      "mae": 1.093,
+      "sd": 1.226,
+      "p95_abs": 2.583,
+      "max_abs": 3.228
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 0.375,
+      "mae": 2.767,
+      "sd": 3.531,
+      "p95_abs": 7.012,
+      "max_abs": 9.027
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.42,
+      "mae": 1.169,
+      "sd": 1.467,
+      "p95_abs": 2.797,
+      "max_abs": 4.449
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {
+    "armpit": 13
+   },
+   "phenotype_param_mae": {
+    "gender": 0.296,
+    "age": 0.223,
+    "muscle": 0.319,
+    "weight": 0.299,
+    "height": 0.155,
+    "proportions": 0.257
+   }
+  },
+  "poor|kp+sil": {
+   "noise": {
+    "name": "poor",
+    "kp_bias_px": 15.0,
+    "kp_jitter_px": 8.0,
+    "frames": 30,
+    "mask_edge_px": 4.0
+   },
+   "silhouette_breadths": true,
+   "clothing": "none (nude synthetic body)",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.427,
+     "mae": 1.058,
+     "sd": 1.265,
+     "p95_abs": 2.601,
+     "max_abs": 3.388
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": 0.001,
+     "mae": 0.26,
+     "sd": 0.313,
+     "p95_abs": 0.537,
+     "max_abs": 0.762
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 0.922,
+     "mae": 2.525,
+     "sd": 3.136,
+     "p95_abs": 6.616,
+     "max_abs": 7.391
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": 0.05,
+     "mae": 1.709,
+     "sd": 2.36,
+     "p95_abs": 5.165,
+     "max_abs": 8.537
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": 0.482,
+     "mae": 2.989,
+     "sd": 3.555,
+     "p95_abs": 6.193,
+     "max_abs": 7.776
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 0.744,
+      "mae": 1.851,
+      "sd": 2.246,
+      "p95_abs": 4.51,
+      "max_abs": 6.34
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.471,
+      "mae": 3.788,
+      "sd": 4.703,
+      "p95_abs": 8.872,
+      "max_abs": 10.895
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.889,
+      "mae": 3.832,
+      "sd": 4.832,
+      "p95_abs": 8.837,
+      "max_abs": 14.413
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.115,
+      "mae": 4.303,
+      "sd": 5.172,
+      "p95_abs": 9.075,
+      "max_abs": 14.322
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.03,
+      "mae": 2.359,
+      "sd": 2.844,
+      "p95_abs": 5.139,
+      "max_abs": 6.804
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.232,
+      "mae": 2.074,
+      "sd": 2.597,
+      "p95_abs": 5.985,
+      "max_abs": 6.912
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.035,
+      "mae": 1.354,
+      "sd": 1.33,
+      "p95_abs": 3.504,
+      "max_abs": 4.48
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.153,
+      "mae": 2.058,
+      "sd": 2.305,
+      "p95_abs": 5.193,
+      "max_abs": 6.319
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.533,
+      "mae": 0.952,
+      "sd": 1.095,
+      "p95_abs": 2.384,
+      "max_abs": 3.575
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": 0.009,
+      "mae": 0.454,
+      "sd": 0.543,
+      "p95_abs": 0.914,
+      "max_abs": 1.265
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.084,
+      "mae": 3.736,
+      "sd": 4.576,
+      "p95_abs": 8.066,
+      "max_abs": 10.663
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.567,
+      "mae": 3.728,
+      "sd": 4.783,
+      "p95_abs": 8.558,
+      "max_abs": 14.347
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.305,
+      "mae": 4.081,
+      "sd": 5.052,
+      "p95_abs": 9.464,
+      "max_abs": 15.678
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.372,
+      "mae": 2.421,
+      "sd": 2.719,
+      "p95_abs": 5.717,
+      "max_abs": 7.171
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.385,
+      "mae": 2.078,
+      "sd": 2.545,
+      "p95_abs": 4.991,
+      "max_abs": 7.182
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.799,
+      "mae": 1.213,
+      "sd": 1.243,
+      "p95_abs": 2.918,
+      "max_abs": 3.111
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.002,
+      "mae": 1.856,
+      "sd": 2.189,
+      "p95_abs": 5.086,
+      "max_abs": 6.204
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.466,
+      "mae": 0.872,
+      "sd": 1.053,
+      "p95_abs": 2.341,
+      "max_abs": 3.561
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 1.7,
+      "mae": 4.383,
+      "sd": 5.379,
+      "p95_abs": 11.312,
+      "max_abs": 13.852
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.997,
+      "mae": 4.517,
+      "sd": 5.886,
+      "p95_abs": 12.915,
+      "max_abs": 15.549
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 1.297,
+      "mae": 3.946,
+      "sd": 5.006,
+      "p95_abs": 9.514,
+      "max_abs": 16.945
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.646,
+      "mae": 4.96,
+      "sd": 6.267,
+      "p95_abs": 12.248,
+      "max_abs": 14.762
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.599,
+      "mae": 2.23,
+      "sd": 2.872,
+      "p95_abs": 5.572,
+      "max_abs": 7.851
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.016,
+      "mae": 2.319,
+      "sd": 2.964,
+      "p95_abs": 5.05,
+      "max_abs": 8.823
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.341,
+      "mae": 1.88,
+      "sd": 1.808,
+      "p95_abs": 4.113,
+      "max_abs": 5.252
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.338,
+      "mae": 2.162,
+      "sd": 2.385,
+      "p95_abs": 5.463,
+      "max_abs": 5.842
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.607,
+      "mae": 0.948,
+      "sd": 1.067,
+      "p95_abs": 2.577,
+      "max_abs": 3.048
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": 0.123,
+      "mae": 3.001,
+      "sd": 4.131,
+      "p95_abs": 8.077,
+      "max_abs": 14.776
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.154,
+      "mae": 4.356,
+      "sd": 5.318,
+      "p95_abs": 9.795,
+      "max_abs": 11.499
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.615,
+      "mae": 3.756,
+      "sd": 4.944,
+      "p95_abs": 9.578,
+      "max_abs": 15.169
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.248,
+      "mae": 4.143,
+      "sd": 5.136,
+      "p95_abs": 9.732,
+      "max_abs": 12.091
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.331,
+      "mae": 2.637,
+      "sd": 2.993,
+      "p95_abs": 6.174,
+      "max_abs": 7.111
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.356,
+      "mae": 2.309,
+      "sd": 2.846,
+      "p95_abs": 5.398,
+      "max_abs": 7.3
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.831,
+      "mae": 1.451,
+      "sd": 1.621,
+      "p95_abs": 3.796,
+      "max_abs": 4.403
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.018,
+      "mae": 1.979,
+      "sd": 2.227,
+      "p95_abs": 4.294,
+      "max_abs": 5.8
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.48,
+      "mae": 0.918,
+      "sd": 1.112,
+      "p95_abs": 2.427,
+      "max_abs": 3.72
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": 0.897,
+      "mae": 5.162,
+      "sd": 6.073,
+      "p95_abs": 10.775,
+      "max_abs": 13.195
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.476,
+      "mae": 3.733,
+      "sd": 4.483,
+      "p95_abs": 9.013,
+      "max_abs": 10.669
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.876,
+      "mae": 3.613,
+      "sd": 4.721,
+      "p95_abs": 9.955,
+      "max_abs": 14.352
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 0.181,
+      "mae": 5.161,
+      "sd": 6.148,
+      "p95_abs": 11.294,
+      "max_abs": 13.194
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.941,
+      "mae": 3.226,
+      "sd": 4.034,
+      "p95_abs": 8.176,
+      "max_abs": 10.864
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.231,
+      "mae": 1.937,
+      "sd": 2.51,
+      "p95_abs": 5.077,
+      "max_abs": 6.732
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.078,
+      "mae": 1.916,
+      "sd": 2.187,
+      "p95_abs": 4.453,
+      "max_abs": 6.031
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.162,
+      "mae": 2.166,
+      "sd": 2.446,
+      "p95_abs": 5.281,
+      "max_abs": 6.506
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.536,
+      "mae": 0.958,
+      "sd": 1.128,
+      "p95_abs": 2.251,
+      "max_abs": 3.562
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.346,
+      "mae": 7.278,
+      "sd": 9.184,
+      "p95_abs": 16.872,
+      "max_abs": 21.121
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.788,
+      "mae": 6.828,
+      "sd": 8.06,
+      "p95_abs": 14.983,
+      "max_abs": 20.357
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.061,
+      "mae": 8.105,
+      "sd": 9.647,
+      "p95_abs": 14.889,
+      "max_abs": 20.337
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.512,
+      "mae": 6.66,
+      "sd": 7.49,
+      "p95_abs": 13.148,
+      "max_abs": 13.509
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.296,
+      "mae": 3.141,
+      "sd": 3.968,
+      "p95_abs": 7.379,
+      "max_abs": 9.112
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.787,
+      "mae": 4.139,
+      "sd": 4.886,
+      "p95_abs": 8.933,
+      "max_abs": 11.002
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.096,
+      "mae": 3.126,
+      "sd": 3.793,
+      "p95_abs": 7.625,
+      "max_abs": 9.896
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.506,
+      "mae": 1.528,
+      "sd": 1.764,
+      "p95_abs": 2.906,
+      "max_abs": 4.842
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 0.079,
+      "mae": 3.709,
+      "sd": 4.563,
+      "p95_abs": 7.9,
+      "max_abs": 10.119
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 0.564,
+      "mae": 3.752,
+      "sd": 4.786,
+      "p95_abs": 8.375,
+      "max_abs": 13.863
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": -0.31,
+      "mae": 4.082,
+      "sd": 5.032,
+      "p95_abs": 9.223,
+      "max_abs": 15.397
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.378,
+      "mae": 2.407,
+      "sd": 2.69,
+      "p95_abs": 5.749,
+      "max_abs": 6.684
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": -0.386,
+      "mae": 2.078,
+      "sd": 2.542,
+      "p95_abs": 4.962,
+      "max_abs": 7.066
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.796,
+      "mae": 1.234,
+      "sd": 1.265,
+      "p95_abs": 2.956,
+      "max_abs": 3.282
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 1.002,
+      "mae": 1.867,
+      "sd": 2.208,
+      "p95_abs": 4.962,
+      "max_abs": 6.229
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 0.465,
+      "mae": 0.876,
+      "sd": 1.052,
+      "p95_abs": 2.289,
+      "max_abs": 3.458
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {
+    "armpit": 5
+   },
+   "phenotype_param_mae": {
+    "gender": 0.228,
+    "age": 0.207,
+    "muscle": 0.241,
+    "weight": 0.3,
+    "height": 0.137,
+    "proportions": 0.213
+   }
+  },
+  "typical|kp+sil|loose": {
+   "noise": {
+    "name": "typical",
+    "kp_bias_px": 8.0,
+    "kp_jitter_px": 5.0,
+    "frames": 30,
+    "mask_edge_px": 2.0
+   },
+   "silhouette_breadths": true,
+   "clothing": "loose",
+   "scale_relative_error_pct": {
+    "user_height_self_report": {
+     "n": 60,
+     "bias": 0.389,
+     "mae": 1.053,
+     "sd": 1.206,
+     "p95_abs": 2.334,
+     "max_abs": 2.777
+    },
+    "user_height_measured": {
+     "n": 60,
+     "bias": 0.019,
+     "mae": 0.227,
+     "sd": 0.295,
+     "p95_abs": 0.518,
+     "max_abs": 0.829
+    },
+    "floor_plane_camera_height": {
+     "n": 60,
+     "bias": 1.098,
+     "mae": 1.733,
+     "sd": 1.932,
+     "p95_abs": 4.687,
+     "max_abs": 5.655
+    },
+    "standing_spot_marker": {
+     "n": 60,
+     "bias": 0.798,
+     "mae": 1.882,
+     "sd": 2.16,
+     "p95_abs": 3.843,
+     "max_abs": 6.025
+    },
+    "handheld_card": {
+     "n": 60,
+     "bias": 0.644,
+     "mae": 2.664,
+     "sd": 3.332,
+     "p95_abs": 6.078,
+     "max_abs": 7.828
+    },
+    "population_prior": {
+     "n": 60,
+     "bias": 0.669,
+     "mae": 7.206,
+     "sd": 8.366,
+     "p95_abs": 15.334,
+     "max_abs": 16.432
+    }
+   },
+   "measurement_error_cm": {
+    "user_height_self_report": {
+     "height": {
+      "n": 60,
+      "bias": 0.71,
+      "mae": 1.853,
+      "sd": 2.123,
+      "p95_abs": 3.862,
+      "max_abs": 5.037
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 9.608,
+      "mae": 9.646,
+      "sd": 13.357,
+      "p95_abs": 26.226,
+      "max_abs": 63.443
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 12.866,
+      "mae": 12.866,
+      "sd": 5.572,
+      "p95_abs": 23.093,
+      "max_abs": 24.65
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 9.901,
+      "mae": 9.933,
+      "sd": 4.699,
+      "p95_abs": 17.636,
+      "max_abs": 18.781
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.547,
+      "mae": 1.275,
+      "sd": 1.532,
+      "p95_abs": 2.564,
+      "max_abs": 4.775
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.916,
+      "mae": 1.361,
+      "sd": 1.493,
+      "p95_abs": 3.48,
+      "max_abs": 5.635
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.902,
+      "mae": 1.185,
+      "sd": 1.134,
+      "p95_abs": 2.437,
+      "max_abs": 3.25
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 3.006,
+      "mae": 3.105,
+      "sd": 1.746,
+      "p95_abs": 5.85,
+      "max_abs": 7.627
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 1.932,
+      "mae": 1.946,
+      "sd": 1.015,
+      "p95_abs": 3.392,
+      "max_abs": 4.046
+     }
+    },
+    "user_height_measured": {
+     "height": {
+      "n": 60,
+      "bias": 0.028,
+      "mae": 0.393,
+      "sd": 0.508,
+      "p95_abs": 0.884,
+      "max_abs": 1.512
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 9.203,
+      "mae": 9.25,
+      "sd": 13.227,
+      "p95_abs": 24.804,
+      "max_abs": 63.901
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 12.516,
+      "mae": 12.516,
+      "sd": 5.362,
+      "p95_abs": 21.414,
+      "max_abs": 24.994
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 9.474,
+      "mae": 9.474,
+      "sd": 4.219,
+      "p95_abs": 16.655,
+      "max_abs": 18.249
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.875,
+      "mae": 1.232,
+      "sd": 1.302,
+      "p95_abs": 3.03,
+      "max_abs": 4.162
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.772,
+      "mae": 1.289,
+      "sd": 1.508,
+      "p95_abs": 2.955,
+      "max_abs": 5.959
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.682,
+      "mae": 0.944,
+      "sd": 0.955,
+      "p95_abs": 2.28,
+      "max_abs": 2.354
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 2.862,
+      "mae": 2.95,
+      "sd": 1.674,
+      "p95_abs": 5.646,
+      "max_abs": 6.897
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 1.866,
+      "mae": 1.889,
+      "sd": 0.964,
+      "p95_abs": 3.401,
+      "max_abs": 3.811
+     }
+    },
+    "floor_plane_camera_height": {
+     "height": {
+      "n": 60,
+      "bias": 1.971,
+      "mae": 3.051,
+      "sd": 3.408,
+      "p95_abs": 8.649,
+      "max_abs": 11.065
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 10.352,
+      "mae": 10.404,
+      "sd": 13.595,
+      "p95_abs": 30.393,
+      "max_abs": 64.131
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 13.518,
+      "mae": 13.518,
+      "sd": 5.946,
+      "p95_abs": 26.138,
+      "max_abs": 27.611
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 10.693,
+      "mae": 10.693,
+      "sd": 5.294,
+      "p95_abs": 19.321,
+      "max_abs": 23.323
+     },
+     "inseam": {
+      "n": 60,
+      "bias": 0.055,
+      "mae": 1.346,
+      "sd": 1.714,
+      "p95_abs": 3.315,
+      "max_abs": 4.741
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 1.189,
+      "mae": 1.489,
+      "sd": 1.461,
+      "p95_abs": 3.747,
+      "max_abs": 4.974
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.307,
+      "mae": 1.486,
+      "sd": 1.366,
+      "p95_abs": 3.562,
+      "max_abs": 4.848
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 3.277,
+      "mae": 3.356,
+      "sd": 1.888,
+      "p95_abs": 6.144,
+      "max_abs": 7.55
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 2.053,
+      "mae": 2.073,
+      "sd": 1.09,
+      "p95_abs": 3.695,
+      "max_abs": 4.554
+     }
+    },
+    "standing_spot_marker": {
+     "height": {
+      "n": 60,
+      "bias": 1.373,
+      "mae": 3.278,
+      "sd": 3.728,
+      "p95_abs": 7.142,
+      "max_abs": 9.511
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 10.045,
+      "mae": 10.219,
+      "sd": 14.037,
+      "p95_abs": 29.415,
+      "max_abs": 67.361
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 13.219,
+      "mae": 13.219,
+      "sd": 6.193,
+      "p95_abs": 25.418,
+      "max_abs": 28.876
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 10.327,
+      "mae": 10.333,
+      "sd": 5.396,
+      "p95_abs": 18.643,
+      "max_abs": 22.168
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.241,
+      "mae": 1.485,
+      "sd": 1.84,
+      "p95_abs": 3.317,
+      "max_abs": 4.433
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 1.059,
+      "mae": 1.423,
+      "sd": 1.453,
+      "p95_abs": 3.57,
+      "max_abs": 5.204
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.116,
+      "mae": 1.567,
+      "sd": 1.661,
+      "p95_abs": 4.116,
+      "max_abs": 5.532
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 3.148,
+      "mae": 3.228,
+      "sd": 1.891,
+      "p95_abs": 6.451,
+      "max_abs": 7.442
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 1.997,
+      "mae": 2.033,
+      "sd": 1.113,
+      "p95_abs": 3.805,
+      "max_abs": 4.772
+     }
+    },
+    "handheld_card": {
+     "height": {
+      "n": 60,
+      "bias": 1.161,
+      "mae": 4.647,
+      "sd": 5.786,
+      "p95_abs": 10.131,
+      "max_abs": 13.884
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 9.964,
+      "mae": 10.465,
+      "sd": 14.495,
+      "p95_abs": 26.848,
+      "max_abs": 72.078
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 13.196,
+      "mae": 13.196,
+      "sd": 6.891,
+      "p95_abs": 24.649,
+      "max_abs": 25.912
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 10.228,
+      "mae": 10.338,
+      "sd": 5.941,
+      "p95_abs": 19.331,
+      "max_abs": 20.146
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.333,
+      "mae": 2.415,
+      "sd": 2.972,
+      "p95_abs": 5.734,
+      "max_abs": 7.562
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 1.022,
+      "mae": 1.79,
+      "sd": 2.094,
+      "p95_abs": 4.832,
+      "max_abs": 6.033
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 1.055,
+      "mae": 1.861,
+      "sd": 2.087,
+      "p95_abs": 4.274,
+      "max_abs": 5.535
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 3.111,
+      "mae": 3.142,
+      "sd": 1.911,
+      "p95_abs": 5.934,
+      "max_abs": 7.51
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 1.987,
+      "mae": 2.07,
+      "sd": 1.232,
+      "p95_abs": 3.947,
+      "max_abs": 4.326
+     }
+    },
+    "population_prior": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 12.454,
+      "sd": 14.304,
+      "p95_abs": 23.659,
+      "max_abs": 24.748
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 9.632,
+      "mae": 12.132,
+      "sd": 17.077,
+      "p95_abs": 36.311,
+      "max_abs": 73.546
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 12.922,
+      "mae": 13.35,
+      "sd": 10.376,
+      "p95_abs": 32.219,
+      "max_abs": 39.799
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 9.794,
+      "mae": 11.296,
+      "sd": 10.211,
+      "p95_abs": 25.938,
+      "max_abs": 35.284
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -1.019,
+      "mae": 6.27,
+      "sd": 7.111,
+      "p95_abs": 11.054,
+      "max_abs": 13.04
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.859,
+      "mae": 2.843,
+      "sd": 3.43,
+      "p95_abs": 6.781,
+      "max_abs": 9.065
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.677,
+      "mae": 4.219,
+      "sd": 4.966,
+      "p95_abs": 8.201,
+      "max_abs": 10.305
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 2.975,
+      "mae": 3.832,
+      "sd": 3.74,
+      "p95_abs": 8.374,
+      "max_abs": 11.059
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 1.909,
+      "mae": 2.1,
+      "sd": 1.765,
+      "p95_abs": 4.923,
+      "max_abs": 5.957
+     }
+    },
+    "oracle_scale": {
+     "height": {
+      "n": 60,
+      "bias": -0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "p95_abs": 0.0,
+      "max_abs": 0.0
+     },
+     "chest_girth": {
+      "n": 60,
+      "bias": 9.188,
+      "mae": 9.243,
+      "sd": 13.233,
+      "p95_abs": 25.148,
+      "max_abs": 64.198
+     },
+     "waist_girth": {
+      "n": 60,
+      "bias": 12.502,
+      "mae": 12.502,
+      "sd": 5.357,
+      "p95_abs": 21.417,
+      "max_abs": 24.784
+     },
+     "hip_girth": {
+      "n": 60,
+      "bias": 9.456,
+      "mae": 9.456,
+      "sd": 4.277,
+      "p95_abs": 16.917,
+      "max_abs": 18.008
+     },
+     "inseam": {
+      "n": 60,
+      "bias": -0.889,
+      "mae": 1.192,
+      "sd": 1.199,
+      "p95_abs": 3.014,
+      "max_abs": 3.877
+     },
+     "shoulder_width": {
+      "n": 60,
+      "bias": 0.765,
+      "mae": 1.282,
+      "sd": 1.487,
+      "p95_abs": 3.013,
+      "max_abs": 5.831
+     },
+     "arm_length": {
+      "n": 60,
+      "bias": 0.673,
+      "mae": 0.937,
+      "sd": 0.933,
+      "p95_abs": 2.237,
+      "max_abs": 2.422
+     },
+     "neck_girth": {
+      "n": 60,
+      "bias": 2.856,
+      "mae": 2.946,
+      "sd": 1.669,
+      "p95_abs": 5.628,
+      "max_abs": 6.747
+     },
+     "wrist_girth": {
+      "n": 60,
+      "bias": 1.863,
+      "mae": 1.885,
+      "sd": 0.965,
+      "p95_abs": 3.433,
+      "max_abs": 3.841
+     }
+    }
+   },
+   "level_fallbacks_on_fitted_meshes": {
+    "armpit": 19
+   },
+   "phenotype_param_mae": {
+    "gender": 0.141,
+    "age": 0.12,
+    "muscle": 0.24,
+    "weight": 0.395,
+    "height": 0.075,
+    "proportions": 0.136
+   }
+  }
+ },
+ "fit_seconds_untimed_run": {
+  "n": 540,
+  "bias": 3.943,
+  "mae": 3.943,
+  "sd": 47.039,
+  "p95_abs": 3.645,
+  "max_abs": 1094.789
+ },
+ "environment": {
+  "python": "3.12.13",
+  "torch": "2.15.0+cpu",
+  "device": "cpu (GPU not used)",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "wall_seconds": 2648.0
+}

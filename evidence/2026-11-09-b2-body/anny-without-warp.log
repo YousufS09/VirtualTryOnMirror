@@ -1,0 +1,13 @@
+$ spikes/b-2-body/.venv/Scripts/python.exe <scratch>/nowarp.py   # sys.modules["warp"]=None, default Anny() build + forward
+C:\Virtual-Try-On-Mirror\spikes\b-2-body\.venv\Lib\site-packages\anny\models\rigged_model.py:209: UserWarning: Fallback to lbs skinning. Consider installing NVidia Warp for lower memory footprint.
+  warnings.warn(
+OK without warp: (1, 13718, 3) warp loaded: False
+exit=0
+
+# script:
+import sys; sys.path.insert(0, r"C:\Virtual-Try-On-Mirror\spikes\b-2-body")
+sys.modules["warp"] = None  # any `import warp` now raises ImportError
+import netguard, numpy as np, torch, anny
+m = anny.Anny()  # default skinning auto-detect -> should fall back to lbs
+out = m(pose_parameters=torch.eye(4)[None,None].repeat(1,m.bone_count,1,1), phenotype_kwargs={k:0.5 for k in m.phenotype_labels})
+print("OK without warp:", tuple(out["vertices"].shape), "warp loaded:", any(k.startswith("warp.") for k in sys.modules))

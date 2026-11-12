@@ -1,0 +1,83 @@
+lock taken 2026-11-09T14:41:58+05:30 owner: B-5 2026-11-09T14:41:58+05:30
+$ B5_OUT=../../evidence/2026-11-09-b5-physics B5_REPS=3 npx playwright test bench/bench.spec.ts
+
+Running 1 test using 1 worker
+
+xpbd cloth S rep 1: p50 0.36 p95 0.538 ms, frames 780/780
+xpbd cloth S rep 2: p50 0.365 p95 0.575 ms, frames 780/780
+xpbd cloth S rep 3: p50 0.36 p95 0.445 ms, frames 780/780
+xpbd cloth M rep 1: p50 1.45 p95 1.693 ms, frames 780/780
+xpbd cloth M rep 2: p50 1.45 p95 1.668 ms, frames 780/780
+xpbd cloth M rep 3: p50 1.45 p95 1.628 ms, frames 780/780
+xpbd cloth L rep 1: p50 2.613 p95 2.983 ms, frames 780/780
+xpbd cloth L rep 2: p50 2.605 p95 2.948 ms, frames 780/780
+xpbd cloth L rep 3: p50 2.645 p95 3.015 ms, frames 780/780
+xpbd chain 40 rep 1: p50 0.25 p95 0.4 ms, frames 780/780
+xpbd chain 40 rep 2: p50 0.25 p95 0.385 ms, frames 780/780
+xpbd chain 40 rep 3: p50 0.255 p95 0.385 ms, frames 780/780
+xpbd chain 80 rep 1: p50 0.46 p95 0.633 ms, frames 780/780
+xpbd chain 80 rep 2: p50 0.47 p95 0.675 ms, frames 780/780
+xpbd chain 80 rep 3: p50 0.47 p95 0.638 ms, frames 780/780
+cannon cloth S rep 1: p50 4.93 p95 5.773 ms, frames 780/780
+cannon cloth S rep 2: p50 4.955 p95 5.904 ms, frames 780/780
+cannon cloth S rep 3: p50 4.97 p95 5.833 ms, frames 780/780
+cannon cloth M rep 1: p50 28.427 p95 37.908 ms, frames 780/780
+cannon cloth M rep 2: p50 27.802 p95 34.329 ms, frames 780/780
+cannon cloth M rep 3: p50 27.312 p95 31.988 ms, frames 780/780
+cannon cloth L rep 1: p50 68.728 p95 116.057 ms, frames 780/780
+cannon cloth L rep 2: p50 47.603 p95 66.109 ms, frames 180/780 ABORTED
+cannon chain 40 rep 1: p50 1.855 p95 3.478 ms, frames 780/780
+cannon chain 40 rep 2: p50 1.655 p95 1.943 ms, frames 780/780
+cannon chain 40 rep 3: p50 1.69 p95 3.398 ms, frames 780/780
+cannon chain 80 rep 1: p50 3.705 p95 5.386 ms, frames 780/780
+cannon chain 80 rep 2: p50 3.615 p95 5.255 ms, frames 780/780
+cannon chain 80 rep 3: p50 3.49 p95 3.84 ms, frames 780/780
+rapier-joints cloth S rep 1: p50 3.13 p95 4.201 ms, frames 780/780
+rapier-joints cloth S rep 2: p50 3.08 p95 3.57 ms, frames 780/780
+rapier-joints cloth S rep 3: p50 3.085 p95 3.595 ms, frames 780/780
+rapier-joints cloth M rep 1: p50 15.375 p95 24.877 ms, frames 780/780
+rapier-joints cloth M rep 2: p50 14.468 p95 17.751 ms, frames 780/780
+rapier-joints cloth M rep 3: p50 14.47 p95 17.077 ms, frames 780/780
+rapier-joints cloth L rep 1: p50 30.388 p95 58.34 ms, frames 780/780
+rapier-joints cloth L rep 2: p50 30.628 p95 38.243 ms, frames 780/780
+rapier-joints cloth L rep 3: p50 30.27 p95 39.73 ms, frames 780/780
+rapier-joints chain 40 rep 1: p50 0.58 p95 1.06 ms, frames 780/780
+rapier-joints chain 40 rep 2: p50 0.565 p95 0.873 ms, frames 780/780
+rapier-joints chain 40 rep 3: p50 0.565 p95 0.833 ms, frames 780/780
+rapier-joints chain 80 rep 1: p50 1.035 p95 1.476 ms, frames 780/780
+rapier-joints chain 80 rep 2: p50 1.02 p95 1.535 ms, frames 780/780
+rapier-joints chain 80 rep 3: p50 1.092 p95 1.826 ms, frames 780/780
+rapier-soft cloth S rep 1: p50 2.265 p95 3.63 ms, frames 780/780
+rapier-soft cloth S rep 2: p50 2.21 p95 3.519 ms, frames 780/780
+rapier-soft cloth S rep 3: p50 2.225 p95 3.473 ms, frames 780/780
+rapier-soft cloth M rep 1: p50 9.415 p95 18.004 ms, frames 780/780
+rapier-soft cloth M rep 2: p50 9.45 p95 18.084 ms, frames 780/780
+rapier-soft cloth M rep 3: p50 9.36 p95 17.744 ms, frames 780/780
+rapier-soft cloth L rep 1: p50 19.207 p95 34.49 ms, frames 780/780
+rapier-soft cloth L rep 2: p50 18.815 p95 35.126 ms, frames 780/780
+rapier-soft cloth L rep 3: p50 19.155 p95 34.326 ms, frames 780/780
+rapier-soft chain 40 rep 1: p50 0.63 p95 1.043 ms, frames 780/780
+rapier-soft chain 40 rep 2: p50 0.645 p95 1.045 ms, frames 780/780
+rapier-soft chain 40 rep 3: p50 0.675 p95 1.3 ms, frames 780/780
+rapier-soft chain 80 rep 1: p50 1.07 p95 1.84 ms, frames 780/780
+rapier-soft chain 80 rep 2: p50 1.085 p95 1.951 ms, frames 780/780
+rapier-soft chain 80 rep 3: p50 1.075 p95 1.728 ms, frames 780/780
+rapier-joints-nosimd cloth M rep 1: p50 18.623 p95 23.632 ms, frames 780/780
+rapier-joints-nosimd cloth M rep 2: p50 17.828 p95 21.747 ms, frames 780/780
+rapier-joints-nosimd cloth M rep 3: p50 18.03 p95 23.471 ms, frames 780/780
+rapier-joints-nosimd chain 80 rep 1: p50 2.09 p95 2.553 ms, frames 780/780
+rapier-joints-nosimd chain 80 rep 2: p50 2.08 p95 2.421 ms, frames 780/780
+rapier-joints-nosimd chain 80 rep 3: p50 2.07 p95 2.52 ms, frames 780/780
+rapier-soft-nosimd cloth M rep 1: p50 8.873 p95 17.945 ms, frames 780/780
+rapier-soft-nosimd cloth M rep 2: p50 9.89 p95 20.622 ms, frames 780/780
+rapier-soft-nosimd cloth M rep 3: p50 9.66 p95 23.62 ms, frames 780/780
+rapier-soft-nosimd chain 80 rep 1: p50 1.055 p95 1.741 ms, frames 780/780
+rapier-soft-nosimd chain 80 rep 2: p50 1.05 p95 1.728 ms, frames 780/780
+rapier-soft-nosimd chain 80 rep 3: p50 1.068 p95 1.685 ms, frames 780/780
+  ok 1 bench\bench.spec.ts:44:1 › B-5 physics benchmark matrix (25.3m)
+
+  Slow test file: bench\bench.spec.ts (25.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (25.3m)
+exit code: 0
+lock released 2026-11-09T15:07:20+05:30

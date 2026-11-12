@@ -1,0 +1,37 @@
+
+ RUN  v5.1.0 C:/Virtual-Try-On-Mirror/spikes/b-5-physics
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > xpbd chain 40
+xpbd chain 40: exploded=false penMax=0mm stretchMax=0.98% pinErr=0mm
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > xpbd cloth S
+xpbd cloth S: exploded=false penMax=0mm stretchMax=0.69% pinErr=0mm
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > cannon chain 40
+cannon chain 40: exploded=false penMax=0mm stretchMax=19.39% pinErr=0mm
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > cannon cloth S
+cannon cloth S: exploded=false penMax=0mm stretchMax=2.4% pinErr=0mm
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > rapier-joints-nosimd chain 40
+rapier-joints-nosimd chain 40: exploded=false penMax=0mm stretchMax=5.95% pinErr=0mm
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > rapier-joints-nosimd cloth S
+rapier-joints-nosimd cloth S: exploded=false penMax=0mm stretchMax=2.43% pinErr=0mm
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > rapier-soft-nosimd chain 40
+rapier-soft-nosimd chain 40: exploded=false penMax=7.9mm stretchMax=14.83% pinErr=0mm
+
+stdout | tests/xpbd-damping.test.ts > XPBD cloth rest motion vs damping > cloth M: damping 4/s reduces rest jitter relative to 1/s
+damping 1/s: rest 0.773 final 1.02 noisyRatio 0.777 meanStretch 0.43% pen 0 | damping 4/s: rest 0.689 final 0.889 noisyRatio 0.717 meanStretch 0.39% pen 0
+
+stdout | tests/engines.smoke.test.ts > engine adapters run the scripted motion (first 240 frames) > rapier-soft-nosimd cloth S
+rapier-soft-nosimd cloth S: exploded=false penMax=0mm stretchMax=3.8% pinErr=0mm
+
+
+ Test Files  5 passed (5)
+      Tests  38 passed (38)
+   Start at  07:44:39
+   Duration  5.93s (tests 95%, transform 4%, import 1%)
+
+exit code: 0

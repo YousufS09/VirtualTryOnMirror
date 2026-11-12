@@ -1,0 +1,80 @@
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-lite --pipeline mp --pose lite --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_lite gpu=False p50=16.723 p95=32.48 fps=22.62 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-lite.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-full --pipeline mp --pose full --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full gpu=False p50=27.018 p95=45.717 fps=18.0 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-heavy --pipeline mp --pose heavy --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_heavy gpu=False p50=83.273 p95=133.812 fps=8.79 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-heavy.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-hands --pipeline mp --pose full --hands --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker gpu=False p50=49.362 p95=67.366 fps=13.52 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-hands.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-stack --pipeline mp --pose full --hands --seg selfie_segmenter --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=64.733 p95=99.098 fps=10.52 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-stack.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-lite-stack --pipeline mp --pose lite --hands --seg selfie_segmenter --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_lite +hand_landmarker +selfie_segmenter gpu=False p50=69.427 p95=111.618 fps=9.52 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-lite-stack.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-stack-chari --pipeline mp --pose full --hands --seg selfie_segmenter --fixture nasa_chari_full_length.jpg --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=73.922 p95=133.186 fps=8.63 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-stack-chari.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-gpu-attempt --pipeline mp --pose full --delegate gpu --duration 5
+[INIT_FAILED]  gpu=False p50=None p95=None fps=None -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-gpu-attempt.json
+NotImplementedError: ValidatedGraphConfig Initialization failed.
+ImageCloneCalculator: GPU processing is disabled in build flags
+ImageCloneCalculator: GPU processing is disabled in build flags
+exit=3
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-rtmo-s --pipeline rtmo --rtmo s --duration 30
+[OK] rtmo-s body7 640 onnxruntime[CPUExecutionProvider] gpu=False p50=154.921 p95=233.053 fps=5.03 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-rtmo-s.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-rtmo-t --pipeline rtmo --rtmo t --duration 30
+[OK] rtmo-t body7 416 onnxruntime[CPUExecutionProvider] gpu=False p50=45.962 p95=77.328 fps=12.12 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-rtmo-t.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-rtmo-t-chari --pipeline rtmo --rtmo t --fixture nasa_chari_full_length.jpg --duration 30
+[OK] rtmo-t body7 416 onnxruntime[CPUExecutionProvider] gpu=False p50=40.484 p95=73.914 fps=13.45 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-rtmo-t-chari.json
+exit=0
+$ spikes/b-1-perception/.venv/Scripts/python.exe spikes/b-1-perception/py/bench.py --label py-fixture-mp-network-120s --pipeline mp --pose full --hands --seg selfie_segmenter --duration 120 --linger 20
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=57.586 p95=75.435 fps=12.76 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-network-120s.json
+exit=0
+$ node run-bench.mjs --label web-fixture-dgpu --source fixture --duration 30 --high-perf-gpu --configs CPU:lite,CPU:full,CPU:heavy,CPU:full+hands+seg,GPU:lite,GPU:full,GPU:heavy,GPU:full+hands+seg
+[OK] CPU:lite gpu=false p50=27.87 p95=31.655 fps=34.77 raf=60 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-CPU_lite.json
+[OK] CPU:full gpu=false p50=38.18 p95=41.105 fps=25.68 raf=60 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-CPU_full.json
+[OK] CPU:heavy gpu=false p50=121.71 p95=138.42 fps=8.01 raf=58 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-CPU_heavy.json
+[OK] CPU:full+hands+seg gpu=false p50=122.353 p95=137.108 fps=8.26 raf=1 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-CPU_full_hands_seg.json
+[OK] GPU:lite gpu=true p50=6.405 p95=8.05 fps=144.84 raf=1 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-GPU_lite.json
+[OK] GPU:full gpu=true p50=7.155 p95=8.73 fps=130.67 raf=1 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-GPU_full.json
+[OK] GPU:heavy gpu=true p50=12.515 p95=14.184 fps=76.89 raf=1 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-GPU_heavy.json
+[OK] GPU:full+hands+seg gpu=true p50=25.245 p95=29.785 fps=37.71 raf=1 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-GPU_full_hands_seg.json
+[network] 12 non-loopback request(s) from page/workers; local=76 (worker=36)
+exit=0
+$ node run-bench.mjs --label web-fixture-igpu --source fixture --duration 30 --configs GPU:full,GPU:full+hands+seg
+[OK] GPU:full gpu=true p50=15.98 p95=21.614 fps=59.08 raf=56.4 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-igpu-GPU_full.json
+[OK] GPU:full+hands+seg gpu=true p50=42.915 p95=49.232 fps=22.52 raf=56.5 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-igpu-GPU_full_hands_seg.json
+[network] 4 non-loopback request(s) from page/workers; local=22 (worker=12)
+exit=0
+$ node run-bench.mjs --label web-fixture-dgpu-chari --source fixture --duration 30 --high-perf-gpu --fixture nasa_chari_full_length.jpg --configs GPU:full+hands+seg
+[OK] GPU:full+hands+seg gpu=true p50=19.398 p95=23.465 fps=48.64 raf=56.6 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-chari-GPU_full_hands_seg.json
+[network] 3 non-loopback request(s) from page/workers; local=14 (worker=9)
+exit=0
+$ node run-bench.mjs --label web-fixture-chrome --source fixture --duration 30 --high-perf-gpu --channel chrome --configs GPU:full+hands+seg
+[OK] GPU:full+hands+seg gpu=true p50=24.965 p95=29.27 fps=38.34 raf=56.6 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-chrome-GPU_full_hands_seg.json
+[network] 3 non-loopback request(s) from page/workers; local=14 (worker=9)
+exit=0
+done

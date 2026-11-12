@@ -1,0 +1,60 @@
+{
+  "task": "B-1",
+  "path": "python",
+  "label": "py-fixture-mp-gpu-attempt",
+  "startedAt": "2026-11-12T07:51:56+05:30",
+  "config": {
+    "pipeline": "mp",
+    "pose": "full",
+    "rtmo": "s",
+    "hands": false,
+    "seg": null,
+    "pose_mask": false,
+    "delegate": "gpu",
+    "threads": 0,
+    "source": "fixture",
+    "fixture": "nasa_meir_full_length.jpg",
+    "camera": 0,
+    "duration": 5.0,
+    "warmup": 30,
+    "linger": 0,
+    "label": "py-fixture-mp-gpu-attempt",
+    "no_lock": false
+  },
+  "environment": {
+    "machine": "Dev laptop (PoC machine): Ryzen 5 5600H 6C/12T, 8 GB RAM, RTX 3050 Laptop 4 GB",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cpuName": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logicalCores": 12,
+    "ramTotalGB": 7.34,
+    "powerPlugged": false,
+    "versions": {
+      "mediapipe": "1.2.2",
+      "opencv": "5.0.0",
+      "onnxruntime": "1.31.1",
+      "numpy": "2.5.4",
+      "psutil": "7.2.2"
+    }
+  },
+  "underBenchLock": true,
+  "status": "INIT_FAILED",
+  "error": "NotImplementedError: ValidatedGraphConfig Initialization failed.\nImageCloneCalculator: GPU processing is disabled in build flags\nImageCloneCalculator: GPU processing is disabled in build flags",
+  "gpuUsed": false,
+  "network": {
+    "method": "psutil.Process().net_connections(kind='inet') sampled every 0.25 s in-process (short-lived connections between samples can be missed); names by reverse DNS and by matching forward-resolved candidate hosts (shared Google front ends: ambiguous)",
+    "samples": 46,
+    "nonLoopbackEndpoints": []
+  },
+  "benchLockAcquiredAt": "held-by-batch: B-1 2026-11-12T07:51:25+05:30 fixture batch",
+  "quietGate": {
+    "rule": "system CPU sampled 10 s before the run must be <= 30 %",
+    "baselineSystemCpuPct": 10.9,
+    "attempts": 1,
+    "attemptBaselines": [
+      10.9
+    ],
+    "met": true,
+    "note": "the human's own Edge/Chrome (normal profiles) may be open and are included in the baseline"
+  }
+}

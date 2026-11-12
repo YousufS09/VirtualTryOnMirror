@@ -1,0 +1,89 @@
+{
+ "contractVersion": "0.2.0",
+ "sessionId": "synthetic-b2",
+ "timestampMs": 0.0,
+ "bodyModelFrameId": 0,
+ "aggregation": {
+  "frameCount": 30,
+  "firstFrameId": 0,
+  "method": "robust_fit"
+ },
+ "units": "cm",
+ "scale": {
+  "metric": true,
+  "method": "user_height",
+  "relativeUncertainty": 0.0132,
+  "calibrationId": null
+ },
+ "measurements": [
+  {
+   "name": "height",
+   "value": 162.52,
+   "uncertainty": 2.28,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body"
+  },
+  {
+   "name": "chest_girth",
+   "value": 84.79,
+   "uncertainty": 3.32,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body"
+  },
+  {
+   "name": "waist_girth",
+   "value": 69.08,
+   "uncertainty": 3.05,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body"
+  },
+  {
+   "name": "hip_girth",
+   "value": 90.06,
+   "uncertainty": 2.55,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body"
+  },
+  {
+   "name": "inseam",
+   "value": 76.5,
+   "uncertainty": 1.9,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body"
+  },
+  {
+   "name": "shoulder_width",
+   "value": 33.03,
+   "uncertainty": 1.24,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body"
+  },
+  {
+   "name": "arm_length",
+   "value": 52.21,
+   "uncertainty": 1.37,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body",
+   "side": "left"
+  },
+  {
+   "name": "neck_girth",
+   "value": 31.66,
+   "uncertainty": 1.6,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body"
+  },
+  {
+   "name": "wrist_girth",
+   "value": 13.7,
+   "uncertainty": 0.84,
+   "status": "estimate_unvalidated",
+   "methodRef": "b2-spike/measure.py@2026-11-09 (custom plane-section + taut-tape hull); evidence/2026-11-09-b2-body",
+   "side": "left"
+  }
+ ],
+ "source": {
+  "kind": "fixture",
+  "name": "b2-synthetic-anny"
+ }
+}

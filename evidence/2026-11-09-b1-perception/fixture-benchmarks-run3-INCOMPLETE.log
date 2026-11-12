@@ -1,0 +1,52 @@
+[lock] acquired 2026-11-09T18:47:02+05:30
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe -m pytest -q -rs -p no:cacheprovider test_spike.py
+................s.                                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] test_spike.py:167: GPU delegate unavailable on Windows: NotImplementedError
+17 passed, 1 skipped in 14.62s
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-lite --pipeline mp --pose lite --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_lite gpu=False p50=14.434 p95=19.167 fps=27.63 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-lite.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full --pipeline mp --pose full --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full gpu=False p50=19.142 p95=26.109 fps=25.81 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-heavy --pipeline mp --pose heavy --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_heavy gpu=False p50=62.205 p95=84.414 fps=11.52 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-heavy.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-hands --pipeline mp --pose full --hands --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker gpu=False p50=54.085 p95=67.257 fps=0.06 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-hands.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-stack --pipeline mp --pose full --hands --seg selfie_segmenter --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=48.607 p95=68.736 fps=13.97 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-stack.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-lite-stack --pipeline mp --pose lite --hands --seg selfie_segmenter --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_lite +hand_landmarker +selfie_segmenter gpu=False p50=43.002 p95=56.335 fps=15.58 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-lite-stack.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-stack-chari --pipeline mp --pose full --hands --seg selfie_segmenter --fixture nasa_chari_full_length.jpg --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=39.262 p95=52.338 fps=16.02 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-stack-chari.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-gpu-attempt --pipeline mp --pose full --delegate gpu --duration 5
+[INIT_FAILED]  gpu=False p50=None p95=None fps=None -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-gpu-attempt.json
+NotImplementedError: ValidatedGraphConfig Initialization failed.
+ImageCloneCalculator: GPU processing is disabled in build flags
+ImageCloneCalculator: GPU processing is disabled in build flags
+exit=3
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-rtmo-s --pipeline rtmo --rtmo s --duration 30
+[OK] rtmo-s body7 640 onnxruntime[CPUExecutionProvider] gpu=False p50=121.482 p95=155.504 fps=0.08 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-rtmo-s.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-rtmo-t --pipeline rtmo --rtmo t --duration 30

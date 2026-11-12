@@ -1,0 +1,87 @@
+{
+  "task": "B-1",
+  "overturnRule": {
+    "workload": "pose_landmarker_full + hand_landmarker (2 hands) + selfie_segmenter, fixture nasa_meir_full_length.jpg",
+    "repeatPolicy": "per configuration, the WORSE p95 of the repeats; then the faster configuration of each path",
+    "pythonFastest": "py-fixture-mp-full-stack-r1",
+    "pythonP95Ms": 95.369,
+    "browserFastest": "web-fixture-dgpu-r1-GPU_full_hands_seg",
+    "browserP95Ms": 42.935,
+    "transferP95Ms": 7.0,
+    "transferSource": "BUDGET (overview \u00a7 4 lines 2+3), not measured; B-6 owns the measurement",
+    "thresholdMs": 112.61,
+    "latencyConditionMet": true,
+    "renderProxyFps": 59.3,
+    "renderConditionMet": true,
+    "renderNote": "proxy only: 2D-canvas draw per rAF on the main thread, not the Three.js renderer (B-4)",
+    "overturnToBrowser": true,
+    "breakEvenTransferP95Ms": -56.34
+  },
+  "endpoints": [
+    {
+      "remoteIp": "172.217.116.4",
+      "remotePort": 443,
+      "proto": "tcp",
+      "dnsNames": [
+        "play.googleapis.com",
+        "firebaselogging-pa.googleapis.com",
+        "mediapipe.googleapis.com"
+      ],
+      "states": [
+        "ESTABLISHED"
+      ],
+      "firstSeenSecondsAfterStart": 45.5,
+      "runs": [
+        "py-fixture-mp-full-r1",
+        "py-fixture-mp-full-stack-r1"
+      ]
+    },
+    {
+      "remoteIp": "172.217.117.4",
+      "remotePort": 443,
+      "proto": "tcp",
+      "dnsNames": [
+        "play.googleapis.com",
+        "firebaselogging-pa.googleapis.com",
+        "mediapipe.googleapis.com"
+      ],
+      "states": [
+        "ESTABLISHED"
+      ],
+      "firstSeenSecondsAfterStart": 54.8,
+      "runs": [
+        "py-fixture-mp-full-r2",
+        "py-fixture-mp-full-stack-r2"
+      ]
+    },
+    {
+      "remoteIp": "172.217.112.4",
+      "remotePort": 443,
+      "proto": "tcp",
+      "dnsNames": [
+        "play.googleapis.com",
+        "firebaselogging-pa.googleapis.com",
+        "mediapipe.googleapis.com"
+      ],
+      "states": [
+        "ESTABLISHED"
+      ],
+      "firstSeenSecondsAfterStart": 72.7,
+      "runs": [
+        "py-fixture-mp-network-120s"
+      ]
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "runs": [
+        "web-fixture-dgpu-r1-network",
+        "web-fixture-dgpu-r2-network",
+        "web-fixture-igpu-network"
+      ],
+      "requests": 19,
+      "postBytesMin": 189,
+      "postBytesMax": 194
+    }
+  ]
+}

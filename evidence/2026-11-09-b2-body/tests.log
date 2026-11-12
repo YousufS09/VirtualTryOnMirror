@@ -1,0 +1,43 @@
+# run date 2026-11-12T07:28:47+05:30; lock taken (CPU work); not a timed run
+# baseline system CPU over 10 s: 26.5 %
+$ (cd spikes/b-2-body && .venv/Scripts/python.exe -m pytest -v)
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- C:\Virtual-Try-On-Mirror\spikes\b-2-body\.venv\Scripts\python.exe
+rootdir: C:\Virtual-Try-On-Mirror\spikes\b-2-body
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.5
+collecting ... collected 22 items
+
+tests/test_body_contracts.py::test_netguard_blocks_outbound PASSED       [  4%]
+tests/test_body_contracts.py::test_anny_cache_is_project_local PASSED    [  9%]
+tests/test_body_contracts.py::test_no_noncommercial_assets_present PASSED [ 13%]
+tests/test_body_contracts.py::test_default_topology_and_units PASSED     [ 18%]
+tests/test_body_contracts.py::test_measurements_scale_linearly PASSED    [ 22%]
+tests/test_body_contracts.py::test_measurements_plausible_ranges PASSED  [ 27%]
+tests/test_body_contracts.py::test_contract_outputs_validate PASSED      [ 31%]
+tests/test_body_contracts.py::test_contract_rejects_estimates_without_metric_scale PASSED [ 36%]
+tests/test_measure_analytic.py::test_cylinder_girth_exact_polygon[0.05] PASSED [ 40%]
+tests/test_measure_analytic.py::test_cylinder_girth_exact_polygon[0.15] PASSED [ 45%]
+tests/test_measure_analytic.py::test_cylinder_girth_exact_polygon[0.4] PASSED [ 50%]
+tests/test_measure_analytic.py::test_cylinder_plane_through_vertex_ring_is_handled PASSED [ 54%]
+tests/test_measure_analytic.py::test_elliptic_cylinder_ramanujan PASSED  [ 59%]
+tests/test_measure_analytic.py::test_box_girth_and_tilted_plane PASSED   [ 63%]
+tests/test_measure_analytic.py::test_concave_star_hull_vs_loop PASSED    [ 68%]
+tests/test_measure_analytic.py::test_loop_selection_by_inside_point PASSED [ 72%]
+tests/test_measure_analytic.py::test_largest_component_drops_small_parts PASSED [ 77%]
+tests/test_measure_analytic.py::test_axis_min_girth_on_tilted_cylinder[0] PASSED [ 81%]
+tests/test_measure_analytic.py::test_axis_min_girth_on_tilted_cylinder[25] PASSED [ 86%]
+tests/test_measure_analytic.py::test_axis_min_girth_on_tilted_cylinder[60] PASSED [ 90%]
+tests/test_measure_analytic.py::test_crotch_finder_on_inverted_u PASSED  [ 95%]
+tests/test_measure_analytic.py::test_girth_scales_linearly PASSED        [100%]
+
+============================== warnings summary ===============================
+tests/test_body_contracts.py::test_default_topology_and_units
+  C:\Virtual-Try-On-Mirror\spikes\b-2-body\.venv\Lib\site-packages\anny\models\rigged_model.py:209: UserWarning: Fallback to lbs skinning. Consider installing NVidia Warp for lower memory footprint.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 22 passed, 1 warning in 22.53s ========================
+exit=0
+# lock released 2026-11-12T07:29:36+05:30

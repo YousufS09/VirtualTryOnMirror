@@ -1,0 +1,159 @@
+{
+  "task": "B-1",
+  "path": "python",
+  "label": "py-fixture-rtmo-t-r2",
+  "startedAt": "2026-11-12T08:00:33+05:30",
+  "config": {
+    "pipeline": "rtmo",
+    "pose": "full",
+    "rtmo": "t",
+    "hands": false,
+    "seg": null,
+    "pose_mask": false,
+    "delegate": "cpu",
+    "threads": 0,
+    "source": "fixture",
+    "fixture": "nasa_meir_full_length.jpg",
+    "camera": 0,
+    "duration": 30.0,
+    "warmup": 30,
+    "linger": 0,
+    "label": "py-fixture-rtmo-t-r2",
+    "no_lock": false
+  },
+  "environment": {
+    "machine": "Dev laptop (PoC machine): Ryzen 5 5600H 6C/12T, 8 GB RAM, RTX 3050 Laptop 4 GB",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cpuName": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logicalCores": 12,
+    "ramTotalGB": 7.34,
+    "powerPlugged": false,
+    "versions": {
+      "mediapipe": "1.2.2",
+      "opencv": "5.0.0",
+      "onnxruntime": "1.31.1",
+      "numpy": "2.5.4",
+      "psutil": "7.2.2"
+    }
+  },
+  "underBenchLock": true,
+  "initMs": 448.4,
+  "pipelineName": "rtmo-t body7 416 onnxruntime[CPUExecutionProvider]",
+  "gpuUsed": false,
+  "resources": {
+    "wallSeconds": 30.01,
+    "processCpuPctOfOneCore": 605.8,
+    "processCpuPctOfMachine": 50.5,
+    "systemCpuPctDuringRun": 57.6,
+    "logicalCores": 12,
+    "rssMBEnd": 185.1,
+    "rssMBMaxSampled": 185.1,
+    "peakWorkingSetMB": 205.3
+  },
+  "framesProcessed": 466,
+  "throughputFps": 15.53,
+  "latencyMs": {
+    "convert": {
+      "n": 466,
+      "mean": 1.354,
+      "min": 0.883,
+      "max": 4.192,
+      "p50": 1.28,
+      "p95": 2.01,
+      "p99": 2.702
+    },
+    "pose": {
+      "n": 466,
+      "mean": 37.398,
+      "min": 31.892,
+      "max": 86.485,
+      "p50": 35.258,
+      "p95": 45.942,
+      "p99": 51.426
+    },
+    "post": {
+      "n": 466,
+      "mean": 0.074,
+      "min": 0.047,
+      "max": 1.601,
+      "p50": 0.062,
+      "p95": 0.125,
+      "p99": 0.159
+    },
+    "total": {
+      "n": 466,
+      "mean": 38.827,
+      "min": 32.931,
+      "max": 88.035,
+      "p50": 36.676,
+      "p95": 47.76,
+      "p99": 53.86
+    }
+  },
+  "captureReadMs": {
+    "n": 466,
+    "mean": 25.009,
+    "min": 16.141,
+    "max": 52.363,
+    "p50": 25.304,
+    "p95": 31.305,
+    "p99": 39.586
+  },
+  "sustainableRateFromP50Hz": 27.3,
+  "quality": {
+    "framesEvaluated": 466,
+    "noPersonFrames": 0,
+    "noPersonRate": 0.0,
+    "core12LowConfidenceRate": 0.0,
+    "core12LowConfidenceRateWorstJoint": 0.0,
+    "confidenceThreshold": 0.3,
+    "torsoLengthPxMedian": 147.6,
+    "jitterAccelRmsPx": {
+      "medianOverJoints": 2.637,
+      "maxOverJoints": 5.416,
+      "joints": 12
+    },
+    "jitterAccelRmsTorsoPct": {
+      "medianOverJoints": 1.787,
+      "maxOverJoints": 3.67
+    },
+    "fixtureResidualStdPxAtLag0": {
+      "medianOverJoints": 1.896,
+      "maxOverJoints": 4.676
+    },
+    "fixtureEstimatedLag": {
+      "lagFrames": 0,
+      "ms": 0.0,
+      "note": "frames of the fixture's 30 fps timestamp clock; 0 = no measurable lag"
+    },
+    "fixtureResidualStdPx": {
+      "medianOverJoints": 1.896,
+      "maxOverJoints": 4.676,
+      "joints": 12,
+      "atLagFrames": 0
+    },
+    "fixtureResidualStdTorsoPct": {
+      "medianOverJoints": 1.285,
+      "maxOverJoints": 3.169
+    }
+  },
+  "network": {
+    "method": "psutil.Process().net_connections(kind='inet') sampled every 0.25 s in-process (short-lived connections between samples can be missed); names by reverse DNS and by matching forward-resolved candidate hosts (shared Google front ends: ambiguous)",
+    "samples": 134,
+    "nonLoopbackEndpoints": []
+  },
+  "status": "OK",
+  "finishedAt": "2026-11-12T08:01:08+05:30",
+  "benchLockAcquiredAt": "held-by-batch: B-1 2026-11-12T07:51:25+05:30 fixture batch",
+  "quietGate": {
+    "rule": "system CPU sampled 10 s before the run must be <= 30 %",
+    "baselineSystemCpuPct": 9.5,
+    "attempts": 1,
+    "attemptBaselines": [
+      9.5
+    ],
+    "met": true,
+    "note": "the human's own Edge/Chrome (normal profiles) may be open and are included in the baseline"
+  }
+}

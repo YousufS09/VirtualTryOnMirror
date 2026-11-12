@@ -34,13 +34,19 @@ The main Claude Code session orchestrates the 16 project agents in `.claude/agen
 | `docs/agents/` | Orchestration, protocol, phases, task board |
 | `docs/architecture/` | Technology register, PoC targets, ADRs in `decisions/` |
 | `contracts/` | JSON Schemas + Session API (OpenAPI) |
-| `frontend/` | Browser app (not yet created) |
-| `backend/` | Local Python services (not yet created) |
+| `frontend/` | Browser mirror app (Vite, TypeScript, Three.js) |
+| `backend/` | Mirror service (FastAPI, MediaPipe, camera) |
 | `tests/fixtures/` | Synthetic/consented test data |
 | `evidence/` | Dated test and benchmark evidence |
+| `spikes/` | Phase B experiment code (not production) |
 
 ## Commands
-There is no application code yet, so there are no build/test commands. Agents must discover commands from `frontend/package.json` and backend config files once they exist, and update this section and `README.md` when they add them.
+Clothing PoC (Phase C); full setup in `README.md` § Running. From the project root:
+```bash
+(cd backend && .venv/Scripts/python.exe -m mirror_service.app)   # service + built app on http://127.0.0.1:8765
+(cd backend && .venv/Scripts/python.exe -m pytest -q)             # backend tests
+(cd frontend && npx tsc --noEmit && npx vitest run && npm run build)  # frontend checks and build
+```
 
 Agent definition lint (Git Bash, from project root; reads files only):
 ```bash

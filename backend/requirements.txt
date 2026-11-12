@@ -1,0 +1,9 @@
+# Mirror service (Phase C clothing PoC). Pinned; licences in docs/architecture/technology-register.md.
+mediapipe==1.2.2
+opencv-contrib-python==5.0.0.93
+numpy==2.5.4
+fastapi==0.162.2
+uvicorn==0.40.0
+websockets==15.0.1
+pytest==9.0.2
+httpx==0.28.1

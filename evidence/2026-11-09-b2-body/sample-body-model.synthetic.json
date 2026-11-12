@@ -1,0 +1,234 @@
+{
+ "contractVersion": "0.2.0",
+ "sessionId": "synthetic-b2",
+ "frameId": 0,
+ "timestampMs": 0.0,
+ "representation": "parametric_model",
+ "trackingState": "tracking",
+ "coordinateSpace": {
+  "frame": "camera",
+  "handedness": "right",
+  "units": "m",
+  "up": "-y",
+  "forward": "+z",
+  "calibrationId": null
+ },
+ "scale": {
+  "metric": true,
+  "method": "user_height",
+  "relativeUncertainty": 0.0132
+ },
+ "skeleton": {
+  "joints": [
+   {
+    "name": "pelvis",
+    "parent": null,
+    "position": [
+     0.0,
+     0.434,
+     2.6
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "spine_mid",
+    "parent": "pelvis",
+    "position": [
+     -0.0,
+     0.29804,
+     2.61932
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "chest",
+    "parent": "spine_mid",
+    "position": [
+     -0.0,
+     0.08931,
+     2.6353
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "neck",
+    "parent": "chest",
+    "position": [
+     0.0,
+     -0.07853,
+     2.60555
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "head",
+    "parent": "neck",
+    "position": [
+     0.00014,
+     -0.17528,
+     2.57024
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "left_shoulder",
+    "parent": "chest",
+    "position": [
+     0.16513,
+     0.00691,
+     2.58656
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "left_elbow",
+    "parent": "left_shoulder",
+    "position": [
+     0.334,
+     0.19462,
+     2.58143
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "left_wrist",
+    "parent": "left_elbow",
+    "position": [
+     0.44998,
+     0.31289,
+     2.42602
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "right_shoulder",
+    "parent": "chest",
+    "position": [
+     -0.16513,
+     0.00691,
+     2.58656
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "right_elbow",
+    "parent": "right_shoulder",
+    "position": [
+     -0.334,
+     0.19462,
+     2.58143
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "right_wrist",
+    "parent": "right_elbow",
+    "position": [
+     -0.44998,
+     0.31289,
+     2.42602
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "left_hip",
+    "parent": "pelvis",
+    "position": [
+     0.10229,
+     0.44141,
+     2.60387
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "left_knee",
+    "parent": "left_hip",
+    "position": [
+     0.13318,
+     0.83017,
+     2.57249
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "left_ankle",
+    "parent": "left_knee",
+    "position": [
+     0.17039,
+     1.22979,
+     2.6005
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "right_hip",
+    "parent": "pelvis",
+    "position": [
+     -0.10229,
+     0.44141,
+     2.60387
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "right_knee",
+    "parent": "right_hip",
+    "position": [
+     -0.13318,
+     0.83017,
+     2.57249
+    ],
+    "confidence": 1.0
+   },
+   {
+    "name": "right_ankle",
+    "parent": "right_knee",
+    "position": [
+     -0.17039,
+     1.22979,
+     2.6005
+    ],
+    "confidence": 1.0
+   }
+  ]
+ },
+ "mesh": {
+  "ref": "mem:anny-b2-0",
+  "version": 0,
+  "posed": true,
+  "format": "float32-interleaved",
+  "vertexCount": 13718,
+  "faceCount": 27420,
+  "topologyId": "anny-0.6.2-makehuman-default-main-component"
+ },
+ "colliders": [
+  {
+   "kind": "capsule",
+   "joint": "pelvis",
+   "joint2": "chest",
+   "radius": 0.1099
+  },
+  {
+   "kind": "capsule",
+   "joint": "neck",
+   "joint2": "head",
+   "radius": 0.0504
+  },
+  {
+   "kind": "capsule",
+   "joint": "left_elbow",
+   "joint2": "left_wrist",
+   "radius": 0.0218
+  },
+  {
+   "kind": "capsule",
+   "joint": "right_elbow",
+   "joint2": "right_wrist",
+   "radius": 0.0218
+  }
+ ],
+ "source": {
+  "kind": "fixture",
+  "name": "b2-synthetic-anny"
+ }
+}

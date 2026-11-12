@@ -1,0 +1,186 @@
+{
+  "task": "B-1",
+  "path": "python",
+  "label": "py-live-mp-full-stack",
+  "startedAt": "2026-11-12T08:47:31+05:30",
+  "config": {
+    "pipeline": "mp",
+    "pose": "full",
+    "rtmo": "s",
+    "hands": true,
+    "seg": "selfie_segmenter",
+    "pose_mask": false,
+    "delegate": "cpu",
+    "threads": 0,
+    "source": "live",
+    "fixture": "nasa_meir_full_length.jpg",
+    "camera": 0,
+    "duration": 60.0,
+    "warmup": 30,
+    "linger": 0,
+    "label": "py-live-mp-full-stack",
+    "no_lock": false
+  },
+  "environment": {
+    "machine": "Dev laptop (PoC machine): Ryzen 5 5600H 6C/12T, 8 GB RAM, RTX 3050 Laptop 4 GB",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cpuName": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logicalCores": 12,
+    "ramTotalGB": 7.34,
+    "powerPlugged": true,
+    "versions": {
+      "mediapipe": "1.2.2",
+      "opencv": "5.0.0",
+      "onnxruntime": "1.31.1",
+      "numpy": "2.5.4",
+      "psutil": "7.2.2"
+    }
+  },
+  "underBenchLock": true,
+  "initMs": 10392.1,
+  "pipelineName": "mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter",
+  "gpuUsed": false,
+  "camera": {
+    "width": 1280,
+    "height": 720,
+    "fpsReported": 30.0,
+    "backend": "MSMF"
+  },
+  "resources": {
+    "wallSeconds": 60.03,
+    "processCpuPctOfOneCore": 137.1,
+    "processCpuPctOfMachine": 11.4,
+    "systemCpuPctDuringRun": 19.1,
+    "logicalCores": 12,
+    "rssMBEnd": 313.8,
+    "rssMBMaxSampled": 313.8,
+    "peakWorkingSetMB": 325.2
+  },
+  "framesProcessed": 1367,
+  "throughputFps": 22.77,
+  "latencyMs": {
+    "convert": {
+      "n": 1367,
+      "mean": 1.565,
+      "min": 0.861,
+      "max": 10.364,
+      "p50": 1.39,
+      "p95": 2.567,
+      "p99": 3.519
+    },
+    "pose": {
+      "n": 1367,
+      "mean": 16.785,
+      "min": 15.072,
+      "max": 38.921,
+      "p50": 16.281,
+      "p95": 19.869,
+      "p99": 23.076
+    },
+    "hands": {
+      "n": 1367,
+      "mean": 11.661,
+      "min": 10.709,
+      "max": 31.722,
+      "p50": 11.395,
+      "p95": 13.044,
+      "p99": 14.314
+    },
+    "segmentation": {
+      "n": 1367,
+      "mean": 7.25,
+      "min": 6.106,
+      "max": 16.032,
+      "p50": 6.944,
+      "p95": 9.09,
+      "p99": 11.134
+    },
+    "total": {
+      "n": 1367,
+      "mean": 37.262,
+      "min": 33.653,
+      "max": 60.403,
+      "p50": 36.827,
+      "p95": 41.015,
+      "p99": 46.675
+    }
+  },
+  "captureReadMs": {
+    "n": 1367,
+    "mean": 6.068,
+    "min": 2.218,
+    "max": 45.971,
+    "p50": 3.734,
+    "p95": 26.402,
+    "p99": 33.061
+  },
+  "sustainableRateFromP50Hz": 27.2,
+  "stillPhaseFrames": 448,
+  "readFailures": 0,
+  "quality": {
+    "framesEvaluated": 1367,
+    "noPersonFrames": 0,
+    "noPersonRate": 0.0,
+    "core12LowConfidenceRate": 0.217,
+    "core12LowConfidenceRateWorstJoint": 1.0,
+    "confidenceThreshold": 0.5,
+    "torsoLengthPxMedian": 257.6,
+    "handsDetectedRate": {
+      "0": 1.0,
+      "1": 0.0,
+      "2": 0.0
+    },
+    "jitterAccelRmsPx": {
+      "medianOverJoints": 1.485,
+      "maxOverJoints": 17.109,
+      "joints": 10
+    },
+    "jitterAccelRmsTorsoPct": {
+      "medianOverJoints": 0.577,
+      "maxOverJoints": 6.642
+    },
+    "stillPhaseStdPx": {
+      "medianOverJoints": 1.976,
+      "maxOverJoints": 9.127,
+      "joints": 10
+    },
+    "stillPhaseStdTorsoPct": {
+      "medianOverJoints": 0.767,
+      "maxOverJoints": 3.543
+    }
+  },
+  "network": {
+    "method": "psutil.Process().net_connections(kind='inet') sampled every 0.25 s in-process (short-lived connections between samples can be missed); names by reverse DNS and by matching forward-resolved candidate hosts (shared Google front ends: ambiguous)",
+    "samples": 351,
+    "nonLoopbackEndpoints": [
+      {
+        "remoteIp": "172.217.113.4",
+        "remotePort": 443,
+        "proto": "tcp",
+        "dnsNames": [
+          "play.googleapis.com",
+          "firebaselogging-pa.googleapis.com",
+          "mediapipe.googleapis.com"
+        ],
+        "states": [
+          "ESTABLISHED"
+        ],
+        "firstSeenSecondsAfterStart": 72.0
+      }
+    ]
+  },
+  "status": "OK",
+  "finishedAt": "2026-11-12T08:49:07+05:30",
+  "benchLockAcquiredAt": "2026-11-12T08:47:21.342034+05:30",
+  "quietGate": {
+    "rule": "system CPU sampled 10 s before the run must be <= 30 %",
+    "baselineSystemCpuPct": 6.9,
+    "attempts": 1,
+    "attemptBaselines": [
+      6.9
+    ],
+    "met": true,
+    "note": "the human's own Edge/Chrome (normal profiles) may be open and are included in the baseline"
+  }
+}

@@ -1,0 +1,2640 @@
+{
+ "task": "B-5 physics engine evaluation",
+ "started": "2026-11-09T09:12:04.146Z",
+ "finished": "2026-11-09T09:37:19.820Z",
+ "browser": {
+  "channel": "msedge",
+  "version": "157.0.4341.42",
+  "headless": true
+ },
+ "env": {
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+  "crossOriginIsolated": true,
+  "hardwareConcurrency": 12,
+  "timerResolutionNote": "cross-origin isolated: ~5 us performance.now()",
+  "webgl": {
+   "webgl2": "available",
+   "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "vendor": "Google Inc. (AMD)"
+  },
+  "webgpu": {
+   "webgpu": "adapter",
+   "vendor": "amd",
+   "architecture": "gcn-5",
+   "description": ""
+  },
+  "physicsDevice": "CPU (single thread, JS/WASM); no GPU used by any evaluated physics engine"
+ },
+ "frames": 780,
+ "fps": 60,
+ "warmupFramesExcluded": 30,
+ "budgetNote": "runner aborts a run when the summed step+read time exceeds 90000 ms; an aborted configuration is not repeated",
+ "timingDefinition": "total = sim.step(pose) + sim.read(positions) per 1/60 s frame; physics only, no rendering; performance.now()",
+ "rows": [
+  {
+   "engine": "xpbd",
+   "scene": "cloth",
+   "size": "S",
+   "particles": 288,
+   "constraints": 1560,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "substeps": 8,
+    "complianceStructural": 0,
+    "complianceShear": 0.0001,
+    "complianceBend": 0.1,
+    "damping": 1,
+    "friction": 0.3,
+    "maxSpeed": 10,
+    "gravity": -9.81,
+    "iterations": 1,
+    "tethers": true,
+    "tetherSlack": 1,
+    "language": "TypeScript (JS JIT)",
+    "threads": 1
+   },
+   "initMsMedian": 2.27,
+   "totalMs": {
+    "p50Median": 0.36,
+    "p95Median": 0.538,
+    "p95Max": 0.575,
+    "maxMax": 0.84,
+    "perRep": [
+     {
+      "p50": 0.36,
+      "p95": 0.538,
+      "max": 0.84
+     },
+     {
+      "p50": 0.365,
+      "p95": 0.575,
+      "max": 0.825
+     },
+     {
+      "p50": 0.36,
+      "p95": 0.445,
+      "max": 0.83
+     }
+    ]
+   },
+   "stepMsP95Median": 0.538,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 3.88,
+    "penetrationMm": {
+     "max": 0,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 15.94,
+     "p95FrameMax": 5.82,
+     "meanEdgeMeanOverFrames": 0.15,
+     "meanEdgeMaxOverFrames": 1.34,
+     "byPhaseMax": {
+      "settle": 0.69,
+      "walk-sway": 0.76,
+      "fast-turns": 1.55,
+      "fast-side-step": 10.25,
+      "noisy-hold": 15.94,
+      "final-rest": 6.25
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.789,
+     "finalRestRmsMmPerFrame": 0.773,
+     "noisyRmsMmPerFrame": 9.551,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.896
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     370484,
+     367982,
+     364738
+    ],
+    "jsHeap": [
+     399694,
+     399758,
+     400890
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "xpbd",
+   "scene": "cloth",
+   "size": "M",
+   "particles": 1152,
+   "constraints": 6576,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "substeps": 8,
+    "complianceStructural": 0,
+    "complianceShear": 0.0001,
+    "complianceBend": 0.1,
+    "damping": 1,
+    "friction": 0.3,
+    "maxSpeed": 10,
+    "gravity": -9.81,
+    "iterations": 1,
+    "tethers": true,
+    "tetherSlack": 1,
+    "language": "TypeScript (JS JIT)",
+    "threads": 1
+   },
+   "initMsMedian": 5.54,
+   "totalMs": {
+    "p50Median": 1.45,
+    "p95Median": 1.668,
+    "p95Max": 1.693,
+    "maxMax": 3.26,
+    "perRep": [
+     {
+      "p50": 1.45,
+      "p95": 1.693,
+      "max": 2.735
+     },
+     {
+      "p50": 1.45,
+      "p95": 1.668,
+      "max": 3.175
+     },
+     {
+      "p50": 1.45,
+      "p95": 1.628,
+      "max": 3.26
+     }
+    ]
+   },
+   "stepMsP95Median": 1.668,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.34,
+    "penetrationMm": {
+     "max": 0,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 35.4,
+     "p95FrameMax": 12.37,
+     "meanEdgeMeanOverFrames": 0.43,
+     "meanEdgeMaxOverFrames": 2.82,
+     "byPhaseMax": {
+      "settle": 5.12,
+      "walk-sway": 5.2,
+      "fast-turns": 9.31,
+      "fast-side-step": 35.4,
+      "noisy-hold": 26.86,
+      "final-rest": 12.55
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.773,
+     "finalRestRmsMmPerFrame": 1.02,
+     "noisyRmsMmPerFrame": 8.277,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.777
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     546394,
+     548730,
+     545172
+    ],
+    "jsHeap": [
+     547778,
+     547790,
+     548622
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "xpbd",
+   "scene": "cloth",
+   "size": "L",
+   "particles": 2048,
+   "constraints": 11840,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "substeps": 8,
+    "complianceStructural": 0,
+    "complianceShear": 0.0001,
+    "complianceBend": 0.1,
+    "damping": 1,
+    "friction": 0.3,
+    "maxSpeed": 10,
+    "gravity": -9.81,
+    "iterations": 1,
+    "tethers": true,
+    "tetherSlack": 1,
+    "language": "TypeScript (JS JIT)",
+    "threads": 1
+   },
+   "initMsMedian": 15.71,
+   "totalMs": {
+    "p50Median": 2.613,
+    "p95Median": 2.983,
+    "p95Max": 3.015,
+    "maxMax": 4.145,
+    "perRep": [
+     {
+      "p50": 2.613,
+      "p95": 2.983,
+      "max": 3.75
+     },
+     {
+      "p50": 2.605,
+      "p95": 2.948,
+      "max": 3.48
+     },
+     {
+      "p50": 2.645,
+      "p95": 3.015,
+      "max": 4.145
+     }
+    ]
+   },
+   "stepMsP95Median": 2.983,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.28,
+    "penetrationMm": {
+     "max": 0,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 55.12,
+     "p95FrameMax": 33.99,
+     "meanEdgeMeanOverFrames": 0.67,
+     "meanEdgeMaxOverFrames": 3.99,
+     "byPhaseMax": {
+      "settle": 6.66,
+      "walk-sway": 7.74,
+      "fast-turns": 22.16,
+      "fast-side-step": 53.87,
+      "noisy-hold": 55.12,
+      "final-rest": 12.05
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 1.112,
+     "finalRestRmsMmPerFrame": 1.049,
+     "noisyRmsMmPerFrame": 8.029,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.754
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     734876,
+     736420,
+     729712
+    ],
+    "jsHeap": [
+     739530,
+     739578,
+     736182
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "xpbd",
+   "scene": "chain",
+   "size": "40",
+   "particles": 41,
+   "constraints": 40,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "substeps": 24,
+    "complianceStructural": 0,
+    "complianceShear": 0.0001,
+    "complianceBend": 0.1,
+    "damping": 1,
+    "friction": 0.3,
+    "maxSpeed": 10,
+    "gravity": -9.81,
+    "iterations": 2,
+    "tethers": true,
+    "tetherSlack": 1,
+    "language": "TypeScript (JS JIT)",
+    "threads": 1
+   },
+   "initMsMedian": 0.8,
+   "totalMs": {
+    "p50Median": 0.25,
+    "p95Median": 0.385,
+    "p95Max": 0.4,
+    "maxMax": 0.71,
+    "perRep": [
+     {
+      "p50": 0.25,
+      "p95": 0.4,
+      "max": 0.71
+     },
+     {
+      "p50": 0.25,
+      "p95": 0.385,
+      "max": 0.63
+     },
+     {
+      "p50": 0.255,
+      "p95": 0.385,
+      "max": 0.635
+     }
+    ]
+   },
+   "stepMsP95Median": 0.385,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 3.03,
+    "penetrationMm": {
+     "max": 0,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 5.09,
+     "p95FrameMax": 1.68,
+     "meanEdgeMeanOverFrames": 0.32,
+     "meanEdgeMaxOverFrames": 1.55,
+     "byPhaseMax": {
+      "settle": 0.98,
+      "walk-sway": 0.85,
+      "fast-turns": 1.73,
+      "fast-side-step": 3.94,
+      "noisy-hold": 5.09,
+      "final-rest": 1.05
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.003,
+     "finalRestRmsMmPerFrame": 0.106,
+     "noisyRmsMmPerFrame": 8.037,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.886
+    },
+    "pendantMaxSpeed": 2.9
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     302907,
+     299555,
+     298855
+    ],
+    "jsHeap": [
+     301935,
+     300863,
+     300659
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "xpbd",
+   "scene": "chain",
+   "size": "80",
+   "particles": 81,
+   "constraints": 80,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "substeps": 24,
+    "complianceStructural": 0,
+    "complianceShear": 0.0001,
+    "complianceBend": 0.1,
+    "damping": 1,
+    "friction": 0.3,
+    "maxSpeed": 10,
+    "gravity": -9.81,
+    "iterations": 2,
+    "tethers": true,
+    "tetherSlack": 1,
+    "language": "TypeScript (JS JIT)",
+    "threads": 1
+   },
+   "initMsMedian": 1.17,
+   "totalMs": {
+    "p50Median": 0.47,
+    "p95Median": 0.638,
+    "p95Max": 0.675,
+    "maxMax": 1.47,
+    "perRep": [
+     {
+      "p50": 0.46,
+      "p95": 0.633,
+      "max": 1.47
+     },
+     {
+      "p50": 0.47,
+      "p95": 0.675,
+      "max": 1.28
+     },
+     {
+      "p50": 0.47,
+      "p95": 0.638,
+      "max": 1.435
+     }
+    ]
+   },
+   "stepMsP95Median": 0.638,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.91,
+    "penetrationMm": {
+     "max": 0,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 18.6,
+     "p95FrameMax": 4.99,
+     "meanEdgeMeanOverFrames": 1.19,
+     "meanEdgeMaxOverFrames": 4.31,
+     "byPhaseMax": {
+      "settle": 4.55,
+      "walk-sway": 3.01,
+      "fast-turns": 5.36,
+      "fast-side-step": 18.6,
+      "noisy-hold": 10.21,
+      "final-rest": 3.04
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.009,
+     "finalRestRmsMmPerFrame": 0.179,
+     "noisyRmsMmPerFrame": 7.376,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.813
+    },
+    "pendantMaxSpeed": 2.91
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     308218,
+     303844,
+     303490
+    ],
+    "jsHeap": [
+     305812,
+     306136,
+     305728
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "cannon",
+   "scene": "cloth",
+   "size": "S",
+   "particles": 288,
+   "constraints": 1560,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "iterations": 20,
+    "substeps": 2,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "broadphase": "SAPBroadphase",
+    "constraint": "DistanceConstraint (equality)",
+    "constraints": 1560,
+    "language": "JavaScript",
+    "threads": 1
+   },
+   "initMsMedian": 8.95,
+   "totalMs": {
+    "p50Median": 4.955,
+    "p95Median": 5.833,
+    "p95Max": 5.904,
+    "maxMax": 13.725,
+    "perRep": [
+     {
+      "p50": 4.93,
+      "p95": 5.773,
+      "max": 12.245
+     },
+     {
+      "p50": 4.955,
+      "p95": 5.904,
+      "max": 11.76
+     },
+     {
+      "p50": 4.97,
+      "p95": 5.833,
+      "max": 13.725
+     }
+    ]
+   },
+   "stepMsP95Median": 5.828,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.76,
+    "penetrationMm": {
+     "max": 5.2,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 5.2,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 7.23,
+     "p95FrameMax": 4.96,
+     "meanEdgeMeanOverFrames": 0.22,
+     "meanEdgeMaxOverFrames": 1.13,
+     "byPhaseMax": {
+      "settle": 0.68,
+      "walk-sway": 2.52,
+      "fast-turns": 7,
+      "fast-side-step": 7.23,
+      "noisy-hold": 4.95,
+      "final-rest": 1.93
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.001,
+     "finalRestRmsMmPerFrame": 0.097,
+     "noisyRmsMmPerFrame": 6.053,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.568
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     3523785,
+     3529263,
+     3527395
+    ],
+    "jsHeap": [
+     3527151,
+     3528107,
+     3527223
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "cannon",
+   "scene": "cloth",
+   "size": "M",
+   "particles": 1152,
+   "constraints": 6576,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "iterations": 20,
+    "substeps": 2,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "broadphase": "SAPBroadphase",
+    "constraint": "DistanceConstraint (equality)",
+    "constraints": 6576,
+    "language": "JavaScript",
+    "threads": 1
+   },
+   "initMsMedian": 17.13,
+   "totalMs": {
+    "p50Median": 27.802,
+    "p95Median": 34.329,
+    "p95Max": 37.908,
+    "maxMax": 137.57,
+    "perRep": [
+     {
+      "p50": 28.427,
+      "p95": 37.908,
+      "max": 137.57
+     },
+     {
+      "p50": 27.802,
+      "p95": 34.329,
+      "max": 133.97
+     },
+     {
+      "p50": 27.312,
+      "p95": 31.988,
+      "max": 134.11
+     }
+    ]
+   },
+   "stepMsP95Median": 34.316,
+   "readMsP95Median": 0.015,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 3.38,
+    "penetrationMm": {
+     "max": 5.4,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 2.2,
+      "fast-side-step": 5.4,
+      "noisy-hold": 2.4,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 44.81,
+     "p95FrameMax": 20.53,
+     "meanEdgeMeanOverFrames": 1.28,
+     "meanEdgeMaxOverFrames": 3.48,
+     "byPhaseMax": {
+      "settle": 6.73,
+      "walk-sway": 15.24,
+      "fast-turns": 24.77,
+      "fast-side-step": 44.81,
+      "noisy-hold": 27.19,
+      "final-rest": 16.51
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.05,
+     "finalRestRmsMmPerFrame": 0.475,
+     "noisyRmsMmPerFrame": 4.742,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.445
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     15806361,
+     15815297,
+     15811033
+    ],
+    "jsHeap": [
+     15810311,
+     15809523,
+     15807383
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "cannon",
+   "scene": "cloth",
+   "size": "L",
+   "particles": 2048,
+   "constraints": 11840,
+   "repsCompleted": 2,
+   "aborted": [
+    "time budget 90000 ms exceeded at frame 180"
+   ],
+   "errors": [],
+   "engineInfo": {
+    "iterations": 20,
+    "substeps": 2,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "broadphase": "SAPBroadphase",
+    "constraint": "DistanceConstraint (equality)",
+    "constraints": 11840,
+    "language": "JavaScript",
+    "threads": 1
+   },
+   "initMsMedian": 28.74,
+   "totalMs": {
+    "p50Median": 47.603,
+    "p95Median": 66.109,
+    "p95Max": 116.057,
+    "maxMax": 976650.505,
+    "perRep": [
+     {
+      "p50": 68.728,
+      "p95": 116.057,
+      "max": 1110.05
+     },
+     {
+      "p50": 47.603,
+      "p95": 66.109,
+      "max": 976650.505
+     }
+    ]
+   },
+   "stepMsP95Median": 66.066,
+   "readMsP95Median": 0.045,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 3.29,
+    "penetrationMm": {
+     "max": 21.8,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0.2,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 5.9,
+      "fast-side-step": 21.8,
+      "noisy-hold": 3.3,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 42,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 67.79,
+     "p95FrameMax": 41.19,
+     "meanEdgeMeanOverFrames": 2.47,
+     "meanEdgeMaxOverFrames": 5.48,
+     "byPhaseMax": {
+      "settle": 14.48,
+      "walk-sway": 35.31,
+      "fast-turns": 49,
+      "fast-side-step": 67.79,
+      "noisy-hold": 51.36,
+      "final-rest": 23.69
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.09,
+     "finalRestRmsMmPerFrame": 0.876,
+     "noisyRmsMmPerFrame": 4.53,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.425
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": false,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     35902813,
+     26303127
+    ],
+    "jsHeap": [
+     35895675,
+     26296815
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "cannon",
+   "scene": "chain",
+   "size": "40",
+   "particles": 41,
+   "constraints": 40,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "iterations": 20,
+    "substeps": 6,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "broadphase": "SAPBroadphase",
+    "constraint": "DistanceConstraint (equality)",
+    "constraints": 40,
+    "language": "JavaScript",
+    "threads": 1
+   },
+   "initMsMedian": 4.64,
+   "totalMs": {
+    "p50Median": 1.69,
+    "p95Median": 3.398,
+    "p95Max": 3.478,
+    "maxMax": 7.33,
+    "perRep": [
+     {
+      "p50": 1.855,
+      "p95": 3.478,
+      "max": 4.895
+     },
+     {
+      "p50": 1.655,
+      "p95": 1.943,
+      "max": 2.92
+     },
+     {
+      "p50": 1.69,
+      "p95": 3.398,
+      "max": 7.33
+     }
+    ]
+   },
+   "stepMsP95Median": 3.393,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.88,
+    "penetrationMm": {
+     "max": 10.9,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0.1,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 10.9,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 1,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 81.13,
+     "p95FrameMax": 51.47,
+     "meanEdgeMeanOverFrames": 7.54,
+     "meanEdgeMaxOverFrames": 30.47,
+     "byPhaseMax": {
+      "settle": 19.39,
+      "walk-sway": 10.79,
+      "fast-turns": 20.23,
+      "fast-side-step": 19.98,
+      "noisy-hold": 81.13,
+      "final-rest": 58.86
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.43,
+     "finalRestRmsMmPerFrame": 0.236,
+     "noisyRmsMmPerFrame": 8.952,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.987
+    },
+    "pendantMaxSpeed": 2.4
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     1347028,
+     1345264,
+     1344764
+    ],
+    "jsHeap": [
+     1345924,
+     1343976,
+     1343476
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "cannon",
+   "scene": "chain",
+   "size": "80",
+   "particles": 81,
+   "constraints": 80,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "iterations": 20,
+    "substeps": 6,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "broadphase": "SAPBroadphase",
+    "constraint": "DistanceConstraint (equality)",
+    "constraints": 80,
+    "language": "JavaScript",
+    "threads": 1
+   },
+   "initMsMedian": 5.81,
+   "totalMs": {
+    "p50Median": 3.615,
+    "p95Median": 5.255,
+    "p95Max": 5.386,
+    "maxMax": 8.215,
+    "perRep": [
+     {
+      "p50": 3.705,
+      "p95": 5.386,
+      "max": 8.215
+     },
+     {
+      "p50": 3.615,
+      "p95": 5.255,
+      "max": 7.395
+     },
+     {
+      "p50": 3.49,
+      "p95": 3.84,
+      "max": 4.7
+     }
+    ]
+   },
+   "stepMsP95Median": 5.251,
+   "readMsP95Median": 0.005,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.92,
+    "penetrationMm": {
+     "max": 8.5,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 8.5,
+      "final-rest": 0.1
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 206.26,
+     "p95FrameMax": 122.83,
+     "meanEdgeMeanOverFrames": 23.83,
+     "meanEdgeMaxOverFrames": 76.74,
+     "byPhaseMax": {
+      "settle": 41.05,
+      "walk-sway": 39.91,
+      "fast-turns": 88,
+      "fast-side-step": 73.47,
+      "noisy-hold": 206.26,
+      "final-rest": 126.82
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.132,
+     "finalRestRmsMmPerFrame": 0.76,
+     "noisyRmsMmPerFrame": 8.704,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.96
+    },
+    "pendantMaxSpeed": 2.4
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     1583693,
+     1581765,
+     1583253
+    ],
+    "jsHeap": [
+     1582405,
+     1580477,
+     1582905
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-joints",
+   "scene": "cloth",
+   "size": "S",
+   "particles": 288,
+   "constraints": 1560,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "joints",
+    "solverIterations": 8,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 60,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "rope joint (max distance)",
+    "constraints": 1560,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 12.98,
+   "totalMs": {
+    "p50Median": 3.085,
+    "p95Median": 3.595,
+    "p95Max": 4.201,
+    "maxMax": 7.725,
+    "perRep": [
+     {
+      "p50": 3.13,
+      "p95": 4.201,
+      "max": 7.725
+     },
+     {
+      "p50": 3.08,
+      "p95": 3.57,
+      "max": 4.98
+     },
+     {
+      "p50": 3.085,
+      "p95": 3.595,
+      "max": 5.05
+     }
+    ]
+   },
+   "stepMsP95Median": 3.565,
+   "readMsP95Median": 0.03,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.41,
+    "penetrationMm": {
+     "max": 11.1,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0.1,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 3.8,
+      "fast-side-step": 11.1,
+      "noisy-hold": 1.4,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 2,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 11,
+     "p95FrameMax": 2.75,
+     "meanEdgeMeanOverFrames": 0.09,
+     "meanEdgeMaxOverFrames": 0.57,
+     "byPhaseMax": {
+      "settle": 0.57,
+      "walk-sway": 2.43,
+      "fast-turns": 3.66,
+      "fast-side-step": 11,
+      "noisy-hold": 5.97,
+      "final-rest": 2.46
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.019,
+     "finalRestRmsMmPerFrame": 1.313,
+     "noisyRmsMmPerFrame": 7.15,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.671
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10488027,
+     10494005,
+     10494453
+    ],
+    "jsHeap": [
+     10493281,
+     10493281,
+     10493161
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-joints",
+   "scene": "cloth",
+   "size": "M",
+   "particles": 1152,
+   "constraints": 6576,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "joints",
+    "solverIterations": 8,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 60,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "rope joint (max distance)",
+    "constraints": 6576,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 28.08,
+   "totalMs": {
+    "p50Median": 14.47,
+    "p95Median": 17.751,
+    "p95Max": 24.877,
+    "maxMax": 46.175,
+    "perRep": [
+     {
+      "p50": 15.375,
+      "p95": 24.877,
+      "max": 46.175
+     },
+     {
+      "p50": 14.468,
+      "p95": 17.751,
+      "max": 26.965
+     },
+     {
+      "p50": 14.47,
+      "p95": 17.077,
+      "max": 25.26
+     }
+    ]
+   },
+   "stepMsP95Median": 17.693,
+   "readMsP95Median": 0.095,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 5.35,
+    "penetrationMm": {
+     "max": 11.9,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0.1,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0.2,
+      "fast-turns": 7.8,
+      "fast-side-step": 11.9,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 1,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 28.46,
+     "p95FrameMax": 9.45,
+     "meanEdgeMeanOverFrames": 0.33,
+     "meanEdgeMaxOverFrames": 1.32,
+     "byPhaseMax": {
+      "settle": 4.95,
+      "walk-sway": 8.92,
+      "fast-turns": 10.2,
+      "fast-side-step": 28.46,
+      "noisy-hold": 18.06,
+      "final-rest": 7.35
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.123,
+     "finalRestRmsMmPerFrame": 1.163,
+     "noisyRmsMmPerFrame": 6.709,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.63
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10955873,
+     10949203,
+     10951617
+    ],
+    "jsHeap": [
+     10954393,
+     10953113,
+     10952889
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-joints",
+   "scene": "cloth",
+   "size": "L",
+   "particles": 2048,
+   "constraints": 11840,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "joints",
+    "solverIterations": 8,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 60,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "rope joint (max distance)",
+    "constraints": 11840,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 40.87,
+   "totalMs": {
+    "p50Median": 30.388,
+    "p95Median": 39.73,
+    "p95Max": 58.34,
+    "maxMax": 126.485,
+    "perRep": [
+     {
+      "p50": 30.388,
+      "p95": 58.34,
+      "max": 100.66
+     },
+     {
+      "p50": 30.628,
+      "p95": 38.243,
+      "max": 72.075
+     },
+     {
+      "p50": 30.27,
+      "p95": 39.73,
+      "max": 126.485
+     }
+    ]
+   },
+   "stepMsP95Median": 39.633,
+   "readMsP95Median": 0.165,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.95,
+    "penetrationMm": {
+     "max": 9,
+     "p95FrameMax": 1.2,
+     "meanFrameMax": 0.2,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0.9,
+      "fast-turns": 5.9,
+      "fast-side-step": 9,
+      "noisy-hold": 2,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 44.47,
+     "p95FrameMax": 16.43,
+     "meanEdgeMeanOverFrames": 0.6,
+     "meanEdgeMaxOverFrames": 2.29,
+     "byPhaseMax": {
+      "settle": 10.1,
+      "walk-sway": 15.96,
+      "fast-turns": 20.71,
+      "fast-side-step": 44.47,
+      "noisy-hold": 24.56,
+      "final-rest": 12.18
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.138,
+     "finalRestRmsMmPerFrame": 1.136,
+     "noisyRmsMmPerFrame": 6.675,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.627
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     11419511,
+     11414447,
+     11420933
+    ],
+    "jsHeap": [
+     11420653,
+     11420885,
+     11420681
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-joints",
+   "scene": "chain",
+   "size": "40",
+   "particles": 41,
+   "constraints": 40,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "joints",
+    "solverIterations": 16,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 60,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "rope joint (max distance)",
+    "constraints": 40,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 5.35,
+   "totalMs": {
+    "p50Median": 0.565,
+    "p95Median": 0.873,
+    "p95Max": 1.06,
+    "maxMax": 2.575,
+    "perRep": [
+     {
+      "p50": 0.58,
+      "p95": 1.06,
+      "max": 1.83
+     },
+     {
+      "p50": 0.565,
+      "p95": 0.873,
+      "max": 1.85
+     },
+     {
+      "p50": 0.565,
+      "p95": 0.833,
+      "max": 2.575
+     }
+    ]
+   },
+   "stepMsP95Median": 0.865,
+   "readMsP95Median": 0.02,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.79,
+    "penetrationMm": {
+     "max": 5.2,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 5.2,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 20.12,
+     "p95FrameMax": 10.9,
+     "meanEdgeMeanOverFrames": 1.37,
+     "meanEdgeMaxOverFrames": 4.74,
+     "byPhaseMax": {
+      "settle": 4.77,
+      "walk-sway": 6.55,
+      "fast-turns": 13.38,
+      "fast-side-step": 20.12,
+      "noisy-hold": 16.59,
+      "final-rest": 5.65
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.139,
+     "finalRestRmsMmPerFrame": 0.436,
+     "noisyRmsMmPerFrame": 7.99,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.881
+    },
+    "pendantMaxSpeed": 2.65
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10329934,
+     10329410,
+     10325396
+    ],
+    "jsHeap": [
+     10328654,
+     10328654,
+     10328654
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-joints",
+   "scene": "chain",
+   "size": "80",
+   "particles": 81,
+   "constraints": 80,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "joints",
+    "solverIterations": 16,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 60,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "rope joint (max distance)",
+    "constraints": 80,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 6.21,
+   "totalMs": {
+    "p50Median": 1.035,
+    "p95Median": 1.535,
+    "p95Max": 1.826,
+    "maxMax": 4.975,
+    "perRep": [
+     {
+      "p50": 1.035,
+      "p95": 1.476,
+      "max": 2.87
+     },
+     {
+      "p50": 1.02,
+      "p95": 1.535,
+      "max": 4.975
+     },
+     {
+      "p50": 1.092,
+      "p95": 1.826,
+      "max": 4.87
+     }
+    ]
+   },
+   "stepMsP95Median": 1.498,
+   "readMsP95Median": 0.03,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.93,
+    "penetrationMm": {
+     "max": 7,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 7,
+      "noisy-hold": 0.2,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 298.96,
+     "p95FrameMax": 47.02,
+     "meanEdgeMeanOverFrames": 6.11,
+     "meanEdgeMaxOverFrames": 24.77,
+     "byPhaseMax": {
+      "settle": 16.82,
+      "walk-sway": 20.85,
+      "fast-turns": 44.78,
+      "fast-side-step": 298.96,
+      "noisy-hold": 263.78,
+      "final-rest": 14.65
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.015,
+     "finalRestRmsMmPerFrame": 0.261,
+     "noisyRmsMmPerFrame": 8.343,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.92
+    },
+    "pendantMaxSpeed": 2.82
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10337069,
+     10338351,
+     10334373
+    ],
+    "jsHeap": [
+     10337039,
+     10337039,
+     10338435
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-soft",
+   "scene": "cloth",
+   "size": "S",
+   "particles": 288,
+   "constraints": 1560,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "soft",
+    "solverIterations": 4,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 240,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "soft-body edges + bend edges",
+    "constraints": 1560,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 10.42,
+   "totalMs": {
+    "p50Median": 2.225,
+    "p95Median": 3.519,
+    "p95Max": 3.63,
+    "maxMax": 7.63,
+    "perRep": [
+     {
+      "p50": 2.265,
+      "p95": 3.63,
+      "max": 7.63
+     },
+     {
+      "p50": 2.21,
+      "p95": 3.519,
+      "max": 5.94
+     },
+     {
+      "p50": 2.225,
+      "p95": 3.473,
+      "max": 5.57
+     }
+    ]
+   },
+   "stepMsP95Median": 3.506,
+   "readMsP95Median": 0.03,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.26,
+    "penetrationMm": {
+     "max": 0,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 0,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 11.58,
+     "p95FrameMax": 6.29,
+     "meanEdgeMeanOverFrames": 0.33,
+     "meanEdgeMaxOverFrames": 1.6,
+     "byPhaseMax": {
+      "settle": 2.5,
+      "walk-sway": 3.8,
+      "fast-turns": 4.96,
+      "fast-side-step": 11.58,
+      "noisy-hold": 10.8,
+      "final-rest": 6.99
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.094,
+     "finalRestRmsMmPerFrame": 0.818,
+     "noisyRmsMmPerFrame": 8.215,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.771
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10351171,
+     10348889,
+     10346395
+    ],
+    "jsHeap": [
+     10347689,
+     10350721,
+     10349105
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-soft",
+   "scene": "cloth",
+   "size": "M",
+   "particles": 1152,
+   "constraints": 6576,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "soft",
+    "solverIterations": 4,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 240,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "soft-body edges + bend edges",
+    "constraints": 6576,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 13.72,
+   "totalMs": {
+    "p50Median": 9.415,
+    "p95Median": 18.004,
+    "p95Max": 18.084,
+    "maxMax": 36.21,
+    "perRep": [
+     {
+      "p50": 9.415,
+      "p95": 18.004,
+      "max": 24.905
+     },
+     {
+      "p50": 9.45,
+      "p95": 18.084,
+      "max": 23.875
+     },
+     {
+      "p50": 9.36,
+      "p95": 17.744,
+      "max": 36.21
+     }
+    ]
+   },
+   "stepMsP95Median": 17.968,
+   "readMsP95Median": 0.06,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.57,
+    "penetrationMm": {
+     "max": 5.5,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 5.5,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 42.72,
+     "p95FrameMax": 17.7,
+     "meanEdgeMeanOverFrames": 1.16,
+     "meanEdgeMaxOverFrames": 3.1,
+     "byPhaseMax": {
+      "settle": 13.89,
+      "walk-sway": 18.37,
+      "fast-turns": 17.88,
+      "fast-side-step": 42.72,
+      "noisy-hold": 25.9,
+      "final-rest": 13.99
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.428,
+     "finalRestRmsMmPerFrame": 1.149,
+     "noisyRmsMmPerFrame": 6.892,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.647
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10472279,
+     10479637,
+     10478985
+    ],
+    "jsHeap": [
+     10476801,
+     10478305,
+     10478201
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-soft",
+   "scene": "cloth",
+   "size": "L",
+   "particles": 2048,
+   "constraints": 11840,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "soft",
+    "solverIterations": 4,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 240,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "soft-body edges + bend edges",
+    "constraints": 11840,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 17.25,
+   "totalMs": {
+    "p50Median": 19.155,
+    "p95Median": 34.49,
+    "p95Max": 35.126,
+    "maxMax": 60.84,
+    "perRep": [
+     {
+      "p50": 19.207,
+      "p95": 34.49,
+      "max": 45.165
+     },
+     {
+      "p50": 18.815,
+      "p95": 35.126,
+      "max": 45.88
+     },
+     {
+      "p50": 19.155,
+      "p95": 34.326,
+      "max": 60.84
+     }
+    ]
+   },
+   "stepMsP95Median": 34.455,
+   "readMsP95Median": 0.065,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 5.06,
+    "penetrationMm": {
+     "max": 6.1,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 6.1,
+      "noisy-hold": 6,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 52.6,
+     "p95FrameMax": 30.19,
+     "meanEdgeMeanOverFrames": 1.91,
+     "meanEdgeMaxOverFrames": 4.28,
+     "byPhaseMax": {
+      "settle": 27.1,
+      "walk-sway": 35.94,
+      "fast-turns": 29.73,
+      "fast-side-step": 52.6,
+      "noisy-hold": 34.08,
+      "final-rest": 24.06
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 1.131,
+     "finalRestRmsMmPerFrame": 1.903,
+     "noisyRmsMmPerFrame": 7.81,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.733
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10606965,
+     10607657,
+     10607745
+    ],
+    "jsHeap": [
+     10605841,
+     10606425,
+     10606513
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-soft",
+   "scene": "chain",
+   "size": "40",
+   "particles": 41,
+   "constraints": 40,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "soft",
+    "solverIterations": 8,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 240,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "soft-body edges + bend edges",
+    "constraints": 40,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 8.05,
+   "totalMs": {
+    "p50Median": 0.645,
+    "p95Median": 1.045,
+    "p95Max": 1.3,
+    "maxMax": 4.155,
+    "perRep": [
+     {
+      "p50": 0.63,
+      "p95": 1.043,
+      "max": 2.69
+     },
+     {
+      "p50": 0.645,
+      "p95": 1.045,
+      "max": 3.395
+     },
+     {
+      "p50": 0.675,
+      "p95": 1.3,
+      "max": 4.155
+     }
+    ]
+   },
+   "stepMsP95Median": 1.035,
+   "readMsP95Median": 0.013,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.88,
+    "penetrationMm": {
+     "max": 10.6,
+     "p95FrameMax": 7.9,
+     "meanFrameMax": 2.4,
+     "byPhaseMax": {
+      "settle": 8.1,
+      "walk-sway": 8.3,
+      "fast-turns": 8.4,
+      "fast-side-step": 9.6,
+      "noisy-hold": 10.6,
+      "final-rest": 8.2
+     }
+    },
+    "deepPenetrationSamples": 4,
+    "trappedAtEnd": 1,
+    "stretchPct": {
+     "max": 32.22,
+     "p95FrameMax": 14.6,
+     "meanEdgeMeanOverFrames": 3.07,
+     "meanEdgeMaxOverFrames": 8.22,
+     "byPhaseMax": {
+      "settle": 15.59,
+      "walk-sway": 11.64,
+      "fast-turns": 18.35,
+      "fast-side-step": 23.67,
+      "noisy-hold": 32.22,
+      "final-rest": 10.6
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.239,
+     "finalRestRmsMmPerFrame": 0.466,
+     "noisyRmsMmPerFrame": 8.243,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.909
+    },
+    "pendantMaxSpeed": 2.88
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10308926,
+     10310706,
+     10306260
+    ],
+    "jsHeap": [
+     10309390,
+     10309394,
+     10307914
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-soft",
+   "scene": "chain",
+   "size": "80",
+   "particles": 81,
+   "constraints": 80,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "soft",
+    "solverIterations": 8,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 240,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-simd-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "soft-body edges + bend edges",
+    "constraints": 80,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 9.32,
+   "totalMs": {
+    "p50Median": 1.075,
+    "p95Median": 1.84,
+    "p95Max": 1.951,
+    "maxMax": 5.375,
+    "perRep": [
+     {
+      "p50": 1.07,
+      "p95": 1.84,
+      "max": 5.35
+     },
+     {
+      "p50": 1.085,
+      "p95": 1.951,
+      "max": 5.375
+     },
+     {
+      "p50": 1.075,
+      "p95": 1.728,
+      "max": 3.56
+     }
+    ]
+   },
+   "stepMsP95Median": 1.813,
+   "readMsP95Median": 0.015,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 3.71,
+    "penetrationMm": {
+     "max": 9.6,
+     "p95FrameMax": 2.2,
+     "meanFrameMax": 0.3,
+     "byPhaseMax": {
+      "settle": 3.7,
+      "walk-sway": 4,
+      "fast-turns": 3.8,
+      "fast-side-step": 5,
+      "noisy-hold": 9.6,
+      "final-rest": 3.9
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 89.94,
+     "p95FrameMax": 62.59,
+     "meanEdgeMeanOverFrames": 14.41,
+     "meanEdgeMaxOverFrames": 33.36,
+     "byPhaseMax": {
+      "settle": 47.99,
+      "walk-sway": 42.78,
+      "fast-turns": 76.42,
+      "fast-side-step": 86.83,
+      "noisy-hold": 89.94,
+      "final-rest": 25.67
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.11,
+     "finalRestRmsMmPerFrame": 0.19,
+     "noisyRmsMmPerFrame": 8.862,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.977
+    },
+    "pendantMaxSpeed": 3.5
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10310223,
+     10309911,
+     10309019
+    ],
+    "jsHeap": [
+     10309027,
+     10309071,
+     10309027
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-joints-nosimd",
+   "scene": "cloth",
+   "size": "M",
+   "particles": 1152,
+   "constraints": 6576,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "joints",
+    "solverIterations": 8,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 60,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "rope joint (max distance)",
+    "constraints": 6576,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 30.46,
+   "totalMs": {
+    "p50Median": 18.03,
+    "p95Median": 23.471,
+    "p95Max": 23.632,
+    "maxMax": 47.34,
+    "perRep": [
+     {
+      "p50": 18.623,
+      "p95": 23.632,
+      "max": 47.34
+     },
+     {
+      "p50": 17.828,
+      "p95": 21.747,
+      "max": 30.655
+     },
+     {
+      "p50": 18.03,
+      "p95": 23.471,
+      "max": 45.47
+     }
+    ]
+   },
+   "stepMsP95Median": 23.389,
+   "readMsP95Median": 0.1,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.99,
+    "penetrationMm": {
+     "max": 9.8,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0.1,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0.2,
+      "fast-turns": 4.5,
+      "fast-side-step": 9.8,
+      "noisy-hold": 3.8,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 26.2,
+     "p95FrameMax": 9.95,
+     "meanEdgeMeanOverFrames": 0.34,
+     "meanEdgeMaxOverFrames": 1.36,
+     "byPhaseMax": {
+      "settle": 4.95,
+      "walk-sway": 8.92,
+      "fast-turns": 9.96,
+      "fast-side-step": 26.2,
+      "noisy-hold": 17.65,
+      "final-rest": 6.7
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.123,
+     "finalRestRmsMmPerFrame": 1.223,
+     "noisyRmsMmPerFrame": 6.699,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.629
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     10394101,
+     10393817,
+     10395505
+    ],
+    "jsHeap": [
+     10393037,
+     10392405,
+     10394077
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-joints-nosimd",
+   "scene": "chain",
+   "size": "80",
+   "particles": 81,
+   "constraints": 80,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "joints",
+    "solverIterations": 16,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 60,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "rope joint (max distance)",
+    "constraints": 80,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 5.77,
+   "totalMs": {
+    "p50Median": 2.08,
+    "p95Median": 2.52,
+    "p95Max": 2.553,
+    "maxMax": 5.3,
+    "perRep": [
+     {
+      "p50": 2.09,
+      "p95": 2.553,
+      "max": 5.06
+     },
+     {
+      "p50": 2.08,
+      "p95": 2.421,
+      "max": 3.715
+     },
+     {
+      "p50": 2.07,
+      "p95": 2.52,
+      "max": 5.3
+     }
+    ]
+   },
+   "stepMsP95Median": 2.501,
+   "readMsP95Median": 0.015,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 2.94,
+    "penetrationMm": {
+     "max": 6.8,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 6.8,
+      "noisy-hold": 3,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 324.45,
+     "p95FrameMax": 47.22,
+     "meanEdgeMeanOverFrames": 6.11,
+     "meanEdgeMaxOverFrames": 24.98,
+     "byPhaseMax": {
+      "settle": 16.82,
+      "walk-sway": 20.86,
+      "fast-turns": 44.73,
+      "fast-side-step": 324.45,
+      "noisy-hold": 309.9,
+      "final-rest": 25.27
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.015,
+     "finalRestRmsMmPerFrame": 0.266,
+     "noisyRmsMmPerFrame": 8.21,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.905
+    },
+    "pendantMaxSpeed": 2.82
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     9777107,
+     9777467,
+     9771677
+    ],
+    "jsHeap": [
+     9777067,
+     9777067,
+     9777067
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-soft-nosimd",
+   "scene": "cloth",
+   "size": "M",
+   "particles": 1152,
+   "constraints": 6576,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "soft",
+    "solverIterations": 4,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 240,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "soft-body edges + bend edges",
+    "constraints": 6576,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 13.44,
+   "totalMs": {
+    "p50Median": 9.66,
+    "p95Median": 20.622,
+    "p95Max": 23.62,
+    "maxMax": 49.215,
+    "perRep": [
+     {
+      "p50": 8.873,
+      "p95": 17.945,
+      "max": 26.975
+     },
+     {
+      "p50": 9.89,
+      "p95": 20.622,
+      "max": 31.255
+     },
+     {
+      "p50": 9.66,
+      "p95": 23.62,
+      "max": 49.215
+     }
+    ]
+   },
+   "stepMsP95Median": 20.572,
+   "readMsP95Median": 0.085,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 4.85,
+    "penetrationMm": {
+     "max": 2.2,
+     "p95FrameMax": 0,
+     "meanFrameMax": 0,
+     "byPhaseMax": {
+      "settle": 0,
+      "walk-sway": 0,
+      "fast-turns": 0,
+      "fast-side-step": 2.2,
+      "noisy-hold": 0,
+      "final-rest": 0
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 33.49,
+     "p95FrameMax": 17.53,
+     "meanEdgeMeanOverFrames": 1.15,
+     "meanEdgeMaxOverFrames": 3,
+     "byPhaseMax": {
+      "settle": 13.89,
+      "walk-sway": 18.47,
+      "fast-turns": 20.94,
+      "fast-side-step": 33.49,
+      "noisy-hold": 22.65,
+      "final-rest": 14.54
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.428,
+     "finalRestRmsMmPerFrame": 1.191,
+     "noisyRmsMmPerFrame": 6.745,
+     "noisyInputRmsMmPerFrame": 10.654,
+     "noisyRatio": 0.633
+    },
+    "pendantMaxSpeed": null
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     9917821,
+     9920369,
+     9919465
+    ],
+    "jsHeap": [
+     9917865,
+     9919041,
+     9918165
+    ],
+    "uaSpecificError": null
+   }
+  },
+  {
+   "engine": "rapier-soft-nosimd",
+   "scene": "chain",
+   "size": "80",
+   "particles": 81,
+   "constraints": 80,
+   "repsCompleted": 3,
+   "aborted": [],
+   "errors": [],
+   "engineInfo": {
+    "mode": "soft",
+    "solverIterations": 8,
+    "ccd": false,
+    "linearDamping": 0.1,
+    "friction": 0.3,
+    "edgeHz": 240,
+    "bendHz": 5,
+    "dampingRatio": 1,
+    "package": "@dimforge/rapier3d-compat",
+    "rapierVersion": "0.21.0",
+    "constraint": "soft-body edges + bend edges",
+    "constraints": 80,
+    "language": "Rust -> WASM",
+    "threads": 1
+   },
+   "initMsMedian": 7.82,
+   "totalMs": {
+    "p50Median": 1.055,
+    "p95Median": 1.728,
+    "p95Max": 1.741,
+    "maxMax": 3.53,
+    "perRep": [
+     {
+      "p50": 1.055,
+      "p95": 1.741,
+      "max": 2.68
+     },
+     {
+      "p50": 1.05,
+      "p95": 1.728,
+      "max": 2.655
+     },
+     {
+      "p50": 1.068,
+      "p95": 1.685,
+      "max": 3.53
+     }
+    ]
+   },
+   "stepMsP95Median": 1.706,
+   "readMsP95Median": 0.015,
+   "quality": {
+    "nanFrames": 0,
+    "exploded": false,
+    "explodedAtFrame": null,
+    "maxSpeed": 3.74,
+    "penetrationMm": {
+     "max": 7.9,
+     "p95FrameMax": 2.4,
+     "meanFrameMax": 0.3,
+     "byPhaseMax": {
+      "settle": 3.8,
+      "walk-sway": 4,
+      "fast-turns": 4,
+      "fast-side-step": 4.9,
+      "noisy-hold": 7.9,
+      "final-rest": 3.1
+     }
+    },
+    "deepPenetrationSamples": 0,
+    "trappedAtEnd": 0,
+    "stretchPct": {
+     "max": 88.94,
+     "p95FrameMax": 60.27,
+     "meanEdgeMeanOverFrames": 14.18,
+     "meanEdgeMaxOverFrames": 33.41,
+     "byPhaseMax": {
+      "settle": 46.96,
+      "walk-sway": 42.28,
+      "fast-turns": 75.12,
+      "fast-side-step": 88.94,
+      "noisy-hold": 85.29,
+      "final-rest": 23.88
+     }
+    },
+    "pinErrorMm": 0,
+    "jitter": {
+     "restRmsMmPerFrame": 0.115,
+     "finalRestRmsMmPerFrame": 0.183,
+     "noisyRmsMmPerFrame": 8.513,
+     "noisyInputRmsMmPerFrame": 9.07,
+     "noisyRatio": 0.939
+    },
+    "pendantMaxSpeed": 3.45
+   },
+   "qualityIdenticalAcrossReps": true,
+   "memoryDeltaBytes": {
+    "uaSpecific": [
+     9750451,
+     9741445,
+     9750447
+    ],
+    "jsHeap": [
+     9749119,
+     9744691,
+     9749119
+    ],
+    "uaSpecificError": null
+   }
+  }
+ ]
+}

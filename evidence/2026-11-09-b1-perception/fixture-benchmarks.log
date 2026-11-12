@@ -1,0 +1,180 @@
+[lock] acquired 2026-11-12T07:51:25+05:30
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe -m pytest -q -rs -p no:cacheprovider test_spike.py
+................s.                                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] test_spike.py:167: GPU delegate unavailable on Windows: NotImplementedError
+17 passed, 1 skipped in 19.69s
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-gpu-attempt --pipeline mp --pose full --delegate gpu --duration 5
+[INIT_FAILED]  gpu=False p50=None p95=None fps=None -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-gpu-attempt.json
+NotImplementedError: ValidatedGraphConfig Initialization failed.
+ImageCloneCalculator: GPU processing is disabled in build flags
+ImageCloneCalculator: GPU processing is disabled in build flags
+exit=3
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-r1 --pipeline mp --pose full --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full gpu=False p50=19.762 p95=38.142 fps=22.57 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-r1.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-stack-r1 --pipeline mp --pose full --hands --seg selfie_segmenter --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=61.732 p95=95.369 fps=10.65 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-stack-r1.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-rtmo-t-r1 --pipeline rtmo --rtmo t --duration 30
+[quiet-gate] NOT MET after 0 s; run proceeds and is flagged
+[OK] rtmo-t body7 416 onnxruntime[CPUExecutionProvider] gpu=False p50=40.683 p95=58.922 fps=14.14 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-rtmo-t-r1.json
+exit=0
+$ node run-bench.mjs --label web-fixture-dgpu-r1 --source fixture --duration 30 --high-perf-gpu --configs CPU:full,CPU:full+hands+seg,GPU:full,GPU:full+hands+seg
+[OK] CPU:full gpu=false p50=46.375 p95=67.893 fps=19.72 raf=51.8 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r1-CPU_full.json
+[OK] CPU:full+hands+seg gpu=false p50=119.515 p95=152.94 fps=7.93 raf=1 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r1-CPU_full_hands_seg.json
+[OK] GPU:full gpu=true p50=10.828 p95=14.589 fps=85.87 raf=60 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r1-GPU_full.json
+[OK] GPU:full+hands+seg gpu=true p50=32.288 p95=42.935 fps=28.19 raf=59.3 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r1-GPU_full_hands_seg.json
+[network] 8 non-loopback request(s) from page/workers; local=44 (worker=24)
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-r2 --pipeline mp --pose full --duration 30
+[quiet-gate] NOT MET after 0 s; run proceeds and is flagged
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full gpu=False p50=20.908 p95=31.15 fps=22.21 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-r2.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-full-stack-r2 --pipeline mp --pose full --hands --seg selfie_segmenter --duration 30
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=50.303 p95=68.384 fps=13.18 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-full-stack-r2.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-rtmo-t-r2 --pipeline rtmo --rtmo t --duration 30
+[OK] rtmo-t body7 416 onnxruntime[CPUExecutionProvider] gpu=False p50=36.676 p95=47.76 fps=15.53 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-rtmo-t-r2.json
+exit=0
+$ node run-bench.mjs --label web-fixture-dgpu-r2 --source fixture --duration 30 --high-perf-gpu --configs CPU:full,CPU:full+hands+seg,GPU:full,GPU:full+hands+seg
+[OK] CPU:full gpu=false p50=48.26 p95=68.225 fps=19.23 raf=49.4 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r2-CPU_full.json
+[OK] CPU:full+hands+seg gpu=false p50=126.495 p95=156.995 fps=7.57 raf=60 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r2-CPU_full_hands_seg.json
+[OK] GPU:full gpu=true p50=10.88 p95=13.957 fps=86.4 raf=60 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r2-GPU_full.json
+[OK] GPU:full+hands+seg gpu=true p50=32.115 p95=39.54 fps=29.36 raf=60 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-dgpu-r2-GPU_full_hands_seg.json
+[network] 8 non-loopback request(s) from page/workers; local=44 (worker=24)
+exit=0
+$ node run-bench.mjs --label web-fixture-igpu --source fixture --duration 30 --configs GPU:full+hands+seg
+[OK] GPU:full+hands+seg gpu=true p50=74.465 p95=96.715 fps=12.74 raf=59.9 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-fixture-igpu-GPU_full_hands_seg.json
+[network] 3 non-loopback request(s) from page/workers; local=14 (worker=9)
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-fixture-mp-network-120s --pipeline mp --pose full --hands --seg selfie_segmenter --duration 120 --linger 20
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=50.207 p95=67.282 fps=13.68 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-fixture-mp-network-120s.json
+exit=0
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/summarize.py
+## Python path (fixtures)
+| Run | Status | baseline CPU % (10 s) | GPU | total p50 ms | total p95 ms | throughput fps | CPU % of one core | peak RAM MB | system CPU % | main-thread rAF fps | fixture lag ms | fixture jitter px (median joint) | accel jitter px |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| py-fixture-mp-full-r1 | OK | 19.3 | no | 19.762 | 38.142 | 22.57 | 148.3 | 222.4 | 32.1 |  | 0.0 | 2.102 | 0.746 |
+| py-fixture-mp-full-r2 | OK | 58.0 NOT MET | no | 20.908 | 31.15 | 22.21 | 150.2 | 222.5 | 25.1 |  | 0.0 | 2.114 | 0.75 |
+| py-fixture-mp-full-stack-r1 | OK | 23.0 | no | 61.732 | 95.369 | 10.65 | 129.8 | 274.5 | 40.3 |  | 0.0 | 2.11 | 0.659 |
+| py-fixture-mp-full-stack-r2 | OK | 7.2 | no | 50.303 | 68.384 | 13.18 | 130.9 | 281.2 | 18.6 |  | 0.0 | 2.116 | 0.68 |
+| py-fixture-mp-gpu-attempt | INIT_FAILED | 10.9 | no |  |  |  |  |  |  |  |  |  |  |
+| py-fixture-mp-network-120s | OK | 8.3 | no | 50.207 | 67.282 | 13.68 | 131.1 | 289.5 | 20.8 |  | 0.0 | 2.117 | 0.741 |
+| py-fixture-rtmo-t-r1 | OK | 33.5 NOT MET | no | 40.683 | 58.922 | 14.14 | 595.8 | 204.9 | 70.3 |  | 0.0 | 1.908 | 2.65 |
+| py-fixture-rtmo-t-r2 | OK | 9.5 | no | 36.676 | 47.76 | 15.53 | 605.8 | 205.3 | 57.6 |  | 0.0 | 1.896 | 2.637 |
+
+## Browser path (fixtures)
+| Run | Status | baseline CPU % (10 s) | GPU | total p50 ms | total p95 ms | throughput fps | CPU % of one core | peak RAM MB | system CPU % | main-thread rAF fps | fixture lag ms | fixture jitter px (median joint) | accel jitter px |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| web-fixture-dgpu-r1-CPU_full | OK | 20.4 | no | 46.375 | 67.893 | 19.72 | 120.8 | 741 |  | 51.8 | 0 | 2.118 | 0.694 |
+| web-fixture-dgpu-r1-CPU_full_hands_seg | OK | 12.2 | no | 119.515 | 152.94 | 7.93 | 91 | 857 |  | 1 | 0 | 2.11 | 0.791 |
+| web-fixture-dgpu-r1-GPU_full | OK | 9.6 | RTX 3050 | 10.828 | 14.589 | 85.87 | 135.5 | 762 |  | 60 | 0 | 2.109 | 0.664 |
+| web-fixture-dgpu-r1-GPU_full_hands_seg | OK | 19.5 | RTX 3050 | 32.288 | 42.935 | 28.19 | 139.8 | 936 |  | 59.3 | 0 | 2.096 | 0.658 |
+| web-fixture-dgpu-r2-CPU_full | OK | 17.9 | no | 48.26 | 68.225 | 19.23 | 117.4 | 735 |  | 49.4 | 0 | 2.117 | 0.701 |
+| web-fixture-dgpu-r2-CPU_full_hands_seg | OK | 10.6 | no | 126.495 | 156.995 | 7.57 | 105.8 | 859 |  | 60 | 0 | 2.123 | 0.805 |
+| web-fixture-dgpu-r2-GPU_full | OK | 8.4 | RTX 3050 | 10.88 | 13.957 | 86.4 | 139.7 | 741 |  | 60 | 0 | 2.108 | 0.664 |
+| web-fixture-dgpu-r2-GPU_full_hands_seg | OK | 13.5 | RTX 3050 | 32.115 | 39.54 | 29.36 | 143.3 | 956 |  | 60 | 0 | 2.096 | 0.65 |
+| web-fixture-igpu-GPU_full_hands_seg | OK | 29.3 | AMD iGPU | 74.465 | 96.715 | 12.74 | 72.6 | 922 |  | 59.9 | 0 | 2.067 | 0.678 |
+
+## ADR-0001 overturn rule
+{
+  "workload": "pose_landmarker_full + hand_landmarker (2 hands) + selfie_segmenter, fixture nasa_meir_full_length.jpg",
+  "repeatPolicy": "per configuration, the WORSE p95 of the repeats; then the faster configuration of each path",
+  "pythonFastest": "py-fixture-mp-full-stack-r1",
+  "pythonP95Ms": 95.369,
+  "browserFastest": "web-fixture-dgpu-r1-GPU_full_hands_seg",
+  "browserP95Ms": 42.935,
+  "transferP95Ms": 7.0,
+  "transferSource": "BUDGET (overview \u00a7 4 lines 2+3), not measured; B-6 owns the measurement",
+  "thresholdMs": 112.61,
+  "latencyConditionMet": true,
+  "renderProxyFps": 59.3,
+  "renderConditionMet": true,
+  "renderNote": "proxy only: 2D-canvas draw per rAF on the main thread, not the Three.js renderer (B-4)",
+  "overturnToBrowser": true,
+  "breakEvenTransferP95Ms": -56.34
+}
+
+## Network endpoints
+[
+ {
+  "remoteIp": "172.217.116.4",
+  "remotePort": 443,
+  "proto": "tcp",
+  "dnsNames": [
+   "play.googleapis.com",
+   "firebaselogging-pa.googleapis.com",
+   "mediapipe.googleapis.com"
+  ],
+  "states": [
+   "ESTABLISHED"
+  ],
+  "firstSeenSecondsAfterStart": 45.5,
+  "runs": [
+   "py-fixture-mp-full-r1",
+   "py-fixture-mp-full-stack-r1"
+  ]
+ },
+ {
+  "remoteIp": "172.217.117.4",
+  "remotePort": 443,
+  "proto": "tcp",
+  "dnsNames": [
+   "play.googleapis.com",
+   "firebaselogging-pa.googleapis.com",
+   "mediapipe.googleapis.com"
+  ],
+  "states": [
+   "ESTABLISHED"
+  ],
+  "firstSeenSecondsAfterStart": 54.8,
+  "runs": [
+   "py-fixture-mp-full-r2",
+   "py-fixture-mp-full-stack-r2"
+  ]
+ },
+ {
+  "remoteIp": "172.217.112.4",
+  "remotePort": 443,
+  "proto": "tcp",
+  "dnsNames": [
+   "play.googleapis.com",
+   "firebaselogging-pa.googleapis.com",
+   "mediapipe.googleapis.com"
+  ],
+  "states": [
+   "ESTABLISHED"
+  ],
+  "firstSeenSecondsAfterStart": 72.7,
+  "runs": [
+   "py-fixture-mp-network-120s"
+  ]
+ },
+ {
+  "url": "https://odml.pa.googleapis.com/v1/log",
+  "method": "POST",
+  "runs": [
+   "web-fixture-dgpu-r1-network",
+   "web-fixture-dgpu-r2-network",
+   "web-fixture-igpu-network"
+  ],
+  "requests": 19,
+  "postBytesMin": 189,
+  "postBytesMax": 194
+ }
+]
+exit=0
+done
+[lock] released 2026-11-12T08:08:45+05:30

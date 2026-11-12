@@ -1,0 +1,86 @@
+{
+  "task": "B-1",
+  "path": "browser",
+  "label": "web-fixture-dgpu-r1-network",
+  "source": "fixture",
+  "channel": "msedge 157.0.4341.42",
+  "sessionSeconds": 210,
+  "method": "playwright context.route on every non-127.0.0.1 URL (page and dedicated workers); browser-internal traffic (Edge/Chrome services) is not attributed here",
+  "localRequests": 44,
+  "localModelAndWasmRequests": 24,
+  "attributionNote": "model and WASM files are fetched only by the worker; seeing them here shows worker requests pass through the same interception",
+  "nonLoopbackRequests": [
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 193,
+      "action": "allowed",
+      "atSeconds": 43.3
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 193,
+      "action": "allowed",
+      "atSeconds": 96.4
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 193,
+      "action": "allowed",
+      "atSeconds": 96.4
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 189,
+      "action": "allowed",
+      "atSeconds": 96.4
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 194,
+      "action": "allowed",
+      "atSeconds": 150.8
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 194,
+      "action": "allowed",
+      "atSeconds": 203.8
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 194,
+      "action": "allowed",
+      "atSeconds": 203.8
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 193,
+      "action": "allowed",
+      "atSeconds": 203.8
+    }
+  ]
+}

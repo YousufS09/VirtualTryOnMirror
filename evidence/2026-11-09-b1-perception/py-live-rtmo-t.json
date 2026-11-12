@@ -1,0 +1,157 @@
+{
+  "task": "B-1",
+  "path": "python",
+  "label": "py-live-rtmo-t",
+  "startedAt": "2026-11-12T09:06:51+05:30",
+  "config": {
+    "pipeline": "rtmo",
+    "pose": "full",
+    "rtmo": "t",
+    "hands": false,
+    "seg": null,
+    "pose_mask": false,
+    "delegate": "cpu",
+    "threads": 0,
+    "source": "live",
+    "fixture": "nasa_meir_full_length.jpg",
+    "camera": 0,
+    "duration": 60.0,
+    "warmup": 30,
+    "linger": 0,
+    "label": "py-live-rtmo-t",
+    "no_lock": false
+  },
+  "environment": {
+    "machine": "Dev laptop (PoC machine): Ryzen 5 5600H 6C/12T, 8 GB RAM, RTX 3050 Laptop 4 GB",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cpuName": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logicalCores": 12,
+    "ramTotalGB": 7.34,
+    "powerPlugged": true,
+    "versions": {
+      "mediapipe": "1.2.2",
+      "opencv": "5.0.0",
+      "onnxruntime": "1.31.1",
+      "numpy": "2.5.4",
+      "psutil": "7.2.2"
+    }
+  },
+  "underBenchLock": true,
+  "initMs": 251.3,
+  "pipelineName": "rtmo-t body7 416 onnxruntime[CPUExecutionProvider]",
+  "gpuUsed": false,
+  "camera": {
+    "width": 1280,
+    "height": 720,
+    "fpsReported": 30.0,
+    "backend": "MSMF"
+  },
+  "resources": {
+    "wallSeconds": 60.01,
+    "processCpuPctOfOneCore": 587.5,
+    "processCpuPctOfMachine": 49.0,
+    "systemCpuPctDuringRun": 72.7,
+    "logicalCores": 12,
+    "rssMBEnd": 232.0,
+    "rssMBMaxSampled": 232.0,
+    "peakWorkingSetMB": 238.6
+  },
+  "framesProcessed": 1323,
+  "throughputFps": 22.05,
+  "latencyMs": {
+    "convert": {
+      "n": 1323,
+      "mean": 1.62,
+      "min": 0.852,
+      "max": 6.934,
+      "p50": 1.477,
+      "p95": 2.468,
+      "p99": 3.757
+    },
+    "pose": {
+      "n": 1323,
+      "mean": 37.512,
+      "min": 28.283,
+      "max": 143.257,
+      "p50": 36.415,
+      "p95": 45.412,
+      "p99": 54.061
+    },
+    "post": {
+      "n": 1323,
+      "mean": 0.07,
+      "min": 0.043,
+      "max": 0.807,
+      "p50": 0.058,
+      "p95": 0.132,
+      "p99": 0.212
+    },
+    "total": {
+      "n": 1323,
+      "mean": 39.202,
+      "min": 29.497,
+      "max": 148.507,
+      "p50": 38.11,
+      "p95": 47.347,
+      "p99": 56.938
+    }
+  },
+  "captureReadMs": {
+    "n": 1323,
+    "mean": 5.578,
+    "min": 2.106,
+    "max": 47.943,
+    "p50": 3.65,
+    "p95": 20.06,
+    "p99": 30.246
+  },
+  "sustainableRateFromP50Hz": 26.2,
+  "stillPhaseFrames": 452,
+  "readFailures": 0,
+  "quality": {
+    "framesEvaluated": 1323,
+    "noPersonFrames": 0,
+    "noPersonRate": 0.0,
+    "core12LowConfidenceRate": 0.5,
+    "core12LowConfidenceRateWorstJoint": 1.0,
+    "confidenceThreshold": 0.3,
+    "torsoLengthPxMedian": 318.3,
+    "jitterAccelRmsPx": {
+      "medianOverJoints": 2.512,
+      "maxOverJoints": 10.625,
+      "joints": 6
+    },
+    "jitterAccelRmsTorsoPct": {
+      "medianOverJoints": 0.789,
+      "maxOverJoints": 3.338
+    },
+    "stillPhaseStdPx": {
+      "medianOverJoints": 8.332,
+      "maxOverJoints": 27.106,
+      "joints": 6
+    },
+    "stillPhaseStdTorsoPct": {
+      "medianOverJoints": 2.617,
+      "maxOverJoints": 8.516
+    }
+  },
+  "network": {
+    "method": "psutil.Process().net_connections(kind='inet') sampled every 0.25 s in-process (short-lived connections between samples can be missed); names by reverse DNS and by matching forward-resolved candidate hosts (shared Google front ends: ambiguous)",
+    "samples": 308,
+    "nonLoopbackEndpoints": []
+  },
+  "status": "OK",
+  "finishedAt": "2026-11-12T09:08:11+05:30",
+  "benchLockAcquiredAt": "2026-11-12T09:06:41.093699+05:30",
+  "quietGate": {
+    "rule": "system CPU sampled 10 s before the run must be <= 30 %",
+    "baselineSystemCpuPct": 16.4,
+    "attempts": 1,
+    "attemptBaselines": [
+      16.4
+    ],
+    "met": true,
+    "note": "the human's own Edge/Chrome (normal profiles) may be open and are included in the baseline"
+  }
+}

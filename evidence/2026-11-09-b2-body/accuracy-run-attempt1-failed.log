@@ -1,0 +1,31 @@
+$ spikes/b-2-body/.venv/Scripts/python.exe spikes/b-2-body/run_accuracy.py --out evidence/2026-11-09-b2-body --n 60
+# started 2026-11-09T13:41:18+05:30; accuracy run, not timed, no .bench-lock
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 3050 Laptop GPU" (4 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\Mohamed Yousuf\AppData\Local\NVIDIA\warp\Cache\1.19.0
+Anny loaded in 0.51 s
+Traceback (most recent call last):
+  File "C:\Virtual-Try-On-Mirror\spikes\b-2-body\run_accuracy.py", line 288, in <module>
+    main()
+  File "C:\Virtual-Try-On-Mirror\spikes\b-2-body\run_accuracy.py", line 143, in main
+    gt.append(measure_body(m, b.bones, step=GT_STEP))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Virtual-Try-On-Mirror\spikes\b-2-body\measure.py", line 331, in measure_body
+    acL = acromion_point(mesh, shL)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Virtual-Try-On-Mirror\spikes\b-2-body\measure.py", line 268, in acromion_point
+    return V[cand[np.argmax(V[cand, 2])]]
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Virtual-Try-On-Mirror\spikes\b-2-body\.venv\Lib\site-packages\numpy\_core\fromnumeric.py", line 1352, in argmax
+    return _wrapfunc(a, 'argmax', axis=axis, out=out, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Virtual-Try-On-Mirror\spikes\b-2-body\.venv\Lib\site-packages\numpy\_core\fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+ValueError: attempt to get argmax of an empty sequence
+exit=1
+# finished 2026-11-09T13:41:40+05:30

@@ -1,0 +1,225 @@
+{
+  "task": "B-1",
+  "path": "browser",
+  "label": "web-fixture-dgpu-r1-CPU_full",
+  "startedAt": "2026-11-12T02:25:38.079Z",
+  "status": "OK",
+  "consoleErrors": [],
+  "config": {
+    "label": "web-fixture-dgpu-r1",
+    "source": "fixture",
+    "duration": 30,
+    "channel": "msedge",
+    "fixture": "nasa_meir_full_length.jpg",
+    "warmup": 30,
+    "highPerfGpu": true,
+    "noLock": false,
+    "still": 20,
+    "config": "CPU:full",
+    "delegate": "CPU",
+    "pose": "full",
+    "hands": false,
+    "seg": null
+  },
+  "environment": {
+    "machine": "Dev laptop (PoC machine): Ryzen 5 5600H 6C/12T, 8 GB RAM, RTX 3050 Laptop 4 GB",
+    "os": "Windows_NT 10.0.26300",
+    "node": "v24.14.1",
+    "browser": "msedge 157.0.4341.42",
+    "tasksVision": "1.2.2",
+    "playwrightCore": "1.65.0",
+    "logicalCores": 12,
+    "browserArgs": [
+      "--use-fake-ui-for-media-stream",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-background-timer-throttling",
+      "--disable-features=CalculateNativeWinOcclusion",
+      "--force_high_performance_gpu"
+    ]
+  },
+  "underBenchLock": true,
+  "benchLockAcquiredAt": "held-by-batch: B-1 2026-11-12T07:51:25+05:30 fixture batch",
+  "quietGate": {
+    "rule": "system CPU sampled 10 s before the run must be <= 30 %",
+    "baselineSystemCpuPct": 20.4,
+    "attempts": 1,
+    "attemptBaselines": [
+      20.4
+    ],
+    "met": true,
+    "note": "sampled with this spike's browser open and idle; the human's own Edge/Chrome (normal profiles) may be open and are included"
+  },
+  "worker": {
+    "initMs": 595.4150000214577,
+    "gl": {
+      "webgl2": true,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (NVIDIA)"
+    },
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+  },
+  "gpuUsed": false,
+  "gpuSamples": {
+    "n": 10,
+    "utilPctMean": 18,
+    "utilPctMax": 22,
+    "memUsedMBMax": 62,
+    "note": "nvidia-smi whole-GPU (RTX 3050); includes other processes"
+  },
+  "resources": {
+    "wallSeconds": 30.6,
+    "browserCpuPctOfOneCore": 120.8,
+    "browserCpuPctOfMachine": 10.1,
+    "browserWorkingSetMBEnd": 695,
+    "browserWorkingSetMBMaxSampled": 741,
+    "browserPrivateMBEnd": 479,
+    "processes": 7,
+    "byProcessTypeEnd": {
+      "browser": {
+        "n": 1,
+        "wsMB": 167,
+        "cpuSDuringRun": 1.2
+      },
+      "crashpad-handler": {
+        "n": 1,
+        "wsMB": 19,
+        "cpuSDuringRun": 0
+      },
+      "gpu-process": {
+        "n": 1,
+        "wsMB": 128,
+        "cpuSDuringRun": 7.7
+      },
+      "utility": {
+        "n": 2,
+        "wsMB": 63,
+        "cpuSDuringRun": 0
+      },
+      "renderer": {
+        "n": 2,
+        "wsMB": 318,
+        "cpuSDuringRun": 28.1
+      }
+    },
+    "note": "all browser processes of this profile (browser, GPU, renderer incl. worker, utility); sampled via Win32_Process"
+  },
+  "framesProcessed": 592,
+  "wallSecondsPage": 30.02,
+  "throughputFps": 19.72,
+  "sustainableRateFromP50Hz": 21.6,
+  "latencyMs": {
+    "pose": {
+      "n": 592,
+      "mean": 50.201,
+      "min": 41.14,
+      "max": 117.61,
+      "p50": 46.35,
+      "p95": 67.862,
+      "p99": 88.675
+    },
+    "total": {
+      "n": 592,
+      "mean": 50.212,
+      "min": 41.145,
+      "max": 117.63,
+      "p50": 46.375,
+      "p95": 67.893,
+      "p99": 88.685
+    },
+    "grabAndBitmap": {
+      "n": 592,
+      "mean": 0.153,
+      "min": 0.085,
+      "max": 0.885,
+      "p50": 0.135,
+      "p95": 0.27,
+      "p99": 0.442
+    },
+    "roundTripToWorker": {
+      "n": 592,
+      "mean": 50.506,
+      "min": 41.365,
+      "max": 117.98,
+      "p50": 46.62,
+      "p95": 68.505,
+      "p99": 89.01
+    },
+    "pageTotal": {
+      "n": 592,
+      "mean": 50.66,
+      "min": 41.475,
+      "max": 118.375,
+      "p50": 46.745,
+      "p95": 68.957,
+      "p99": 89.238
+    },
+    "messagingOverhead": {
+      "n": 592,
+      "mean": 0.295,
+      "min": 0.16,
+      "max": 3.575,
+      "p50": 0.25,
+      "p95": 0.492,
+      "p99": 0.821
+    }
+  },
+  "mainThreadRaf": {
+    "note": "rAF loop drawing the source frame to a 2D canvas on the main thread: a render-rate PROXY, not the Three.js renderer (B-4)",
+    "fps": 51.8,
+    "frameIntervalMs": {
+      "n": 1506,
+      "mean": 19.317,
+      "min": 14.005,
+      "max": 1016.425,
+      "p50": 16.66,
+      "p95": 16.91,
+      "p99": 17.16
+    },
+    "framesOver33ms": 4
+  },
+  "pageVisibility": {
+    "atStart": "visible",
+    "changes": 0
+  },
+  "quality": {
+    "framesEvaluated": 592,
+    "noPersonFrames": 0,
+    "noPersonRate": 0,
+    "core12LowConfidenceRate": 0,
+    "core12LowConfidenceRateWorstJoint": 0,
+    "confidenceThreshold": 0.5,
+    "torsoLengthPxMedian": 144.9,
+    "jitterAccelRmsPx": {
+      "medianOverJoints": 0.694,
+      "maxOverJoints": 1.414,
+      "joints": 12
+    },
+    "jitterAccelRmsTorsoPct": {
+      "medianOverJoints": 0.479,
+      "maxOverJoints": 0.976
+    },
+    "fixtureResidualStdPxAtLag0": {
+      "medianOverJoints": 2.118,
+      "maxOverJoints": 2.734
+    },
+    "fixtureEstimatedLag": {
+      "lagFrames": 0,
+      "ms": 0,
+      "note": "frames of the fixture's 30 fps timestamp clock; 0 = no measurable lag"
+    },
+    "fixtureResidualStdPx": {
+      "medianOverJoints": 2.118,
+      "maxOverJoints": 2.734,
+      "joints": 12,
+      "atLagFrames": 0
+    },
+    "fixtureResidualStdTorsoPct": {
+      "medianOverJoints": 1.462,
+      "maxOverJoints": 1.887
+    }
+  }
+}

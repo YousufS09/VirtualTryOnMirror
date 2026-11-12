@@ -1,0 +1,93 @@
+{
+  "generatedBy": "scripts/bundle-sizes.mjs",
+  "note": "Vite production build chunks (minified). Engines are dynamically imported, so each engine is its own chunk. xpbd-*.js = custom solver; cannon-*.js = cannon-es; the two ~4.3-4.6 MB rapier-*.js chunks are the plain and SIMD Rapier packages (WASM inlined as base64); the small rapier-*.js is the adapter; index-*.js is the viewer incl. three.js.",
+  "packages": {
+    "cannon-es (dist/cannon-es.js, ESM, unminified)": {
+      "raw": 346256,
+      "gzip": 74600,
+      "brotli": 61367
+    },
+    "@dimforge/rapier3d-compat (dist/rapier.mjs, WASM inlined as base64)": {
+      "raw": 4340292,
+      "gzip": 1644109,
+      "brotli": 1196057
+    },
+    "@dimforge/rapier3d-compat (dist/rapier_wasm3d_bg.wasm, raw WASM shipped alongside)": {
+      "raw": 3082103,
+      "gzip": 1175669,
+      "brotli": 852125
+    },
+    "@dimforge/rapier3d-simd-compat (dist/rapier.mjs, WASM inlined as base64)": {
+      "raw": 4620460,
+      "gzip": 1642548,
+      "brotli": 1177758
+    },
+    "three (build/three.module.js, for reference; rendering only)": {
+      "raw": 658900,
+      "gzip": 129714,
+      "brotli": 103252
+    },
+    "node_modules/@dimforge/rapier3d-simd-compat/dist/rapier_wasm3d_bg.wasm": {
+      "raw": 3292228,
+      "gzip": 1151160,
+      "brotli": 836316
+    },
+    "node_modules/@dimforge/rapier3d-compat/dist/rapier_wasm3d_bg.wasm": {
+      "raw": 3082103,
+      "gzip": 1175669,
+      "brotli": 852125
+    }
+  },
+  "distChunks": {
+    "bench-CaxunqN4.js": {
+      "raw": 7313,
+      "gzip": 3099,
+      "brotli": 2848
+    },
+    "cannon-aEkBKZUN.js": {
+      "raw": 87859,
+      "gzip": 25417,
+      "brotli": 21995
+    },
+    "colliders-DH_k15E_.js": {
+      "raw": 491,
+      "gzip": 308,
+      "brotli": 275
+    },
+    "common-Ds6gi6XD.js": {
+      "raw": 711,
+      "gzip": 412,
+      "brotli": 375
+    },
+    "index-B9r1nOu8.js": {
+      "raw": 541126,
+      "gzip": 132701,
+      "brotli": 108875
+    },
+    "rapier-Ct8Isipz.js": {
+      "raw": 4332821,
+      "gzip": 1642736,
+      "brotli": 1194906
+    },
+    "rapier-DycD7imy.js": {
+      "raw": 4612989,
+      "gzip": 1641183,
+      "brotli": 1176543
+    },
+    "rapier-fyHiLe8a.js": {
+      "raw": 4082,
+      "gzip": 1694,
+      "brotli": 1537
+    },
+    "scene-DuLEn7aJ.js": {
+      "raw": 9050,
+      "gzip": 4018,
+      "brotli": 3584
+    },
+    "xpbd-D4ElkuZn.js": {
+      "raw": 4980,
+      "gzip": 2236,
+      "brotli": 2067
+    }
+  }
+}

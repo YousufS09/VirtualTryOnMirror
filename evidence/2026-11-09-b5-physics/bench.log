@@ -1,0 +1,64 @@
+lock taken 2026-11-12T07:32:13+05:30; 10 s system CPU baseline (typeperf _Total, mean of 10 x 1 s): 45.5 %
+baseline above 30 %: releasing the lock and retrying in 60 s
+lock taken 2026-11-12T07:33:24+05:30; 10 s system CPU baseline (typeperf _Total, mean of 10 x 1 s): 60.5 %
+baseline above 30 %: releasing the lock and retrying in 60 s
+lock taken 2026-11-12T07:34:35+05:30; 10 s system CPU baseline (typeperf _Total, mean of 10 x 1 s): 41.7 %
+FLAG: baseline still above 30 % after 3 tries: running anyway; numbers taken under background load
+$ bash -c cd spikes/b-5-physics && B5_OUT=../../evidence/2026-11-09-b5-physics B5_REPS=2 B5_BUDGET_MS=45000 npx playwright test bench/bench.spec.ts
+
+Running 1 test using 1 worker
+
+xpbd cloth S rep 1: p50 1.085 p95 1.69 ms, frames 780/780
+xpbd cloth S rep 2: p50 0.775 p95 1.285 ms, frames 780/780
+xpbd cloth M rep 1: p50 3.015 p95 4.455 ms, frames 780/780
+xpbd cloth M rep 2: p50 3.055 p95 4.348 ms, frames 780/780
+xpbd cloth L rep 1: p50 5.625 p95 7.754 ms, frames 780/780
+xpbd cloth L rep 2: p50 5.795 p95 8.245 ms, frames 780/780
+xpbd chain 40 rep 1: p50 0.315 p95 0.538 ms, frames 780/780
+xpbd chain 40 rep 2: p50 0.35 p95 0.655 ms, frames 780/780
+xpbd chain 80 rep 1: p50 0.635 p95 0.995 ms, frames 780/780
+xpbd chain 80 rep 2: p50 0.66 p95 1.028 ms, frames 780/780
+cannon cloth S rep 1: p50 9.1 p95 11.97 ms, frames 780/780
+cannon cloth S rep 2: p50 9.205 p95 12.649 ms, frames 780/780
+cannon cloth M rep 1: p50 53.035 p95 86.489 ms, frames 780/780
+cannon cloth M rep 2: p50 54.64 p95 86.865 ms, frames 771/780 ABORTED
+cannon cloth L rep 1: p50 112.7 p95 199.199 ms, frames 354/780 ABORTED
+cannon chain 40 rep 1: p50 3.69 p95 5.187 ms, frames 780/780
+cannon chain 40 rep 2: p50 3.65 p95 5.052 ms, frames 780/780
+cannon chain 80 rep 1: p50 7.422 p95 10.686 ms, frames 780/780
+cannon chain 80 rep 2: p50 7.438 p95 10.07 ms, frames 780/780
+rapier-joints cloth S rep 1: p50 3.915 p95 5.981 ms, frames 780/780
+rapier-joints cloth S rep 2: p50 5.03 p95 8.303 ms, frames 780/780
+rapier-joints cloth M rep 1: p50 17.47 p95 22.456 ms, frames 780/780
+rapier-joints cloth M rep 2: p50 18.938 p95 24.582 ms, frames 780/780
+rapier-joints cloth L rep 1: p50 37.477 p95 55.901 ms, frames 780/780
+rapier-joints cloth L rep 2: p50 39.735 p95 53.633 ms, frames 780/780
+rapier-joints chain 40 rep 1: p50 0.91 p95 1.168 ms, frames 780/780
+rapier-joints chain 40 rep 2: p50 0.675 p95 1.108 ms, frames 780/780
+rapier-joints chain 80 rep 1: p50 1.275 p95 2.203 ms, frames 780/780
+rapier-joints chain 80 rep 2: p50 1.353 p95 2.23 ms, frames 780/780
+rapier-soft cloth S rep 1: p50 2.865 p95 4.983 ms, frames 780/780
+rapier-soft cloth S rep 2: p50 2.7 p95 4.398 ms, frames 780/780
+rapier-soft cloth M rep 1: p50 11.9 p95 22.204 ms, frames 780/780
+rapier-soft cloth M rep 2: p50 12.212 p95 22.325 ms, frames 780/780
+rapier-soft cloth L rep 1: p50 23.8 p95 46.362 ms, frames 780/780
+rapier-soft cloth L rep 2: p50 24.063 p95 42.015 ms, frames 780/780
+rapier-soft chain 40 rep 1: p50 1.298 p95 2.126 ms, frames 780/780
+rapier-soft chain 40 rep 2: p50 0.985 p95 1.645 ms, frames 780/780
+rapier-soft chain 80 rep 1: p50 1.545 p95 2.81 ms, frames 780/780
+rapier-soft chain 80 rep 2: p50 1.405 p95 2.972 ms, frames 780/780
+rapier-joints-nosimd cloth M rep 1: p50 25.14 p95 44.23 ms, frames 780/780
+rapier-joints-nosimd cloth M rep 2: p50 24.575 p95 36.007 ms, frames 780/780
+rapier-joints-nosimd chain 80 rep 1: p50 2.757 p95 4.258 ms, frames 780/780
+rapier-joints-nosimd chain 80 rep 2: p50 2.53 p95 4.152 ms, frames 780/780
+rapier-soft-nosimd cloth M rep 1: p50 11.845 p95 24.003 ms, frames 780/780
+rapier-soft-nosimd cloth M rep 2: p50 12.355 p95 23.593 ms, frames 780/780
+rapier-soft-nosimd chain 80 rep 1: p50 1.425 p95 2.593 ms, frames 780/780
+rapier-soft-nosimd chain 80 rep 2: p50 1.28 p95 2.238 ms, frames 780/780
+  ok 1 bench\bench.spec.ts:44:1 › B-5 physics benchmark matrix (8.5m)
+
+  Slow test file: bench\bench.spec.ts (8.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (8.6m)
+exit code: 0
+lock released 2026-11-12T07:43:16+05:30

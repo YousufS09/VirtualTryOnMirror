@@ -1,0 +1,11 @@
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-live-rtmo-t --pipeline rtmo --rtmo t --source live --duration 60
+========================================================================
+ATTENDED RUN: one person, whole body (head to knees at least) in view.
+  First 20 s: STAND STILL, arms relaxed, facing the camera.
+  Then until the end (60.0 s total): move naturally (turn, raise arms, step side to side).
+  Nothing is recorded; only aggregate timing/stability numbers are saved.
+Starting in 5 s ...
+========================================================================
+>>> Now MOVE naturally.
+[OK] rtmo-t body7 416 onnxruntime[CPUExecutionProvider] gpu=False p50=38.11 p95=47.347 fps=22.05 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-live-rtmo-t.json
+exit=0

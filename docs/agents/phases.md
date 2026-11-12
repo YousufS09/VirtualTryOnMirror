@@ -26,6 +26,7 @@ Each phase has entry criteria, the agents it activates (see [orchestration.md](o
 - **Agents**: Human Perception (MediaPipe vs alternative), Body Reconstruction & Measurement (representation, Open3D, scale), Product Digitisation (TripoSR per category), Fitting & Physics (engines), XR Immersive (Three.js backdrop, calibration, occlusion); Performance Benchmarker consulted
 - **Deliverables**: one spike per candidate with runnable code, measurements in `evidence/`, an ADR each, and technology register entries with licences
 - **Exit gate**: each ADR accepted (human approval for restricted licences or downloads)
+- **Scope change (human decision 2026-11-12)**: lean Phase B. Only B-1 (perception), B-2 (body/scale, done) and B-5 (physics) run here. The backdrop and latency spikes (B-4, B-7) move into Phase C; TripoSR and the offline pipeline (B-3, B-9) move to Phase D; whole-system memory (B-8) moves to Phase E; the transport benchmark (B-6) runs only if perception is placed in the Python service. See the task board.
 
 ## Phase C: Walking skeleton
 - **Goal**: First end-to-end application, with mocks where needed, that exercises every contract.

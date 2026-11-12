@@ -1,0 +1,243 @@
+{
+  "task": "B-1",
+  "path": "browser",
+  "label": "web-live-GPU_full_hands_seg",
+  "startedAt": "2026-11-12T03:36:24.360Z",
+  "status": "OK",
+  "consoleErrors": [],
+  "config": {
+    "label": "web-live",
+    "source": "live",
+    "duration": 60,
+    "channel": "msedge",
+    "fixture": "nasa_meir_full_length.jpg",
+    "warmup": 30,
+    "highPerfGpu": false,
+    "noLock": false,
+    "still": 20,
+    "config": "GPU:full+hands+seg",
+    "delegate": "GPU",
+    "pose": "full",
+    "hands": true,
+    "seg": "selfie_segmenter"
+  },
+  "environment": {
+    "machine": "Dev laptop (PoC machine): Ryzen 5 5600H 6C/12T, 8 GB RAM, RTX 3050 Laptop 4 GB",
+    "os": "Windows_NT 10.0.26300",
+    "node": "v24.14.1",
+    "browser": "msedge 157.0.4341.46",
+    "tasksVision": "1.2.2",
+    "playwrightCore": "1.65.0",
+    "logicalCores": 12,
+    "browserArgs": [
+      "--use-fake-ui-for-media-stream",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-background-timer-throttling",
+      "--disable-features=CalculateNativeWinOcclusion"
+    ]
+  },
+  "underBenchLock": true,
+  "benchLockAcquiredAt": "2026-11-12T03:34:54.338Z",
+  "quietGate": {
+    "rule": "system CPU sampled 10 s before the run must be <= 30 %",
+    "baselineSystemCpuPct": 18.6,
+    "attempts": 1,
+    "attemptBaselines": [
+      18.6
+    ],
+    "met": true,
+    "note": "sampled with this spike's browser open and idle; the human's own Edge/Chrome (normal profiles) may be open and are included"
+  },
+  "worker": {
+    "initMs": 676.8650000095367,
+    "gl": {
+      "webgl2": true,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)"
+    },
+    "crossOriginIsolated": true,
+    "hardwareConcurrency": 12
+  },
+  "camera": {
+    "width": 1280,
+    "height": 720,
+    "frameRate": 30
+  },
+  "gpuUsed": "delegate GPU on WebGL renderer: ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gpuSamples": {
+    "n": 16,
+    "utilPctMean": 0,
+    "utilPctMax": 0,
+    "memUsedMBMax": 0,
+    "note": "nvidia-smi whole-GPU (RTX 3050); includes other processes"
+  },
+  "resources": {
+    "wallSeconds": 61,
+    "browserCpuPctOfOneCore": 99.2,
+    "browserCpuPctOfMachine": 8.3,
+    "browserWorkingSetMBEnd": 1065,
+    "browserWorkingSetMBMaxSampled": 1095,
+    "browserPrivateMBEnd": 989,
+    "processes": 9,
+    "byProcessTypeEnd": {
+      "browser": {
+        "n": 1,
+        "wsMB": 159,
+        "cpuSDuringRun": 0.7
+      },
+      "crashpad-handler": {
+        "n": 1,
+        "wsMB": 13,
+        "cpuSDuringRun": 0
+      },
+      "gpu-process": {
+        "n": 1,
+        "wsMB": 192,
+        "cpuSDuringRun": 35.6
+      },
+      "utility": {
+        "n": 4,
+        "wsMB": 273,
+        "cpuSDuringRun": 4.1
+      },
+      "renderer": {
+        "n": 2,
+        "wsMB": 427,
+        "cpuSDuringRun": 20.1
+      }
+    },
+    "note": "all browser processes of this profile (browser, GPU, renderer incl. worker, utility); sampled via Win32_Process"
+  },
+  "framesProcessed": 1120,
+  "wallSecondsPage": 60.04,
+  "throughputFps": 18.66,
+  "sustainableRateFromP50Hz": 19.5,
+  "latencyMs": {
+    "pose": {
+      "n": 1120,
+      "mean": 21.2,
+      "min": 15.655,
+      "max": 63.435,
+      "p50": 20.332,
+      "p95": 26.969,
+      "p99": 31.826
+    },
+    "hands": {
+      "n": 1120,
+      "mean": 18.433,
+      "min": 8.73,
+      "max": 55.095,
+      "p50": 15.773,
+      "p95": 33.633,
+      "p99": 39.834
+    },
+    "segmentation": {
+      "n": 1120,
+      "mean": 13.144,
+      "min": 8.685,
+      "max": 55.015,
+      "p50": 12.745,
+      "p95": 17.506,
+      "p99": 21.618
+    },
+    "total": {
+      "n": 1120,
+      "mean": 52.779,
+      "min": 37.135,
+      "max": 173.545,
+      "p50": 51.263,
+      "p95": 70.753,
+      "p99": 82.94
+    },
+    "grabAndBitmap": {
+      "n": 1120,
+      "mean": 0.14,
+      "min": 0.065,
+      "max": 0.75,
+      "p50": 0.105,
+      "p95": 0.275,
+      "p99": 0.419
+    },
+    "roundTripToWorker": {
+      "n": 1120,
+      "mean": 53.411,
+      "min": 37.305,
+      "max": 174.135,
+      "p50": 51.772,
+      "p95": 71.666,
+      "p99": 83.479
+    },
+    "pageTotal": {
+      "n": 1120,
+      "mean": 53.551,
+      "min": 37.535,
+      "max": 174.26,
+      "p50": 51.93,
+      "p95": 71.761,
+      "p99": 83.693
+    },
+    "messagingOverhead": {
+      "n": 1120,
+      "mean": 0.632,
+      "min": 0.15,
+      "max": 8.635,
+      "p50": 0.23,
+      "p95": 3.914,
+      "p99": 6.232
+    }
+  },
+  "mainThreadRaf": {
+    "note": "rAF loop drawing the source frame to a 2D canvas on the main thread: a render-rate PROXY, not the Three.js renderer (B-4)",
+    "fps": 60,
+    "frameIntervalMs": {
+      "n": 3601,
+      "mean": 16.671,
+      "min": 15.065,
+      "max": 33.505,
+      "p50": 16.66,
+      "p95": 16.81,
+      "p99": 17.015
+    },
+    "framesOver33ms": 1
+  },
+  "pageVisibility": {
+    "atStart": "visible",
+    "changes": 0
+  },
+  "quality": {
+    "framesEvaluated": 1120,
+    "noPersonFrames": 0,
+    "noPersonRate": 0,
+    "core12LowConfidenceRate": 0.335,
+    "core12LowConfidenceRateWorstJoint": 1,
+    "confidenceThreshold": 0.5,
+    "torsoLengthPxMedian": 279.5,
+    "handsDetectedRate": {
+      "0": 0.811,
+      "1": 0.145,
+      "2": 0.045
+    },
+    "jitterAccelRmsPx": {
+      "medianOverJoints": 19.281,
+      "maxOverJoints": 27.834,
+      "joints": 10
+    },
+    "jitterAccelRmsTorsoPct": {
+      "medianOverJoints": 6.899,
+      "maxOverJoints": 9.96
+    },
+    "stillPhaseStdPx": {
+      "medianOverJoints": 108.09,
+      "maxOverJoints": 125.211,
+      "joints": 10
+    },
+    "stillPhaseStdTorsoPct": {
+      "medianOverJoints": 38.678,
+      "maxOverJoints": 44.805
+    }
+  },
+  "stillPhaseFrames": 395
+}

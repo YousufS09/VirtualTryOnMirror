@@ -1,0 +1,24 @@
+$ spikes/b-2-body/.venv/Scripts/python.exe spikes/b-2-body/run_accuracy.py --out evidence/2026-11-09-b2-body --n 60
+# started 2026-11-09T13:48:38+05:30; accuracy run, not timed, no .bench-lock; attempt 2 after acromion fix
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 3050 Laptop GPU" (4 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\Mohamed Yousuf\AppData\Local\NVIDIA\warp\Cache\1.19.0
+Anny loaded in 0.99 s
+GT done for 60 bodies (37 rejected by stature filter)
+algorithm checks done
+[ideal|kp] oracle-scale MAE cm: height=0.0, chest_girth=1.269, waist_girth=2.247, hip_girth=2.225, inseam=0.204, shoulder_width=0.691, arm_length=0.831, neck_girth=0.523, wrist_girth=0.413
+[ideal|kp+sil] oracle-scale MAE cm: height=0.0, chest_girth=0.65, waist_girth=0.561, hip_girth=0.643, inseam=0.269, shoulder_width=0.238, arm_length=0.238, neck_girth=0.251, wrist_girth=0.177
+[good|kp] oracle-scale MAE cm: height=0.0, chest_girth=1.913, waist_girth=2.719, hip_girth=2.779, inseam=0.641, shoulder_width=0.954, arm_length=0.886, neck_girth=0.851, wrist_girth=0.467
+[good|kp+sil] oracle-scale MAE cm: height=0.0, chest_girth=0.958, waist_girth=0.917, hip_girth=0.943, inseam=0.623, shoulder_width=0.455, arm_length=0.386, neck_girth=0.394, wrist_girth=0.271
+[typical|kp] oracle-scale MAE cm: height=0.0, chest_girth=4.113, waist_girth=4.799, hip_girth=4.419, inseam=1.336, shoulder_width=1.488, arm_length=1.227, neck_girth=1.796, wrist_girth=0.955
+[typical|kp+sil] oracle-scale MAE cm: height=0.0, chest_girth=2.398, waist_girth=2.157, hip_girth=1.661, inseam=1.258, shoulder_width=0.917, arm_length=0.828, neck_girth=1.053, wrist_girth=0.606
+[poor|kp] oracle-scale MAE cm: height=0.0, chest_girth=7.672, waist_girth=7.783, hip_girth=8.356, inseam=2.671, shoulder_width=2.137, arm_length=1.093, neck_girth=2.767, wrist_girth=1.169
+[poor|kp+sil] oracle-scale MAE cm: height=0.0, chest_girth=3.709, waist_girth=3.752, hip_girth=4.082, inseam=2.407, shoulder_width=2.078, arm_length=1.234, neck_girth=1.867, wrist_girth=0.876
+[typical|kp+sil|loose] oracle-scale MAE cm: height=0.0, chest_girth=9.243, waist_girth=12.502, hip_girth=9.456, inseam=1.192, shoulder_width=1.282, arm_length=0.937, neck_girth=2.946, wrist_girth=1.885
+done in 2648.0 s
+exit=0
+# finished 2026-11-09T14:32:55+05:30

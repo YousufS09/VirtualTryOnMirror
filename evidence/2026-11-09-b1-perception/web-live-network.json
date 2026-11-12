@@ -1,0 +1,41 @@
+{
+  "task": "B-1",
+  "path": "browser",
+  "label": "web-live-network",
+  "source": "live",
+  "channel": "msedge 157.0.4341.46",
+  "sessionSeconds": 93,
+  "method": "playwright context.route on every non-127.0.0.1 URL (page and dedicated workers); browser-internal traffic (Edge/Chrome services) is not attributed here",
+  "localRequests": 13,
+  "localModelAndWasmRequests": 9,
+  "attributionNote": "model and WASM files are fetched only by the worker; seeing them here shows worker requests pass through the same interception",
+  "nonLoopbackRequests": [
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 90,
+      "action": "aborted",
+      "atSeconds": 71.2
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 89,
+      "action": "aborted",
+      "atSeconds": 71.2
+    },
+    {
+      "url": "https://odml.pa.googleapis.com/v1/log",
+      "method": "POST",
+      "resourceType": "fetch",
+      "origin": "page",
+      "postBytes": 89,
+      "action": "aborted",
+      "atSeconds": 71.2
+    }
+  ]
+}

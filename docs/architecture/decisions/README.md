@@ -20,6 +20,9 @@ Significant technical decisions are recorded here as ADRs: runtime placement, tr
 | [0006](0006-contract-changes-v0-3.md) | Contract changes v0.3 (security and privacy merge) | **Accepted** 2026-11-08 (Phase A gate); **partially superseded by [0008](0008-no-storage-of-peoples-data.md)** (items 6 and 8: `Session.debugCapture`, `retained`). Originally Proposed (2026-11-08; breaking: session-api and product-asset 0.3.0, stream-envelope 0.2.0) |
 | [0007](0007-session-lifecycle-and-stream-v0-4.md) | Session lifecycle and stream protocol v0.4 (backend review) | **Accepted** 2026-11-08 (Phase A gate, item G34; task A-10; breaking: session-api 0.4.0, stream-envelope 0.3.0, new session-common 0.1.0; `maxInFlight` choice deferred to B-6 per G35); contract versions moved on by [0008](0008-no-storage-of-peoples-data.md) (`RetainedCategory` removed) |
 | [0008](0008-no-storage-of-peoples-data.md) | No storage of people's data (debug capture and study retention removed) | **Accepted** 2026-11-08 (**human decision**; task A-12; breaking: session-api 0.5.0, stream-envelope 0.4.0, session-common 0.2.0; supersedes G15, G24) |
+| [0009](0009-perception-stack-and-placement.md) | Perception stack and placement (MediaPipe Tasks in a browser Web Worker, GPU delegate) | **Accepted** 2026-11-12 (Phase B gate; amended: perception stays in Python) |
+| [0010](0010-body-representation-and-scale-recovery.md) | Body representation (Anny parametric model, permissive) and scale recovery (user height; floor plane + camera height fallback) | **Accepted** 2026-11-12 (Phase B gate) |
+| [0011](0011-physics-approach-cloth-and-chain.md) | Physics approach for cloth and jewellery chains (custom XPBD in the browser) | **Accepted** 2026-11-12 (Phase B gate) |
 
 ## Template
 

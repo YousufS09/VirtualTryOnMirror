@@ -1,0 +1,61 @@
+"""Camera capture thread that keeps only the newest frame (newest-frame-wins). Nothing is stored."""
+from __future__ import annotations
+
+import threading
+import time
+
+import cv2
+import numpy as np
+
+
+class Camera:
+    def __init__(self, index: int = 0, width: int = 1280, height: int = 720, out_width: int = 960):
+        self.index, self.width, self.height, self.out_width = index, width, height, out_width
+        self._frame: np.ndarray | None = None
+        self._seq = 0
+        self._cond = threading.Condition()
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+        self.error: str | None = None
+
+    def start(self) -> None:
+        self._stop.clear()
+        self._thread = threading.Thread(target=self._run, name="camera", daemon=True)
+        self._thread.start()
+
+    def _run(self) -> None:
+        cap = cv2.VideoCapture(self.index, cv2.CAP_DSHOW)
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.width)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
+        if not cap.isOpened():
+            self.error = f"camera {self.index} could not be opened"
+            return
+        try:
+            while not self._stop.is_set():
+                ok, bgr = cap.read()
+                if not ok:
+                    time.sleep(0.01)
+                    continue
+                h, w = bgr.shape[:2]
+                if w != self.out_width:
+                    bgr = cv2.resize(bgr, (self.out_width, round(h * self.out_width / w)), interpolation=cv2.INTER_AREA)
+                bgr = cv2.flip(bgr, 1)  # mirror view: everything downstream works on the mirrored image
+                with self._cond:
+                    self._frame, self._seq = bgr, self._seq + 1
+                    self._cond.notify_all()
+        finally:
+            cap.release()
+
+    def wait_newer(self, seq: int, timeout: float = 1.0) -> tuple[int, np.ndarray | None]:
+        """Block until a frame newer than `seq` exists; return (seq, frame)."""
+        with self._cond:
+            self._cond.wait_for(lambda: self._seq > seq or self._stop.is_set(), timeout=timeout)
+            return self._seq, self._frame
+
+    def stop(self) -> None:
+        self._stop.set()
+        with self._cond:
+            self._cond.notify_all()
+        if self._thread:
+            self._thread.join(timeout=2)
+        self._frame = None  # drop the last frame from memory

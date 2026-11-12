@@ -1,0 +1,189 @@
+{
+  "task": "B-1",
+  "path": "python",
+  "label": "py-fixture-mp-full-stack-r2",
+  "startedAt": "2026-11-12T07:59:34+05:30",
+  "config": {
+    "pipeline": "mp",
+    "pose": "full",
+    "rtmo": "s",
+    "hands": true,
+    "seg": "selfie_segmenter",
+    "pose_mask": false,
+    "delegate": "cpu",
+    "threads": 0,
+    "source": "fixture",
+    "fixture": "nasa_meir_full_length.jpg",
+    "camera": 0,
+    "duration": 30.0,
+    "warmup": 30,
+    "linger": 0,
+    "label": "py-fixture-mp-full-stack-r2",
+    "no_lock": false
+  },
+  "environment": {
+    "machine": "Dev laptop (PoC machine): Ryzen 5 5600H 6C/12T, 8 GB RAM, RTX 3050 Laptop 4 GB",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cpuName": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logicalCores": 12,
+    "ramTotalGB": 7.34,
+    "powerPlugged": false,
+    "versions": {
+      "mediapipe": "1.2.2",
+      "opencv": "5.0.0",
+      "onnxruntime": "1.31.1",
+      "numpy": "2.5.4",
+      "psutil": "7.2.2"
+    }
+  },
+  "underBenchLock": true,
+  "initMs": 7643.3,
+  "pipelineName": "mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter",
+  "gpuUsed": false,
+  "resources": {
+    "wallSeconds": 30.04,
+    "processCpuPctOfOneCore": 130.9,
+    "processCpuPctOfMachine": 10.9,
+    "systemCpuPctDuringRun": 18.6,
+    "logicalCores": 12,
+    "rssMBEnd": 261.0,
+    "rssMBMaxSampled": 261.0,
+    "peakWorkingSetMB": 281.2
+  },
+  "framesProcessed": 396,
+  "throughputFps": 13.18,
+  "latencyMs": {
+    "convert": {
+      "n": 396,
+      "mean": 1.715,
+      "min": 1.052,
+      "max": 8.79,
+      "p50": 1.568,
+      "p95": 2.502,
+      "p99": 3.892
+    },
+    "pose": {
+      "n": 396,
+      "mean": 19.847,
+      "min": 16.93,
+      "max": 65.845,
+      "p50": 18.341,
+      "p95": 25.287,
+      "p99": 28.935
+    },
+    "hands": {
+      "n": 396,
+      "mean": 24.187,
+      "min": 20.768,
+      "max": 66.012,
+      "p50": 22.503,
+      "p95": 30.66,
+      "p99": 40.934
+    },
+    "segmentation": {
+      "n": 396,
+      "mean": 8.467,
+      "min": 6.794,
+      "max": 30.188,
+      "p50": 7.696,
+      "p95": 10.945,
+      "p99": 15.063
+    },
+    "total": {
+      "n": 396,
+      "mean": 54.218,
+      "min": 47.183,
+      "max": 121.088,
+      "p50": 50.303,
+      "p95": 68.384,
+      "p99": 88.355
+    }
+  },
+  "captureReadMs": {
+    "n": 396,
+    "mean": 21.052,
+    "min": 15.734,
+    "max": 60.752,
+    "p50": 19.714,
+    "p95": 28.042,
+    "p99": 37.005
+  },
+  "sustainableRateFromP50Hz": 19.9,
+  "quality": {
+    "framesEvaluated": 396,
+    "noPersonFrames": 0,
+    "noPersonRate": 0.0,
+    "core12LowConfidenceRate": 0.0,
+    "core12LowConfidenceRateWorstJoint": 0.0,
+    "confidenceThreshold": 0.5,
+    "torsoLengthPxMedian": 144.3,
+    "handsDetectedRate": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 1.0
+    },
+    "jitterAccelRmsPx": {
+      "medianOverJoints": 0.68,
+      "maxOverJoints": 1.372,
+      "joints": 12
+    },
+    "jitterAccelRmsTorsoPct": {
+      "medianOverJoints": 0.471,
+      "maxOverJoints": 0.951
+    },
+    "fixtureResidualStdPxAtLag0": {
+      "medianOverJoints": 2.116,
+      "maxOverJoints": 2.66
+    },
+    "fixtureEstimatedLag": {
+      "lagFrames": 0,
+      "ms": 0.0,
+      "note": "frames of the fixture's 30 fps timestamp clock; 0 = no measurable lag"
+    },
+    "fixtureResidualStdPx": {
+      "medianOverJoints": 2.116,
+      "maxOverJoints": 2.66,
+      "joints": 12,
+      "atLagFrames": 0
+    },
+    "fixtureResidualStdTorsoPct": {
+      "medianOverJoints": 1.466,
+      "maxOverJoints": 1.843
+    }
+  },
+  "network": {
+    "method": "psutil.Process().net_connections(kind='inet') sampled every 0.25 s in-process (short-lived connections between samples can be missed); names by reverse DNS and by matching forward-resolved candidate hosts (shared Google front ends: ambiguous)",
+    "samples": 169,
+    "nonLoopbackEndpoints": [
+      {
+        "remoteIp": "172.217.117.4",
+        "remotePort": 443,
+        "proto": "tcp",
+        "dnsNames": [
+          "play.googleapis.com",
+          "firebaselogging-pa.googleapis.com",
+          "mediapipe.googleapis.com"
+        ],
+        "states": [
+          "ESTABLISHED",
+          "SYN_SENT"
+        ],
+        "firstSeenSecondsAfterStart": 53.0
+      }
+    ]
+  },
+  "status": "OK",
+  "finishedAt": "2026-11-12T08:00:22+05:30",
+  "benchLockAcquiredAt": "held-by-batch: B-1 2026-11-12T07:51:25+05:30 fixture batch",
+  "quietGate": {
+    "rule": "system CPU sampled 10 s before the run must be <= 30 %",
+    "baselineSystemCpuPct": 7.2,
+    "attempts": 1,
+    "attemptBaselines": [
+      7.2
+    ],
+    "met": true,
+    "note": "the human's own Edge/Chrome (normal profiles) may be open and are included in the baseline"
+  }
+}

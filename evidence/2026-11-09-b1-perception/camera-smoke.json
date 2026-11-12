@@ -1,0 +1,20 @@
+{
+  "task": "B-1",
+  "test": "camera smoke (opens, delivers frames; no image data kept)",
+  "camera": {
+    "width": 1280,
+    "height": 720,
+    "fpsReported": 30.0,
+    "backend": "MSMF"
+  },
+  "frameShape": [
+    720,
+    1280,
+    3
+  ],
+  "framesRead": 60,
+  "framesRequested": 60,
+  "measuredReadFps": 24.7,
+  "underBenchLock": true,
+  "benchLockAcquiredAt": "2026-11-09T13:14:55.236967+05:30"
+}

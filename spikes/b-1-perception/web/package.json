@@ -1,0 +1,15 @@
+{
+  "name": "b-1-perception-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "B-1 spike: @mediapipe/tasks-vision in a Web Worker, driven by playwright-core in installed Edge/Chrome",
+  "scripts": {
+    "serve": "node server.mjs",
+    "bench": "node run-bench.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.2",
+    "playwright-core": "1.65.0"
+  }
+}

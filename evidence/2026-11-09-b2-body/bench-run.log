@@ -1,0 +1,88 @@
+# lock taken 2026-11-09T16:56:22+05:30
+# baseline system CPU over 10 s: 12.1 % (2026-11-09T16:56:33+05:30)
+$ spikes/b-2-body/.venv/Scripts/python.exe spikes/b-2-body/bench.py --out evidence/2026-11-09-b2-body
+{
+ "task": "B-2",
+ "data": "synthetic Anny bodies only",
+ "lock": "run under .bench-lock",
+ "mem_start": {
+  "rss_mb": 30.9,
+  "peak_wset_mb": 30.9
+ },
+ "import_s": 9.37,
+ "anny_build_s": 0.28,
+ "mem_after_load": {
+  "rss_mb": 391.5,
+  "peak_wset_mb": 394.6
+ },
+ "gpu_after_load": {
+  "nvidia_smi_exit": 0,
+  "this_pid_listed": false,
+  "compute_apps": 1
+ },
+ "forward_single": {
+  "n": 20,
+  "p50_ms": 9.8,
+  "p95_ms": 11.3,
+  "max_ms": 11.7
+ },
+ "fit_typical_noise": {
+  "kp": {
+   "n": 20,
+   "p50_ms": 1191.7,
+   "p95_ms": 1598.3,
+   "max_ms": 2058.8,
+   "mean_nfev": 27.6
+  },
+  "kp+sil": {
+   "n": 20,
+   "p50_ms": 2467.5,
+   "p95_ms": 3823.5,
+   "max_ms": 3951.3,
+   "mean_nfev": 27.1
+  }
+ },
+ "measure": {
+  "step_5mm": {
+   "n": 20,
+   "p50_ms": 558.4,
+   "p95_ms": 704.9,
+   "max_ms": 780.7
+  },
+  "step_2mm": {
+   "n": 20,
+   "p50_ms": 1344.9,
+   "p95_ms": 1575.8,
+   "max_ms": 1621.3
+  }
+ },
+ "mem_after_fit_and_measure": {
+  "rss_mb": 187.5,
+  "peak_wset_mb": 434.6
+ },
+ "gpu_after_run": {
+  "nvidia_smi_exit": 0,
+  "this_pid_listed": false,
+  "compute_apps": 1
+ },
+ "open3d_import": {
+  "s": 1.45,
+  "rss_delta_mb": 69.0
+ },
+ "mem_end": {
+  "rss_mb": 257.5,
+  "peak_wset_mb": 434.6
+ },
+ "process_wall_s": 131.4,
+ "environment": {
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 12,
+  "ram_gb": 7.3,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.13",
+  "torch": "2.15.0+cpu",
+  "torch_threads": 6,
+  "device": "cpu (torch CPU build; Anny skinning = pure-torch lbs)"
+ }
+}
+exit=0

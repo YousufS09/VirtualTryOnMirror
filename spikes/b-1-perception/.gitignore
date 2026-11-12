@@ -1,0 +1,4 @@
+fixtures/*.jpg
+models/
+node_modules/
+.venv/

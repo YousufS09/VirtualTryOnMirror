@@ -1,0 +1,8 @@
+$ node run-bench.mjs --label web-live --source live --duration 60 --high-perf-gpu --configs GPU:full+hands+seg
+========================================================================
+ATTENDED RUN (GPU:full+hands+seg): one person, whole body in view. First 20 s STAND STILL,
+then move naturally until 60 s. Nothing is recorded; only aggregate numbers are saved.
+========================================================================
+[FAILED] GPU:full+hands+seg gpu=true p50=undefined p95=undefined fps=undefined raf=undefined -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\web-live-GPU_full_hands_seg.json ERROR NotReadableError: Could not start video source
+[network] 0 non-loopback request(s) from page/workers; local=13 (worker=9)
+exit=3

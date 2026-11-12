@@ -1,0 +1,13 @@
+$ /c/Virtual-Try-On-Mirror/spikes/b-1-perception/.venv/Scripts/python.exe /c/Virtual-Try-On-Mirror/spikes/b-1-perception/py/bench.py --label py-live-mp-full-stack --pipeline mp --pose full --hands --seg selfie_segmenter --source live --duration 60
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+========================================================================
+ATTENDED RUN: one person, whole body (head to knees at least) in view.
+  First 20 s: STAND STILL, arms relaxed, facing the camera.
+  Then until the end (60.0 s total): move naturally (turn, raise arms, step side to side).
+  Nothing is recorded; only aggregate timing/stability numbers are saved.
+Starting in 5 s ...
+========================================================================
+>>> Now MOVE naturally.
+[OK] mediapipe-python pose_landmarker_full +hand_landmarker +selfie_segmenter gpu=False p50=36.827 p95=41.015 fps=22.77 -> C:\Virtual-Try-On-Mirror\evidence\2026-11-09-b1-perception\py-live-mp-full-stack.json
+exit=0

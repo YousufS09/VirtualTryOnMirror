@@ -1,0 +1,4 @@
+# run date 2026-11-12T07:29:22+05:30, under lock
+$ spikes/b-2-body/.venv/Scripts/python.exe spikes/b-2-body/make_contract_samples.py --accuracy evidence/2026-11-09-b2-body/accuracy.json --out evidence/2026-11-09-b2-body
+{"schema_errors": {"body-model": [], "measurements": []}, "condition": "typical|kp+sil", "scale_method": "user_height_self_report", "scale_rel_unc": 0.0132}
+exit=0

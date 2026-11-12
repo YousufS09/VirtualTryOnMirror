@@ -67,3 +67,7 @@ test-results/
 Thumbs.db
 .idea/
 *.swp
+
+# --- Phase B: project-local toolchain (uv-managed Python, caches) and spike runtime locks ---
+.tools/
+.bench-lock/
