@@ -7,3 +7,5 @@ uvicorn==0.40.0
 websockets==15.0.1
 pytest==9.0.2
 httpx==0.28.1
+jsonschema==4.21.1  # contract check (C-0), MIT
+referencing==0.33.0  # jsonschema dependency, MIT
