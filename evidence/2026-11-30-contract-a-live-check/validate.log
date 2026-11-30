@@ -1,0 +1,23 @@
+PASS normal frame_header frame
+PASS normal frame_header frame
+PASS normal frame_header frame
+PASS normal frame_header frame
+PASS normal frame_header frame
+PASS normal frame_header frame
+PASS normal server_text person_lost
+PASS normal client_text continue
+PASS normal client_text end
+PASS normal frame_header frame
+PASS normal server_text session_ended
+PASS camera_error server_text error
+REJECTED - frame header with 32 pose landmarks
+REJECTED - frame header with extra key
+REJECTED - frame header missing ms
+REJECTED - start with old notice version
+REJECTED - client sends unknown type
+REJECTED - session_ended without verified
+REJECTED - receipt with logs category
+REJECTED - receipt with retained field
+REJECTED - error with empty text
+COUNTS {'frame_header': 7, 'server_text': 3, 'client_text': 2} negatives 9 negatives_accepted_wrongly 0
+TOTAL failures: 0
