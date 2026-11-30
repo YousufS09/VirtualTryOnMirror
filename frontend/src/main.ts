@@ -127,7 +127,7 @@ let busy = false;
 let meanLum = 0.5;
 
 async function onFrame(buf: ArrayBuffer): Promise<void> {
-  if (busy) return; // newest frame wins: skip if still drawing the previous one
+  if (busy || phase !== 'active') return; // newest frame wins; frames after the session ends are dropped
   busy = true;
   try {
     const { header, jpeg, mask } = parseFrame(buf);
@@ -154,6 +154,7 @@ async function onFrame(buf: ArrayBuffer): Promise<void> {
       hint.textContent = header.pose ? 'Step back so your shoulders and hips are in view' : 'Step in front of the mirror';
     } else {
       hint.textContent = '';
+      promptPanel.hidden = true; // a person is back in view
       const pts = cloth.step(spec, pose3, dt);
       const screen: V3[] = pts.map((p) => project(proj, p));
       screen.forEach((p, i) => positions.set(p, i * 3));
@@ -180,21 +181,140 @@ async function onFrame(buf: ArrayBuffer): Promise<void> {
   }
 }
 
-function connect(): void {
+// Session token (ADR-0012): read from the URL fragment, which browsers never send to the server,
+// then removed from the address bar. Kept in memory only; never written to storage.
+const TOKEN: string | null = (() => {
+  const m = /[#&]t=([A-Za-z0-9_-]{43,128})/.exec(location.hash);
+  history.replaceState(null, '', location.pathname + location.search);
+  return m ? m[1] : null;
+})();
+
+// --- Session (C-5) -------------------------------------------------------------------------
+// PRIV-10/11: nothing runs on the attract screen. The connection opens only when Start is tapped.
+// PRIV-12: Start sends the notice version that is shown. PRIV-14: End & delete is always visible.
+// PRIV-15: a person-lost prompt. PRIV-20: the browser clears its own copies. R6: 3 s of silence ends the session.
+const NOTICE_VERSION = '2026-11-30-1'; // must match backend/mirror_service/session.py
+const R6_SILENCE_MS = 3000;
+const noticePanel = $<HTMLDivElement>('notice');
+const resultText = $<HTMLParagraphElement>('result');
+const startBtn = $<HTMLButtonElement>('start');
+const sessionBar = $<HTMLDivElement>('session-bar');
+const promptPanel = $<HTMLDivElement>('prompt');
+type Phase = 'idle' | 'starting' | 'active' | 'ending';
+let phase: Phase = 'idle';
+let ws: WebSocket | null = null;
+let lastMsgAt = 0;
+let watchdog = 0;
+let endTimer = 0;
+
+function clearBrowserState(): void {
+  garment.visible = false;
+  cloth = new Cloth(mesh);
+  positions.fill(0);
+  geo.attributes.position.needsUpdate = true;
+  gm.maskData.fill(0);
+  gm.maskTex.needsUpdate = true;
+  videoCtx.clearRect(0, 0, videoCv.width, videoCv.height);
+  smallCtx.clearRect(0, 0, smallCv.width, smallCv.height);
+  filter.reset();
+  worldFilter.reset();
+  lastT = 0;
+  fps = 0;
+  meanLum = 0.5;
+  renderer.clear();
+}
+
+// Ends the session on the page: clears browser copies first, then shows the outcome.
+function finish(message: string): void {
+  if (phase === 'idle') return;
+  phase = 'idle';
+  window.clearInterval(watchdog);
+  window.clearTimeout(endTimer);
+  const sock = ws;
+  ws = null;
+  sock?.close(1000);
+  clearBrowserState();
+  sessionBar.hidden = true;
+  promptPanel.hidden = true;
+  hint.textContent = '';
+  resultText.textContent = message;
+  noticePanel.hidden = false;
+  startBtn.disabled = TOKEN === null;
+}
+
+const DELETED = 'Your session has ended and your data has been deleted from this mirror.';
+const NOT_CONFIRMED = 'Your session has ended. The mirror could not confirm deletion; please tell staff.';
+
+function startSession(): void {
+  if (!TOKEN || phase !== 'idle') return;
+  phase = 'starting';
+  startBtn.disabled = true;
+  resultText.textContent = '';
+  noticePanel.hidden = true;
   const url = location.port === '5173' ? 'ws://127.0.0.1:8765/ws' : `ws://${location.host}/ws`;
-  const ws = new WebSocket(url);
-  ws.binaryType = 'arraybuffer';
-  ws.onmessage = (e) => {
-    if (typeof e.data === 'string') {
-      hint.textContent = `Camera error: ${JSON.parse(e.data).error ?? 'unknown'}`;
-      return;
-    }
-    void onFrame(e.data as ArrayBuffer);
+  const sock = new WebSocket(url, ['vtm.v1', `vtm.auth.${TOKEN}`]);
+  sock.binaryType = 'arraybuffer';
+  ws = sock;
+  sock.onopen = () => {
+    sock.send(JSON.stringify({ type: 'start', noticeVersion: NOTICE_VERSION }));
+    phase = 'active';
+    lastMsgAt = Date.now();
+    sessionBar.hidden = false;
+    hint.textContent = 'Step in front of the mirror';
+    watchdog = window.setInterval(checkSilence, 500);
   };
-  ws.onclose = () => {
-    garment.visible = false;
-    hint.textContent = 'Camera service not reachable. Retrying…';
-    setTimeout(connect, 1500);
+  sock.onmessage = (e) => {
+    lastMsgAt = Date.now();
+    onMessage(e);
+  };
+  sock.onclose = (e) => {
+    if (phase === 'idle') return; // already finished
+    if (e.code === 1008) finish('Access refused. Open the link printed by the mirror service again.');
+    else finish(phase === 'ending' ? NOT_CONFIRMED : 'The session ended because the connection to the mirror closed.');
   };
 }
-connect();
+
+function onMessage(e: MessageEvent): void {
+  if (typeof e.data !== 'string') {
+    void onFrame(e.data as ArrayBuffer);
+    return;
+  }
+  const msg = JSON.parse(e.data);
+  if (msg.error) {
+    hint.textContent = `Camera error: ${msg.error}`;
+    return;
+  }
+  if (msg.event === 'person_lost') {
+    garment.visible = false; // hide body overlays while no one is in view
+    promptPanel.hidden = false;
+  } else if (msg.event === 'max_warning') {
+    hint.textContent = 'This session ends in one minute';
+  } else if (msg.event === 'session_ended') {
+    finish(msg.receipt?.verified === true ? DELETED : NOT_CONFIRMED);
+  }
+}
+
+function requestEnd(): void {
+  if (!ws || phase !== 'active') return;
+  phase = 'ending';
+  ws.send(JSON.stringify({ type: 'end' }));
+  // If the service does not answer in time, clear the page anyway and say deletion is unconfirmed.
+  endTimer = window.setTimeout(() => finish(NOT_CONFIRMED), 2000);
+}
+
+function checkSilence(): void {
+  if (phase === 'active' && Date.now() - lastMsgAt > R6_SILENCE_MS) {
+    finish('The session ended because the mirror stopped responding. The page has cleared its copies.');
+  }
+}
+
+startBtn.onclick = startSession;
+$<HTMLButtonElement>('end').onclick = requestEnd;
+$<HTMLButtonElement>('prompt-end').onclick = requestEnd;
+$<HTMLButtonElement>('continue').onclick = () => {
+  promptPanel.hidden = true;
+  ws?.send(JSON.stringify({ type: 'continue' }));
+};
+
+startBtn.disabled = TOKEN === null;
+if (TOKEN === null) resultText.textContent = 'Open the link printed by the mirror service to start.';

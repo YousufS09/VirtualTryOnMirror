@@ -1,0 +1,10 @@
+
+ RUN  v5.1.0 C:/Virtual-Try-On-Mirror/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  18:00:28
+   Duration  797ms (tests 68%, import 14%, transform 13%, worker 5%)
+
+EXIT 0

@@ -19,13 +19,43 @@
       .swatch[aria-pressed="true"] { outline: 3px solid #fff; outline-offset: 2px; }
       #status { position: absolute; bottom: 10px; left: 12px; font-size: 13px; opacity: .8; z-index: 10; }
       #hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; pointer-events: none; z-index: 5; text-shadow: 0 2px 6px #000; }
+      .panel { position: absolute; inset: 0; margin: auto; width: min(560px, 90vw); height: fit-content; padding: 24px; border-radius: 14px; background: rgba(0,0,0,.85); z-index: 20; display: grid; gap: 16px; align-content: center; }
+      .panel[hidden] { display: none; }
+      .panel p { font-size: 18px; line-height: 1.5; margin: 0; }
+      .panel button, #session-bar button { font: inherit; font-size: 18px; padding: 12px 18px; border-radius: 10px; border: 1px solid #888; background: #eee; color: #111; cursor: pointer; justify-self: start; }
+      #session-bar { position: absolute; top: 12px; right: 12px; display: flex; gap: 12px; align-items: center; z-index: 10; background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 12px; }
+      #session-bar[hidden] { display: none; }
+      #processing { font-size: 14px; color: #9f9; }
+      #ui[hidden] { display: none; }
+      button:disabled { opacity: .4; cursor: default; }
     </style>
   </head>
   <body>
     <div id="stage">
       <canvas id="video"></canvas>
       <canvas id="garment"></canvas>
-      <div id="hint">Connecting to the camera service…</div>
+      <div id="hint"></div>
+    </div>
+    <!-- PRIV-11/12: attract screen. No camera, no connection and no processing until Start is tapped. -->
+    <div id="notice" class="panel">
+      <p id="notice-text">
+        This mirror uses your camera to estimate body pose so you can try on clothes. Nothing is saved or sent
+        anywhere. Everything is deleted when your session ends or after a short time without you in view.
+        You can end the session at any time with End &amp; delete. Controller: placeholder until legal review (LQ-01).
+      </p>
+      <p id="result"></p>
+      <button id="start" type="button">Start</button>
+    </div>
+    <!-- PRIV-14: processing indicator and always-available End -->
+    <div id="session-bar" hidden>
+      <span id="processing">Body analysis running</span>
+      <button id="end" type="button">End &amp; delete</button>
+    </div>
+    <!-- PRIV-15: person-change prompt -->
+    <div id="prompt" class="panel" hidden>
+      <p>Continue your session?</p>
+      <button id="continue" type="button">Continue</button>
+      <button id="prompt-end" type="button">End &amp; delete</button>
     </div>
     <div id="ui">
       <button id="cut-men" aria-pressed="true">Men · T-shirt</button>

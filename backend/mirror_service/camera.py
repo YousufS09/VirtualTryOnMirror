@@ -59,3 +59,7 @@ class Camera:
         if self._thread:
             self._thread.join(timeout=2)
         self._frame = None  # drop the last frame from memory
+
+    def is_running(self) -> bool:
+        """True while the capture thread is alive (used by the purge receipt, PRIV-18)."""
+        return bool(self._thread and self._thread.is_alive())

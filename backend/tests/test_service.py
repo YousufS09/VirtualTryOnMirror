@@ -26,17 +26,78 @@ def test_protocol_empty_mask():
     assert (h, j, m) == ({"pose": None}, b"x", b"")
 
 
+HOST = f"127.0.0.1:{app_mod.PORT}"
+CLIENT = TestClient(app_mod.app, base_url=f"http://{HOST}")  # exact Host, ADR-0012
+GOOD_ORIGIN = f"http://{HOST}"
+
+
+def ws_headers(origin=GOOD_ORIGIN, host=HOST):
+    h = {"host": host}
+    if origin is not None:
+        h["origin"] = origin
+    return h
+
+
+def ws_protocols(*extra):
+    return ["vtm.v1", f"vtm.auth.{app_mod.TOKEN}", *extra]
+
+
 def test_health():
-    assert TestClient(app_mod.app).get("/health").json()["status"] == "ok"
+    r = CLIENT.get("/health")
+    assert r.json()["status"] == "ok"
+    assert r.headers["cache-control"] == "no-store"
+    assert r.headers["x-content-type-options"] == "nosniff"
+    assert r.headers["referrer-policy"] == "no-referrer"
+    assert "default-src 'self'" in r.headers["content-security-policy"]
+
+
+@pytest.mark.parametrize("host", ["evil.example", "localhost:8765", "127.0.0.1:9999"])
+def test_http_rejects_foreign_host(host):
+    r = TestClient(app_mod.app, base_url=f"http://{host}").get("/health")
+    assert r.status_code == 421
+    assert r.headers["cache-control"] == "no-store"
 
 
 @pytest.mark.parametrize("origin", [None, "http://evil.example", "http://127.0.0.1:9999", "null"])
 def test_ws_rejects_foreign_origin(origin):
-    headers = {"origin": origin} if origin else {}
     with pytest.raises(WebSocketDisconnect) as e:
-        with TestClient(app_mod.app).websocket_connect("/ws", headers=headers) as ws:
+        with CLIENT.websocket_connect("/ws", headers=ws_headers(origin), subprotocols=ws_protocols()) as ws:
             ws.receive_bytes()
     assert e.value.code == 1008
+
+
+@pytest.mark.parametrize("host", ["evil.example:8765", "localhost:8765"])
+def test_ws_rejects_foreign_host(host):
+    with pytest.raises(WebSocketDisconnect) as e:
+        with CLIENT.websocket_connect("/ws", headers=ws_headers(f"http://{host}", host), subprotocols=ws_protocols()) as ws:
+            ws.receive_bytes()
+    assert e.value.code == 1008
+
+
+@pytest.mark.parametrize(
+    "protocols",
+    [
+        ["vtm.v1"],  # no token
+        ["vtm.v1", "vtm.auth.wrong-token"],
+        ["vtm.auth." + app_mod.TOKEN],  # no vtm.v1
+        ["vtm.v1", f"vtm.auth.{app_mod.TOKEN}", f"vtm.auth.{app_mod.TOKEN}"],  # two token entries
+    ],
+)
+def test_ws_rejects_missing_or_wrong_token(protocols):
+    with pytest.raises(WebSocketDisconnect) as e:
+        with CLIENT.websocket_connect("/ws", headers=ws_headers(), subprotocols=protocols) as ws:
+            ws.receive_bytes()
+    assert e.value.code == 1008
+
+
+def test_ws_accepts_valid_token_and_never_echoes_it():
+    with CLIENT.websocket_connect("/ws", headers=ws_headers(), subprotocols=ws_protocols()) as ws:
+        assert ws.accepted_subprotocol == "vtm.v1"
+        assert app_mod.TOKEN not in (ws.accepted_subprotocol or "")
+
+
+def test_token_is_fresh_and_long():
+    assert len(app_mod.TOKEN) >= 43  # 32 bytes, base64url
 
 
 def test_allowed_origins_are_loopback_only():
