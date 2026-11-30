@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vtom:contracts:mirror-stream:0.1.0",
+  "title": "MirrorStream",
+  "description": "v0.1.0 (ADR-0013, option A). The wire format of the Phase C mirror service (backend/mirror_service). Describes what the running service sends and accepts, not the browser-capture design of stream-envelope 0.4.0. Binary frame: uint32 little-endian header_len, UTF-8 JSON header (this schema's frameHeader), uint32 jpeg_len, JPEG bytes (mirrored camera frame), then mask bytes (mw * mh, uint8 person probability; empty when mh is 0). Client sends JSON text messages (clientMessage). Server sends binary frames (frameHeader) and JSON text messages (serverMessage). Customer-derived data: local only, never stored or logged (ADR-0008). Session timers and end reasons follow privacy-requirements.md PRIV-17, PRIV-21 (simplified receipt). Pose coordinates are normalised to the mirrored frame, as produced by the service.",
+  "$defs": {
+    "noticeVersion": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+$",
+      "description": "Version of the on-screen notice the person saw (PRIV-12). The service accepts only its current version."
+    },
+    "endReason": {
+      "type": "string",
+      "enum": ["user_ended", "start_timeout", "idle_timeout", "max_duration", "stream_lost", "camera_error"],
+      "description": "Subset of EndReason (session-common) plus camera_error, which is specific to this PoC service and has no enum value in session-common yet."
+    },
+    "frameHeader": {
+      "type": "object",
+      "required": ["t", "w", "h", "pose", "world", "mw", "mh", "ms"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "integer", "minimum": 0, "description": "Milliseconds since the stream started (monotonic)." },
+        "w": { "type": "integer", "minimum": 1, "description": "JPEG width in pixels (the mirrored frame)." },
+        "h": { "type": "integer", "minimum": 1, "description": "JPEG height in pixels." },
+        "pose": {
+          "description": "33 MediaPipe pose landmarks, normalised to the mirrored frame; null when no person is found.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "minItems": 33,
+              "maxItems": 33,
+              "items": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": { "type": "number" },
+                "description": "[x, y, z, visibility]"
+              }
+            }
+          ]
+        },
+        "world": {
+          "description": "33 world landmarks in metres, hip-centred, camera-aligned axes; null when no person is found.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "minItems": 33,
+              "maxItems": 33,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": { "type": "number" },
+                "description": "[x, y, z] metres"
+              }
+            }
+          ]
+        },
+        "mw": { "type": "integer", "minimum": 0, "description": "Mask width (160 in the PoC)." },
+        "mh": { "type": "integer", "minimum": 0, "description": "Mask height (90 in the PoC), or 0 when no mask is sent." },
+        "ms": { "type": "number", "minimum": 0, "description": "Perception time for this frame in milliseconds (a duration, not a timestamp)." }
+      }
+    },
+    "clientStart": {
+      "type": "object",
+      "required": ["type", "noticeVersion"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "start" },
+        "noticeVersion": { "$ref": "#/$defs/noticeVersion" }
+      }
+    },
+    "clientContinue": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": { "type": { "const": "continue" } }
+    },
+    "clientEnd": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": { "type": { "const": "end" } }
+    },
+    "clientMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/clientStart" },
+        { "$ref": "#/$defs/clientContinue" },
+        { "$ref": "#/$defs/clientEnd" }
+      ]
+    },
+    "serverError": {
+      "type": "object",
+      "required": ["error"],
+      "additionalProperties": false,
+      "properties": {
+        "error": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Fixed message such as 'camera 0 could not be opened'. Never echoes client input (SEC-08)." }
+      }
+    },
+    "serverEvent": {
+      "type": "object",
+      "required": ["event"],
+      "additionalProperties": false,
+      "properties": {
+        "event": { "enum": ["person_lost", "max_warning"] }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "required": ["scope", "reason", "categories", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": { "const": "mirror-service", "description": "The receipt covers only the service's own memory (PRIV-21)." },
+        "reason": { "$ref": "#/$defs/endReason" },
+        "categories": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["frames", "landmarks", "masks"] },
+          "description": "Categories the service held and deleted for this session."
+        },
+        "verified": { "type": "boolean", "description": "true only when the camera capture thread had stopped at the time of the receipt." }
+      }
+    },
+    "sessionEnded": {
+      "type": "object",
+      "required": ["event", "reason", "receipt"],
+      "additionalProperties": false,
+      "properties": {
+        "event": { "const": "session_ended" },
+        "reason": { "$ref": "#/$defs/endReason" },
+        "receipt": { "$ref": "#/$defs/receipt" }
+      }
+    },
+    "serverMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/serverError" },
+        { "$ref": "#/$defs/serverEvent" },
+        { "$ref": "#/$defs/sessionEnded" }
+      ]
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/frameHeader" },
+    { "$ref": "#/$defs/clientMessage" },
+    { "$ref": "#/$defs/serverMessage" }
+  ]
+}

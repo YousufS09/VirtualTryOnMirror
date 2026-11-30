@@ -146,3 +146,15 @@ def test_camera_error_message_matches_contract(fake_service):
 )
 def test_contract_rejects_bad_messages(kind, body):
     assert errors_for(kind, body), "schema should reject this message"
+
+
+def test_frontend_fixture_copies_match_contract_sources():
+    """frontend/tests/fixtures holds copies of the schema and recorded messages (the frontend test
+    cannot import files outside its folder). This fails if either copy drifts from its source."""
+    root = Path(__file__).resolve().parents[2]
+    pairs = [
+        (root / "contracts" / "mirror-stream.schema.json", root / "frontend" / "tests" / "fixtures" / "mirror-stream.schema.json"),
+        (root / "evidence" / "2026-11-30-contract-a-live-check" / "messages.json", root / "frontend" / "tests" / "fixtures" / "mirror-stream.messages.json"),
+    ]
+    for source, copy in pairs:
+        assert source.read_bytes() == copy.read_bytes(), f"{copy} differs from {source}"
