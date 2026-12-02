@@ -1,0 +1,16 @@
+{
+ "service_pid_samples": 20,
+ "remote_endpoints_seen": [
+  "0.0.0.0:0",
+  "127.0.0.1:64330",
+  "127.0.0.1:65009",
+  "127.0.0.1:8765"
+ ],
+ "external_remote_endpoints": [],
+ "server_messages": [
+  "session_ended"
+ ],
+ "new_files_in_repo_outside_evidence": [],
+ "new_files_in_temp": [],
+ "new_files_in_temp_count": 0
+}
