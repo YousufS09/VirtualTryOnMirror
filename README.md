@@ -8,20 +8,20 @@ Camera Capture → Human Perception → Body Reconstruction → Physical Measure
 ```
 
 ## Status
-**Phase A** (architecture) complete 2026-11-08. **Phase B** (lean technology experiments) complete 2026-11-12: ADR-0009 to ADR-0011 Accepted. **Phase C** (clothing PoC) built 2026-11-12: live mirror with a men's T-shirt and a women's fitted top, re-shaded from the live video. It is 2D (image-space) only; see [evidence](evidence/2026-11-12-phase-c-clothing/README.md).
+**Phase A** (architecture) complete 2026-11-08. **Phase B** (lean technology experiments) complete 2026-11-12: ADR-0009 to ADR-0011 Accepted. **Phase C** (clothing PoC) built 2026-11-12: live mirror with a men's T-shirt and a women's fitted top, re-shaded from the live video. It is 2D (image-space) only; see [evidence](evidence/2026-11-12-phase-c-clothing/README.md). **2026-11-30 to 2026-12-02**: access control (C-2, ADR-0012), privacy controls (C-5, partial), contract tests (C-0, ADR-0013), partial Phase E checks (egress, canary, memory) and a PoC machine runbook. Current work: [task board](docs/agents/task-board.md).
 
 | Area | Status |
 |---|---|
 | Agent collection (16) | Created; lint passes (0 errors, 0 warnings) |
-| Architecture | [Overview](docs/architecture/overview.md), ADRs 0001–0006 (Proposed), [threat model](docs/architecture/threat-model.md), [privacy requirements](docs/architecture/privacy/privacy-requirements.md), [backend review](docs/architecture/reviews/a-8-backend-review.md) |
-| Contracts | session-api 0.3.0, product-asset 0.3.0, stream-envelope 0.2.0, others 0.1–0.2 (Proposed); further breaking changes pending gate G34 |
-| Licences | [Technology register](docs/architecture/technology-register.md): 46 verified, 3 unverified, 7 Restricted |
-| Frontend / backend | Clothing PoC: `backend/mirror_service` (camera, MediaPipe, WebSocket) and `frontend/` (Three.js mirror view) |
-| Tests | Backend pytest 10, frontend Vitest 14 ([evidence](evidence/2026-11-12-phase-c-clothing/README.md)) |
+| Architecture | [Overview](docs/architecture/overview.md), ADRs 0001–0013 ([index](docs/architecture/decisions/)), [threat model](docs/architecture/threat-model.md), [privacy requirements](docs/architecture/privacy/privacy-requirements.md), [PoC machine runbook](docs/architecture/poc-machine-runbook.md) |
+| Contracts | Running service: [mirror-stream](contracts/mirror-stream.schema.json) 0.1.0 (ADR-0013). Design targets, not used by the running service: session-api 0.5.0, stream-envelope 0.4.0, perception-frame 0.2.0 |
+| Licences | [Technology register](docs/architecture/technology-register.md) |
+| Frontend / backend | Clothing PoC: `backend/mirror_service` (camera, MediaPipe, WebSocket, token, session timers) and `frontend/` (Three.js mirror view, Start/End, notice) |
+| Tests | Backend pytest 41, frontend Vitest 28 ([C-0 evidence](evidence/2026-11-30-c0-ts-and-sync/README.md), [E-1 evidence](evidence/2026-12-02-e1-canary/README.md)) |
 
 ## Key constraints
 - Customer images, frames, landmarks, masks, meshes, measurements and fit data **never leave the machine**.
-- CPU-compatible execution required; GPU optional.
+- PoC runs on the dev laptop; the GPU may be used (human decision 2026-11-08). CPU-only is not required for the PoC.
 - Single-camera measurements are **estimates** until validated.
 - Licences for every library, model, weight and asset are recorded in the [technology register](docs/architecture/technology-register.md).
 
@@ -43,7 +43,7 @@ uv pip install --python backend/.venv/Scripts/python.exe -r backend/requirements
 cp spikes/b-1-perception/models/pose_landmarker_full.task backend/models/   # hash list: backend/model-sha256.txt
 (cd frontend && npm install && npm run build)
 
-# run: starts the camera service and serves the built app on http://127.0.0.1:8765
+# run: starts the service and serves the built app; open the printed http://127.0.0.1:8765/#t=... link (it carries the per-run token, ADR-0012)
 (cd backend && .venv/Scripts/python.exe -m mirror_service.app)
 
 # tests

@@ -1,0 +1,24 @@
+{
+ "after_imports": {
+  "working_set_mb": 36.3,
+  "peak_working_set_mb": 36.3,
+  "private_mb": 442.9
+ },
+ "after_model_load": {
+  "working_set_mb": 163.3,
+  "peak_working_set_mb": 163.3,
+  "private_mb": 557.2
+ },
+ "after_300_frames": {
+  "working_set_mb": 151.9,
+  "peak_working_set_mb": 194.1,
+  "private_mb": 575.6
+ },
+ "per_frame_ms": {
+  "p50": 57.4,
+  "p95": 82.5,
+  "n": 300
+ },
+ "pose_found_last_frame": true,
+ "note": "CPU delegate, GPU not used. Fixture image repeated; real camera not used."
+}

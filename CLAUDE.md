@@ -43,7 +43,7 @@ The main Claude Code session orchestrates the 16 project agents in `.claude/agen
 ## Commands
 Clothing PoC (Phase C); full setup in `README.md` § Running. From the project root:
 ```bash
-(cd backend && .venv/Scripts/python.exe -m mirror_service.app)   # service + built app on http://127.0.0.1:8765
+(cd backend && .venv/Scripts/python.exe -m mirror_service.app)   # service + built app; open the printed http://127.0.0.1:8765/#t=... link
 (cd backend && .venv/Scripts/python.exe -m pytest -q)             # backend tests
 (cd frontend && npx tsc --noEmit && npx vitest run && npm run build)  # frontend checks and build
 ```
