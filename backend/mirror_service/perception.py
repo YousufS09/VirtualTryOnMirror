@@ -56,5 +56,9 @@ class Perception:
             mask = np.clip(m * 255.0, 0, 255).astype(np.uint8).tobytes()
         return pose, world, mask
 
+    closed = False
+
     def close(self) -> None:
-        self._lm.close()
+        if not self.closed:
+            self._lm.close()
+            self.closed = True  # checked by the purge receipt (PRIV-18)

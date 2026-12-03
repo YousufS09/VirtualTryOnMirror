@@ -248,3 +248,15 @@ def test_r3_does_not_apply_while_no_person():
     s.on_continue()  # keep R2/R4 from ending it during this check
     c.advance(TOUCH_IDLE_S + TOUCH_PROMPT_S + 1)
     assert "still_there" not in s.events()
+
+
+def test_client_disconnect_mid_session_purges(fake_stack):
+    """PRIV-22 (browser crash or reload): the stream drops without End; the service still stops the camera."""
+    with CLIENT.websocket_connect("/ws", headers=HEADERS, subprotocols=PROTOCOLS) as ws:
+        ws.send_json({"type": "start", "noticeVersion": NOTICE_VERSION})
+        assert ws.receive().get("bytes") is not None
+        # leave without sending end: simulates a browser crash
+    deadline = time.time() + 5
+    while time.time() < deadline and any(c.is_running() for c in fake_stack.instances):
+        time.sleep(0.05)
+    assert fake_stack.instances and all(not c.is_running() for c in fake_stack.instances)

@@ -168,7 +168,8 @@ async def _finish_session(ws: WebSocket, cam: Camera | None, perc: Perception | 
         await asyncio.to_thread(cam.stop)
     if perc is not None:
         perc.close()
-    verified = cam is None or not cam.is_running()
+    # verified: the camera thread has stopped and perception is closed (PRIV-18, simplified post-purge check)
+    verified = (cam is None or not cam.is_running()) and (perc is None or getattr(perc, "closed", True))
     receipt = {
         "scope": "mirror-service",
         "reason": reason,
