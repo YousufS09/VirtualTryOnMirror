@@ -1,0 +1,15 @@
+{
+ "notice_visible": true,
+ "start_enabled": true,
+ "url_has_token_after_load": false,
+ "session_bar_visible": true,
+ "status_text": "21 fps \u00b7 perception 44 ms \u00b7 Nothing is recorded; frames are discarded immediately.",
+ "hint_text": "",
+ "fabric_red_label": "Maroon",
+ "fabric_women_label": "Teal",
+ "status_text_late": "24 fps \u00b7 perception 31 ms \u00b7 Nothing is recorded; frames are discarded immediately.",
+ "result_text": "Your session has ended and your data has been deleted from this mirror.",
+ "notice_back": true,
+ "local_storage_len": 0,
+ "session_storage_len": 0
+}

@@ -77,6 +77,7 @@ class FixtureCamera:
     def __init__(self, path: str, out_width: int = 960, fps: float = 30.0):
         self.error: str | None = None
         self._period = 1.0 / fps
+        self._next = 0.0
         self._running = False
         bgr = cv2.imread(path)
         if bgr is None:
@@ -91,7 +92,11 @@ class FixtureCamera:
         self._running = True
 
     def wait_newer(self, seq: int, timeout: float = 1.0) -> tuple[int, np.ndarray | None]:
-        time.sleep(self._period)
+        # Like a real capture thread: a new frame is ready every period; wait only for what remains of it.
+        now = time.perf_counter()
+        if now < self._next:
+            time.sleep(self._next - now)
+        self._next = max(now, self._next) + self._period
         if not self._running or self._frame is None:
             return seq, None
         return seq + 1, self._frame.copy()  # a fresh array per frame, as a real capture would give
