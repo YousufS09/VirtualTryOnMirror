@@ -8,7 +8,7 @@ Camera Capture → Human Perception → Body Reconstruction → Physical Measure
 ```
 
 ## Status
-**Phase A** (architecture) complete 2026-11-08. **Phase B** (lean technology experiments) complete 2026-11-12: ADR-0009 to ADR-0011 Accepted. **Phase C** (clothing PoC) built 2026-11-12: live mirror with a men's T-shirt and a women's fitted top, re-shaded from the live video. It is 2D (image-space) only; see [evidence](evidence/2026-11-12-phase-c-clothing/README.md). **2026-11-30 to 2026-12-02**: access control (C-2, ADR-0012), privacy controls (C-5, partial), contract tests (C-0, ADR-0013), partial Phase E checks (egress, canary, memory) and a PoC machine runbook. Current work: [task board](docs/agents/task-board.md).
+**Phase A** (architecture) complete 2026-11-08. **Phase B** (lean technology experiments) complete 2026-11-12: ADR-0009 to ADR-0011 Accepted. **Phase C** (clothing PoC) built 2026-11-12: live mirror with a men's T-shirt and a women's fitted top, re-shaded from the live video. It is 2D (image-space) only; see [evidence](evidence/2026-11-12-phase-c-clothing/README.md). **2026-11-30 to 2026-12-02**: access control (C-2, ADR-0012), privacy controls (C-5, partial), contract tests (C-0, ADR-0013), partial Phase E checks (egress, canary, memory) and a PoC machine runbook. **Phase D** started 2026-12-03: the 3D garment is fitted to the person's silhouette and draped with XPBD cloth ([D-1 evidence](evidence/2026-12-03-d1-3d-garment-fit-cloth/README.md); end-to-end in headless Chrome at 21–24 fps with the GPU, [e2e evidence](evidence/2026-12-03-d1-e2e/README.md)). Current work: [task board](docs/agents/task-board.md).
 
 | Area | Status |
 |---|---|
@@ -17,7 +17,7 @@ Camera Capture → Human Perception → Body Reconstruction → Physical Measure
 | Contracts | Running service: [mirror-stream](contracts/mirror-stream.schema.json) 0.1.0 (ADR-0013). Design targets, not used by the running service: session-api 0.5.0, stream-envelope 0.4.0, perception-frame 0.2.0 |
 | Licences | [Technology register](docs/architecture/technology-register.md) |
 | Frontend / backend | Clothing PoC: `backend/mirror_service` (camera, MediaPipe, WebSocket, token, session timers) and `frontend/` (Three.js mirror view, Start/End, notice) |
-| Tests | Backend pytest 41, frontend Vitest 28 ([C-0 evidence](evidence/2026-11-30-c0-ts-and-sync/README.md), [E-1 evidence](evidence/2026-12-02-e1-canary/README.md)) |
+| Tests | Backend pytest 54, frontend Vitest 51 ([C-0 evidence](evidence/2026-11-30-c0-ts-and-sync/README.md), [E-1 evidence](evidence/2026-12-02-e1-canary/README.md)) |
 
 ## Key constraints
 - Customer images, frames, landmarks, masks, meshes, measurements and fit data **never leave the machine**.
@@ -48,7 +48,10 @@ cp spikes/b-1-perception/models/pose_landmarker_full.task backend/models/   # ha
 
 # tests
 (cd backend && .venv/Scripts/python.exe -m pytest -q)
-(cd frontend && npx tsc --noEmit && npx vitest run)
+(cd frontend && npx tsc --noEmit && npx vitest run)   # run Vitest from PowerShell; it fails under Git Bash
+
+# end-to-end without a webcam (test only): fixture image as the camera, headless Chrome
+backend/.venv/Scripts/python.exe evidence/2026-12-03-d1-e2e/run_e2e_gpu.py
 ```
 
 Development: `cd frontend && npm run dev` serves the app on http://127.0.0.1:5173 against the running service. One viewer at a time; the camera opens only while a viewer is connected. Nothing is recorded.
