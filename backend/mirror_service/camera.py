@@ -65,3 +65,39 @@ class Camera:
     def is_running(self) -> bool:
         """True while the capture thread is alive (used by the purge receipt, PRIV-18)."""
         return bool(self._thread and self._thread.is_alive())
+
+
+class FixtureCamera:
+    """TEST/DEV ONLY: serves one still image (a public-domain or synthetic fixture) as a ~30 fps camera.
+
+    Enabled only by the MIRROR_FIXTURE_IMAGE environment variable, for automated end-to-end runs
+    without a webcam or a person. Same interface as Camera. Never used for sessions with people.
+    """
+
+    def __init__(self, path: str, out_width: int = 960, fps: float = 30.0):
+        self.error: str | None = None
+        self._period = 1.0 / fps
+        self._running = False
+        bgr = cv2.imread(path)
+        if bgr is None:
+            self.error = "fixture image could not be read"
+            self._frame = None
+            return
+        h, w = bgr.shape[:2]
+        bgr = cv2.resize(bgr, (out_width, round(h * out_width / w)), interpolation=cv2.INTER_AREA)
+        self._frame = cv2.flip(bgr, 1)  # mirrored, like Camera
+
+    def start(self) -> None:
+        self._running = True
+
+    def wait_newer(self, seq: int, timeout: float = 1.0) -> tuple[int, np.ndarray | None]:
+        time.sleep(self._period)
+        if not self._running or self._frame is None:
+            return seq, None
+        return seq + 1, self._frame.copy()  # a fresh array per frame, as a real capture would give
+
+    def stop(self) -> None:
+        self._running = False
+
+    def is_running(self) -> bool:
+        return self._running

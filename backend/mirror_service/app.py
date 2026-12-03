@@ -19,13 +19,15 @@ import cv2
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
-from .camera import Camera
+from .camera import Camera, FixtureCamera
 from .perception import MASK_H, MASK_W, Perception
 from .protocol import pack_frame
 from .session import START_TIMEOUT_S, Session
 
 PORT = int(os.environ.get("MIRROR_PORT", "8765"))
 CAMERA_INDEX = int(os.environ.get("MIRROR_CAMERA", "0"))
+# TEST/DEV ONLY: a still fixture image instead of the webcam, for automated end-to-end runs.
+FIXTURE_IMAGE = os.environ.get("MIRROR_FIXTURE_IMAGE") or None
 ALLOWED_ORIGINS = {
     f"http://127.0.0.1:{PORT}",
     f"http://localhost:{PORT}",
@@ -97,7 +99,7 @@ async def stream(ws: WebSocket) -> None:
             if msg.get("type") != "start" or not sess.accept_start(msg.get("noticeVersion")):
                 await ws.close(code=1008)
                 return
-            cam = Camera(CAMERA_INDEX)
+            cam = _new_camera()
             perc = await _take_perception()
             cam.start()
             reason = await _run_session(ws, inbox, sess, cam, perc)
@@ -108,6 +110,12 @@ async def stream(ws: WebSocket) -> None:
                 await asyncio.to_thread(cam.stop)
             if perc is not None:
                 perc.close()
+
+
+def _new_camera():
+    if FIXTURE_IMAGE:
+        return FixtureCamera(FIXTURE_IMAGE)
+    return Camera(CAMERA_INDEX)
 
 
 async def _read_control(ws: WebSocket, inbox: asyncio.Queue) -> None:
@@ -258,6 +266,8 @@ def main() -> None:
     import uvicorn
 
     prewarm_perception()  # load the model at service start
+    if FIXTURE_IMAGE:
+        print("FIXTURE CAMERA MODE (test only): serving a still image, not the webcam", flush=True)
     print(f"Open once: http://{EXPECTED_HOST}/#t={TOKEN}", flush=True)  # token shown to the operator only
     uvicorn.run(app, host="127.0.0.1", port=PORT, access_log=False)  # loopback only
 
