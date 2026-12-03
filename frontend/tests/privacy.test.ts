@@ -7,6 +7,7 @@ import garmentSrc from '../src/garment.ts?raw';
 import mainSrc from '../src/main.ts?raw';
 import materialSrc from '../src/material.ts?raw';
 import protocolSrc from '../src/protocol.ts?raw';
+import sessionSrc from '../src/session.ts?raw';
 
 const sources: Record<string, string> = {
   'filter.ts': filterSrc,
@@ -14,6 +15,7 @@ const sources: Record<string, string> = {
   'main.ts': mainSrc,
   'material.ts': materialSrc,
   'protocol.ts': protocolSrc,
+  'session.ts': sessionSrc,
 };
 
 const BANNED = [
