@@ -24,12 +24,12 @@ Show 'Firewall profiles state (SEC-18)' ($fw -join ', ')
 $rdp = Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections
 Show 'Remote Desktop denied (SEC-23)' ($(if ($rdp.fDenyTSConnections -eq 1) { 'yes' } else { 'no' }))
 
-$edge = Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'
-if ($edge) {
-  $names = $edge.PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' } | ForEach-Object { "$($_.Name)=$($_.Value)" }
-  Show 'Edge machine policies (C-3)' ($names -join '; ')
+$chrome = Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Google\Chrome'
+if ($chrome) {
+  $names = $chrome.PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' } | ForEach-Object { "$($_.Name)=$($_.Value)" }
+  Show 'Chrome machine policies (C-3)' ($names -join '; ')
 } else {
-  Show 'Edge machine policies (C-3)' 'none set'
+  Show 'Chrome machine policies (C-3)' 'none set'
 }
 
 Show 'BitLocker (SEC-15)' 'run as admin: manage-bde -status C:  (record Protection On/Off only)'

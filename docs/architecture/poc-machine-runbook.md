@@ -27,24 +27,22 @@
 
 ## PoC browser policies (C-3, PoC scope of SEC-12)
 
-Apply to the browser used for demos (Edge recommended, because it is already on the machine; browser choice H3 is still open). Machine scope, registry `HKLM\SOFTWARE\Policies\Microsoft\Edge`. **Verify each name against the current Microsoft Edge policy list before applying** (policy names change between versions; ADR-0005).
+Browser for demos: **Google Chrome** (human decision H3, 2026-12-03). Machine scope, registry `HKLM\SOFTWARE\Policies\Google\Chrome` (DWORD values). **Verify each name in `chrome://policy` after applying** (policy names change between versions; ADR-0005).
 
 | Policy | Value | Purpose |
 |---|---|---|
-| `MetricsReportingEnabled` | 0 | No usage metrics |
-| `DiagnosticData` | 0 | No diagnostic data |
+| `MetricsReportingEnabled` | 0 | No usage statistics or crash reports |
+| `UrlKeyedAnonymizedDataCollectionEnabled` | 0 | No URL-keyed data collection |
 | `SyncDisabled` | 1 | No sync of browsing data |
 | `BrowserSignin` | 0 | No sign-in |
 | `PasswordManagerEnabled` | 0 | No saved passwords |
 | `AutofillAddressEnabled` / `AutofillCreditCardEnabled` | 0 | No autofill |
 | `SearchSuggestEnabled` | 0 | No search suggestions sent |
 | `TranslateEnabled` | 0 | No page text sent for translation |
-| `SpellcheckEnabled` | 0 | No text sent to a spellcheck service |
-| `HubsSidebarEnabled` | 0 | No sidebar or cloud assistant |
-| `PersonalizationReportingEnabled` | 0 | No personalisation data |
+| `SpellCheckServiceEnabled` | 0 | No text sent to Google's spelling service |
 | `ScreenCaptureAllowed` | 0 | No screen capture from pages (SEC-06) |
 
-Check: open `edge://policy` and confirm each value shows as applied. The check script lists the values present under the policy key.
+Check: open `chrome://policy` and confirm each value shows as applied. The check script lists the values present under the policy key.
 
 ## Not covered here
 - Kiosk mode, URL allowlist, devtools/downloads off, kiosk account, enclosure, USB lockdown: **[future public deployment]**.
