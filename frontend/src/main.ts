@@ -286,6 +286,10 @@ function onMessage(e: MessageEvent): void {
   }
   if (msg.event === 'person_lost') {
     garment.visible = false; // hide body overlays while no one is in view
+    $<HTMLParagraphElement>('prompt-text').textContent = 'Continue your session?';
+    promptPanel.hidden = false;
+  } else if (msg.event === 'still_there') {
+    $<HTMLParagraphElement>('prompt-text').textContent = 'Still trying on?';
     promptPanel.hidden = false;
   } else if (msg.event === 'max_warning') {
     hint.textContent = 'This session ends in one minute';
@@ -315,6 +319,17 @@ $<HTMLButtonElement>('continue').onclick = () => {
   promptPanel.hidden = true;
   ws?.send(JSON.stringify({ type: 'continue' }));
 };
+
+// R3: report that someone is interacting (no position, no content), at most once per second.
+let lastTouchSent = 0;
+function reportTouch(): void {
+  const now = Date.now();
+  if (phase !== 'active' || !ws || now - lastTouchSent < 1000) return;
+  lastTouchSent = now;
+  ws.send(JSON.stringify({ type: 'touch' }));
+}
+window.addEventListener('pointerdown', reportTouch, { passive: true });
+window.addEventListener('keydown', reportTouch);
 
 startBtn.disabled = TOKEN === null;
 if (TOKEN === null) resultText.textContent = 'Open the link printed by the mirror service to start.';

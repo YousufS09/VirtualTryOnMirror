@@ -105,8 +105,10 @@ def test_max_warning_then_max_duration():
     s.accept_start(NOTICE_VERSION)
     s.observe_person(True)
     c.advance(MAX_WARNING_S + 1)
+    s.on_touch()  # someone is interacting, so R3 does not end the session first
     assert s.events() == ["max_warning"]
     c.advance(MAX_SESSION_S - MAX_WARNING_S)
+    s.on_touch()
     assert s.events() == ["max_duration"]
 
 
@@ -197,3 +199,52 @@ def test_start_then_end_returns_receipt_and_stops_camera(fake_stack):
         "verified": True,
     }
     assert all(not c.is_running() for c in fake_stack.instances)
+
+
+# ---- R3 touch-idle -----------------------------------------------------------------------------
+from mirror_service.session import TOUCH_IDLE_S, TOUCH_PROMPT_S  # noqa: E402
+
+
+def test_touch_idle_prompt_then_end_while_person_present():
+    c = Clock()
+    s = Session(clock=c)
+    s.accept_start(NOTICE_VERSION)
+    s.observe_person(True)
+    c.advance(TOUCH_IDLE_S + 0.1)
+    assert s.events() == ["still_there"]
+    assert s.events() == []  # reported once
+    c.advance(TOUCH_PROMPT_S)
+    assert s.events() == ["idle_timeout"]
+
+
+def test_touch_resets_r3_window():
+    c = Clock()
+    s = Session(clock=c)
+    s.accept_start(NOTICE_VERSION)
+    s.observe_person(True)
+    c.advance(TOUCH_IDLE_S - 1)
+    s.on_touch()
+    c.advance(TOUCH_IDLE_S - 1)
+    assert s.events() == []
+
+
+def test_continue_answers_still_there_prompt():
+    c = Clock()
+    s = Session(clock=c)
+    s.accept_start(NOTICE_VERSION)
+    s.observe_person(True)
+    c.advance(TOUCH_IDLE_S + 0.1)
+    assert s.events() == ["still_there"]
+    s.on_continue()
+    c.advance(TOUCH_PROMPT_S + 1)
+    assert s.events() == []
+
+
+def test_r3_does_not_apply_while_no_person():
+    c = Clock()
+    s = Session(clock=c)
+    s.accept_start(NOTICE_VERSION)
+    s.observe_person(False)
+    s.on_continue()  # keep R2/R4 from ending it during this check
+    c.advance(TOUCH_IDLE_S + TOUCH_PROMPT_S + 1)
+    assert "still_there" not in s.events()

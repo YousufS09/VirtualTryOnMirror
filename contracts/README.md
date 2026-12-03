@@ -12,7 +12,7 @@ Versioned interfaces between pipeline stages. All contracts are **pre-1.0**. The
 | Camera calibration | [camera-calibration.schema.json](camera-calibration.schema.json) | 0.1.0 (new) | Calibration tool (offline) → Body Reconstruction, XR rendering | offline tool → file → service → browser |
 | Stream envelope | [stream-envelope.schema.json](stream-envelope.schema.json) | 0.4.0 (ADR-0008) | Frontend ↔ mirror service, per-frame WebSocket | loopback WebSocket |
 | Session API | [session-api.openapi.yaml](session-api.openapi.yaml) | 0.5.0 (ADR-0008) | Browser frontend ↔ local mirror service (control plane) | loopback HTTP |
-| Mirror stream (Phase C runtime) | [mirror-stream.schema.json](mirror-stream.schema.json) | 0.1.0 (ADR-0013, option A) | Phase C mirror service → browser (binary frame header, events, receipt); browser → service (`start`, `continue`, `end`) | loopback WebSocket, as implemented in `backend/mirror_service` |
+| Mirror stream (Phase C runtime) | [mirror-stream.schema.json](mirror-stream.schema.json) | 0.2.0 (ADR-0013, option A) | Phase C mirror service → browser (binary frame header, events, receipt); browser → service (`start`, `continue`, `end`) | loopback WebSocket, as implemented in `backend/mirror_service` |
 | Session common | [session-common.schema.json](session-common.schema.json) | 0.2.0 (ADR-0008; new in ADR-0007) | Shared definitions (`SessionIdString`, `SessionState`, `EndReason`, `DeletionReceipt` and its categories, `ErrorCode`), referenced by the Session API and the stream envelope | n/a (definitions only) |
 
 ## Conventions
@@ -50,6 +50,9 @@ Versioned interfaces between pipeline stages. All contracts are **pre-1.0**. The
 Phase A only meta-validates the schemas and checks hand-written synthetic examples with the pre-installed `jsonschema` 4.21.1 / `referencing` 0.33.0 / PyYAML 6.0.1 on the dev machine (no installs). Current set: [evidence/2026-11-08-contracts-v0.5](../evidence/2026-11-08-contracts-v0.5/README.md), which also validates examples against the OpenAPI component schemas and checks the OpenAPI structure. Earlier runs are kept in [evidence/2026-11-08-contracts-v0.4](../evidence/2026-11-08-contracts-v0.4/README.md), [evidence/2026-11-08-contracts-v0.3](../evidence/2026-11-08-contracts-v0.3/README.md) and [evidence/2026-11-08-contracts-v0.2](../evidence/2026-11-08-contracts-v0.2/README.md). The stream envelope `$ref`s other contracts by URN, so validators must load **all** `contracts/*.schema.json` into one registry (Python `referencing.Registry`, or `ajv.addSchema` for each file in JS). Phase C must add automated contract tests in both languages (task C-0) that validate fixture, mock and live messages.
 
 ## Changelog
+### 2026-12-03: mirror-stream 0.1.0 -> 0.2.0 (additive)
+- Client message `touch` (R3 touch-idle timer; no position or content) and server event `still_there` ("Still trying on?" prompt). Existing messages unchanged.
+
 ### 2026-11-30: mirror-stream 0.1.0 for the Phase C runtime (ADR-0013, option A, human choice 2026-11-30). ACCEPTED
 - **mirror-stream 0.1.0** (new): describes the wire format the Phase C service actually sends and accepts: JSON frame header (`t`, `w`, `h`, `pose`, `world`, `mw`, `mh`, `ms`), client messages `start` (with `noticeVersion`), `continue`, `end`, and server messages `error`, `person_lost`, `max_warning`, `session_ended` with a receipt (`scope`, `reason`, `categories`, `verified`). `camera_error` is an extra end reason for this PoC service.
 - **Not changed, and not used by the Phase C runtime**: stream-envelope 0.4.0, session-api 0.5.0, perception-frame 0.2.0. They remain the design targets for a later browser-capture design and are not checked against the running service.

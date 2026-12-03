@@ -131,10 +131,12 @@ async def _run_session(ws: WebSocket, inbox: asyncio.Queue, sess: Session, cam: 
                     return "stream_lost" if kind == "_disconnect" else "user_ended"
                 if kind == "continue":
                     sess.on_continue()
+                elif kind == "touch":
+                    sess.on_touch()
             for ev in sess.events():
                 if ev in ("idle_timeout", "max_duration"):
                     return ev
-                await ws.send_json({"event": ev})  # person_lost or max_warning
+                await ws.send_json({"event": ev})  # person_lost, still_there or max_warning
             if cam.error:
                 await ws.send_json({"error": cam.error})
                 return "camera_error"

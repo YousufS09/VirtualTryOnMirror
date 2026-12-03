@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:vtom:contracts:mirror-stream:0.1.0",
+  "$id": "urn:vtom:contracts:mirror-stream:0.2.0",
   "title": "MirrorStream",
-  "description": "v0.1.0 (ADR-0013, option A). The wire format of the Phase C mirror service (backend/mirror_service). Describes what the running service sends and accepts, not the browser-capture design of stream-envelope 0.4.0. Binary frame: uint32 little-endian header_len, UTF-8 JSON header (this schema's frameHeader), uint32 jpeg_len, JPEG bytes (mirrored camera frame), then mask bytes (mw * mh, uint8 person probability; empty when mh is 0). Client sends JSON text messages (clientMessage). Server sends binary frames (frameHeader) and JSON text messages (serverMessage). Customer-derived data: local only, never stored or logged (ADR-0008). Session timers and end reasons follow privacy-requirements.md PRIV-17, PRIV-21 (simplified receipt). Pose coordinates are normalised to the mirrored frame, as produced by the service.",
+  "description": "v0.2.0 (ADR-0013, option A; 0.2.0 adds the client touch message and the still_there event for R3). The wire format of the Phase C mirror service (backend/mirror_service). Describes what the running service sends and accepts, not the browser-capture design of stream-envelope 0.4.0. Binary frame: uint32 little-endian header_len, UTF-8 JSON header (this schema's frameHeader), uint32 jpeg_len, JPEG bytes (mirrored camera frame), then mask bytes (mw * mh, uint8 person probability; empty when mh is 0). Client sends JSON text messages (clientMessage). Server sends binary frames (frameHeader) and JSON text messages (serverMessage). Customer-derived data: local only, never stored or logged (ADR-0008). Session timers and end reasons follow privacy-requirements.md PRIV-17, PRIV-21 (simplified receipt). Pose coordinates are normalised to the mirrored frame, as produced by the service.",
   "$defs": {
     "noticeVersion": {
       "type": "string",
@@ -78,6 +78,13 @@
       "additionalProperties": false,
       "properties": { "type": { "const": "continue" } }
     },
+    "clientTouch": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": { "type": { "const": "touch" } },
+      "description": "Sent by the browser on a touch or key press, at most about once per second (R3 touch-idle timer). Carries no position or content."
+    },
     "clientEnd": {
       "type": "object",
       "required": ["type"],
@@ -88,6 +95,7 @@
       "oneOf": [
         { "$ref": "#/$defs/clientStart" },
         { "$ref": "#/$defs/clientContinue" },
+        { "$ref": "#/$defs/clientTouch" },
         { "$ref": "#/$defs/clientEnd" }
       ]
     },
@@ -104,7 +112,7 @@
       "required": ["event"],
       "additionalProperties": false,
       "properties": {
-        "event": { "enum": ["person_lost", "max_warning"] }
+        "event": { "enum": ["person_lost", "still_there", "max_warning"] }
       }
     },
     "receipt": {

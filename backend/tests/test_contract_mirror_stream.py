@@ -158,3 +158,11 @@ def test_frontend_fixture_copies_match_contract_sources():
     ]
     for source, copy in pairs:
         assert source.read_bytes() == copy.read_bytes(), f"{copy} differs from {source}"
+
+
+@pytest.mark.parametrize(
+    "kind, body",
+    [("client_text", {"type": "touch"}), ("server_text", {"event": "still_there"})],
+)
+def test_contract_accepts_r3_messages(kind, body):
+    assert errors_for(kind, body) == []
