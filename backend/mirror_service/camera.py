@@ -58,6 +58,8 @@ class Camera:
             self._cond.notify_all()
         if self._thread:
             self._thread.join(timeout=2)
+        if self._frame is not None:
+            self._frame.fill(0)  # best-effort zeroing before release (PRIV-23)
         self._frame = None  # drop the last frame from memory
 
     def is_running(self) -> bool:

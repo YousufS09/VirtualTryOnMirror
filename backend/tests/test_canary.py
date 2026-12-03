@@ -118,3 +118,13 @@ def test_canary_reaches_client_but_not_logs_or_disk(monkeypatch, capsys, tmp_pat
         except OSError:
             continue
     assert not leaks, f"canary written to disk: {leaks[:5]}"
+
+
+def test_canary_scan_detects_a_planted_leak(tmp_path):
+    """Mutation check: the disk scan used above must find a canary that really was written."""
+    since = time.time() - 1
+    canary_text = f"0.{random.SystemRandom().randrange(10**7, 10**8)}"
+    planted = tmp_path / "planted.log"
+    planted.write_text(f"header pose x={canary_text}\n", encoding="utf-8")
+    hits = [p for p in recently_written(tmp_path, since) if canary_text.encode() in Path(p).read_bytes()]
+    assert str(planted) in hits

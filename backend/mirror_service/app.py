@@ -10,7 +10,9 @@ import asyncio
 import hmac
 import os
 import secrets
+import threading
 import time
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -96,7 +98,7 @@ async def stream(ws: WebSocket) -> None:
                 await ws.close(code=1008)
                 return
             cam = Camera(CAMERA_INDEX)
-            perc = await asyncio.to_thread(Perception)
+            perc = await _take_perception()
             cam.start()
             reason = await _run_session(ws, inbox, sess, cam, perc)
             await _finish_session(ws, cam, perc, reason)
@@ -151,6 +153,8 @@ async def _run_session(ws: WebSocket, inbox: asyncio.Queue, sess: Session, cam: 
             h, w = bgr.shape[:2]
             header = {"t": t_ms, "w": w, "h": h, "pose": pose, "world": world, "mw": MASK_W, "mh": MASK_H if mask else 0, "ms": ms}
             await ws.send_bytes(pack_frame(header, jpg.tobytes(), mask))
+            rgb.fill(0)  # best-effort zeroing of this frame's copies (PRIV-23); bytes objects cannot be zeroed
+            jpg.fill(0)
             del rgb, bgr, jpg, mask  # nothing outlives the frame
     except WebSocketDisconnect:
         return "stream_lost"
@@ -216,9 +220,41 @@ class LocalGuard:
 app = LocalGuard(api)
 
 
+# --- Perception warm-up (overview § 5: models load before a session, not at its start) -----------------
+# One fresh Perception per session, built ahead of time in a background thread. A used instance is never
+# reused, so no MediaPipe tracking state carries over from one person's session to the next.
+_warm_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="perception-warmup")
+_warm_lock = threading.Lock()
+_warm: tuple[type, Future] | None = None
+
+
+def prewarm_perception() -> None:
+    global _warm
+    with _warm_lock:
+        if _warm is None:
+            cls = Perception
+            _warm = (cls, _warm_pool.submit(cls))
+
+
+async def _take_perception() -> Perception:
+    """Return a ready Perception (waiting for the warm-up if needed) and start building the next one."""
+    global _warm
+    with _warm_lock:
+        taken, _warm = _warm, None
+    if taken is not None and taken[0] is Perception:
+        perc = await asyncio.wrap_future(taken[1])
+    else:
+        if taken is not None:  # built with a different class (tests swap it): discard
+            taken[1].add_done_callback(lambda f: f.exception() is None and f.result().close())
+        perc = await asyncio.to_thread(Perception)
+    prewarm_perception()
+    return perc
+
+
 def main() -> None:
     import uvicorn
 
+    prewarm_perception()  # load the model at service start
     print(f"Open once: http://{EXPECTED_HOST}/#t={TOKEN}", flush=True)  # token shown to the operator only
     uvicorn.run(app, host="127.0.0.1", port=PORT, access_log=False)  # loopback only
 
