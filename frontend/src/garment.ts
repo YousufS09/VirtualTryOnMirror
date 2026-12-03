@@ -130,6 +130,8 @@ export interface Body {
   front: V3; // towards the camera
   sHalf: number; // metres
   hHalf: number;
+  /** Optional silhouette fit: [v, width factor] table from SilhouetteFit (Phase D). */
+  fit?: [number, number][];
 }
 
 export function bodyFrom(world: V3[], img: Pt[]): Body | null {
@@ -155,7 +157,7 @@ export function torsoPoint(spec: GarmentSpec, b: Body, th: number, v: number, in
   const across = norm(lerp3(b.sAxis, b.hAxis, vc));
   const fwd = norm(cross(across, b.down));
   const f = dot(fwd, b.front) < 0 ? mul(fwd, -1) : fwd;
-  let a = lerp(b.sHalf, b.hHalf * HIP_TO_TORSO, vc) * table(spec.profile, v);
+  let a = lerp(b.sHalf, b.hHalf * HIP_TO_TORSO, vc) * table(spec.profile, v) * (b.fit ? table(b.fit, vc) : 1);
   let d = a * table(spec.depth, v);
   if (v < 0) {
     // shoulders slope in towards the neck opening
@@ -256,9 +258,10 @@ export interface Pose3 {
 }
 
 /** World-space targets for every vertex, or null if the torso is not visible enough. */
-export function targets(spec: GarmentSpec, mesh: Mesh, world: V3[], img: Pt[]): Pose3 | null {
+export function targets(spec: GarmentSpec, mesh: Mesh, world: V3[], img: Pt[], fit?: [number, number][]): Pose3 | null {
   const b = bodyFrom(world, img);
   if (!b) return null;
+  if (fit) b.fit = fit;
   const out: V3[] = [];
   for (let i = 0; i < mesh.torsoCount; i++) {
     const [th, s] = mesh.params[i];
@@ -315,33 +318,92 @@ export function targets(spec: GarmentSpec, mesh: Mesh, world: V3[], img: Pt[]): 
 }
 
 /**
- * Cloth step in world metres: the upper garment and sleeves follow the body exactly; lower rows keep
- * inertia with decreasing attachment, are held to their neighbour distances, and are pushed back out of
- * the body (an inset elliptical torso) so the hem never sinks into it.
+ * XPBD cloth (ADR-0011; ported from the B-5 spike solver, Phase D). World metres.
+ * The upper garment and the sleeves are kinematic: they follow the fitted body exactly, interpolated
+ * across substeps. The lower rows are simulated: compliance-based stretch, shear and bend constraints with
+ * rest lengths taken from the fitted target shape, a soft attachment to the target, tethers to the last
+ * pinned row (no over-stretch on fast moves), gravity along the body's down axis, damping, a speed clamp,
+ * and collision with an elliptical torso slightly inside the garment.
  */
+export const CLOTH = {
+  substeps: 8,
+  // Tuned for a garment on a body (Phase D diagnostic, 2026-12-03): fabric is soft in shear and bending;
+  // slight stretch compliance lets the hem trail fast moves (~2 cm on an 8 cm jump at 30 fps).
+  complianceStretch: 3e-5, // m/N
+  complianceShear: 1e-2,
+  complianceBend: 1,
+  damping: 3.0, // 1/s (B-5 used 1.0 for free-hanging cloth; a garment on a body is damped more)
+  gravity: 9.81, // m/s^2
+  maxSpeed: 10, // m/s
+  tetherSlack: 1.02,
+  attach: 0.25, // fraction of the pin weight applied per substep
+};
+
 export class Cloth {
   pos: V3[] = [];
-  private prev: V3[] = [];
-  private pin: number[];
-  private edges: [number, number][] = [];
+  private x = new Float64Array(0); // current positions, xyz interleaved
+  private v = new Float64Array(0); // velocities
+  private xb = new Float64Array(0); // positions before the substep's prediction
+  private prevT = new Float64Array(0); // previous frame's targets
+  private tgt = new Float64Array(0); // this frame's targets
+  private pin: Float64Array;
+  private w: Float64Array;
+  private ci: Int32Array;
+  private cj: Int32Array;
+  private calpha: Float64Array;
+  private crest: Float64Array;
+  private ti: Int32Array;
+  private ta: Int32Array;
+  private trest: Float64Array;
+  private colC = new Float64Array(0); // per particle collision centre (per frame)
+  private colR = new Float64Array(0); // per particle radial limit (per frame)
 
   constructor(private mesh: Mesh) {
-    this.pin = mesh.params.map(([, s], i) => {
-      if (i >= mesh.torsoCount) return 1;
-      return s < 0.5 ? 1 : lerp(0.55, 0.1, (s - 0.5) / 0.5);
+    const n = mesh.params.length;
+    this.pin = new Float64Array(n);
+    mesh.params.forEach(([, s], i) => {
+      this.pin[i] = i >= mesh.torsoCount ? 1 : s < 0.5 ? 1 : lerp(0.55, 0.1, (s - 0.5) / 0.5);
     });
+    this.w = this.pin.map((k) => (k >= 1 ? 0 : 1));
+    const id = (r: number, c: number) => r * RING + (((c % RING) + RING) % RING);
+    let lastPinnedRow = 0;
+    for (let r = 0; r < ROWS; r++) if (this.pin[id(r, 0)] >= 1) lastPinnedRow = r;
+    const cons: [number, number, number][] = [];
+    const teth: [number, number][] = [];
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < RING; c++) {
-        const i = r * RING + c;
-        this.edges.push([i, r * RING + ((c + 1) % RING)]);
-        if (r + 1 < ROWS) this.edges.push([i, i + RING]);
+        cons.push([id(r, c), id(r, c + 1), CLOTH.complianceStretch]); // structural, around
+        cons.push([id(r, c), id(r, c + 2), CLOTH.complianceBend]); // bend, around
+        if (r + 1 < ROWS) {
+          cons.push([id(r, c), id(r + 1, c), CLOTH.complianceStretch]); // structural, down
+          cons.push([id(r, c), id(r + 1, c + 1), CLOTH.complianceShear]);
+          cons.push([id(r, c + 1), id(r + 1, c), CLOTH.complianceShear]);
+        }
+        if (r + 2 < ROWS) cons.push([id(r, c), id(r + 2, c), CLOTH.complianceBend]); // bend, down
+        if (r > lastPinnedRow) teth.push([id(r, c), id(lastPinnedRow, c)]);
       }
     }
+    const live = cons.filter(([i, j]) => this.w[i] + this.w[j] > 0); // kinematic pairs do nothing
+    this.ci = Int32Array.from(live, (k) => k[0]);
+    this.cj = Int32Array.from(live, (k) => k[1]);
+    this.calpha = Float64Array.from(live, (k) => k[2]);
+    this.crest = new Float64Array(live.length);
+    this.ti = Int32Array.from(teth, (k) => k[0]);
+    this.ta = Int32Array.from(teth, (k) => k[1]);
+    this.trest = new Float64Array(teth.length);
   }
 
   reset(target: V3[]): void {
+    const n = target.length;
+    this.x = new Float64Array(3 * n);
+    target.forEach((p, i) => this.x.set(p, 3 * i));
+    this.v = new Float64Array(3 * n);
+    this.xb = this.x.slice();
+    this.prevT = this.x.slice();
+    this.tgt = this.x.slice();
+    this.colC = new Float64Array(3 * n);
+    this.colR = new Float64Array(n);
     this.pos = target.map((p) => [...p] as V3);
-    this.prev = target.map((p) => [...p] as V3);
   }
 
   step(spec: GarmentSpec, pose: Pose3, dt: number): V3[] {
@@ -351,49 +413,189 @@ export class Cloth {
       this.reset(target);
       return this.pos;
     }
-    const h = Math.min(Math.max(dt, 1 / 120), 1 / 15);
-    const g = mul(b.down, 3.0 * h * h); // gentle gravity along the body's down axis
-    for (let i = 0; i < this.pos.length; i++) {
-      if (this.pin[i] >= 1) {
-        this.prev[i] = target[i];
-        this.pos[i] = [...target[i]] as V3;
-        continue;
-      }
-      const p = this.pos[i];
-      const vel = mul(sub(p, this.prev[i]), 0.86);
-      this.prev[i] = p;
-      this.pos[i] = add(add(p, vel), g);
+    const n = target.length;
+    const x = this.x, v = this.v, xb = this.xb, pT = this.prevT, T = this.tgt, w = this.w, pin = this.pin;
+    target.forEach((p, i) => T.set(p, 3 * i));
+    // per-frame rest lengths from the fitted target shape
+    for (let k = 0; k < this.ci.length; k++) {
+      const i = 3 * this.ci[k], j = 3 * this.cj[k];
+      this.crest[k] = Math.hypot(T[i] - T[j], T[i + 1] - T[j + 1], T[i + 2] - T[j + 2]);
     }
-    for (let it = 0; it < 4; it++) {
-      for (const [i, j] of this.edges) {
-        const wi = this.pin[i] >= 1 ? 0 : 1;
-        const wj = this.pin[j] >= 1 ? 0 : 1;
-        if (wi + wj === 0) continue;
-        const rest = len(sub(target[i], target[j]));
-        const d = sub(this.pos[j], this.pos[i]);
-        const l = len(d) || 1e-9;
-        const corr = mul(d, ((l - rest) / l) * 0.9 / (wi + wj));
-        if (wi) this.pos[i] = add(this.pos[i], corr);
-        if (wj) this.pos[j] = sub(this.pos[j], corr);
+    for (let k = 0; k < this.ti.length; k++) {
+      const i = 3 * this.ti[k], a = 3 * this.ta[k];
+      this.trest[k] = Math.hypot(T[i] - T[a], T[i + 1] - T[a + 1], T[i + 2] - T[a + 2]) * CLOTH.tetherSlack;
+    }
+    // per-frame collision surface: centre on the body axis and radial limit (inset elliptical torso)
+    const [dx, dy, dz] = b.down;
+    for (let i = 0; i < this.mesh.torsoCount; i++) {
+      if (w[i] === 0) continue;
+      const [th, s] = this.mesh.params[i];
+      const lv = lerp(TOP_V, spec.hemV, s);
+      const centre = lerp3(b.sMid, b.hMid, lv);
+      const lim = sub(torsoPoint(spec, b, th, lv, 0.9), centre);
+      const la = dot(lim, b.down);
+      this.colC.set(centre, 3 * i);
+      this.colR[i] = Math.hypot(lim[0] - dx * la, lim[1] - dy * la, lim[2] - dz * la);
+    }
+
+    const ns = CLOTH.substeps;
+    const h = Math.min(Math.max(dt, 1 / 120), 1 / 15) / ns;
+    const gx = dx * CLOTH.gravity * h, gy = dy * CLOTH.gravity * h, gz = dz * CLOTH.gravity * h;
+    const keep = Math.max(0, 1 - CLOTH.damping * h);
+    const maxSp = CLOTH.maxSpeed;
+    const invH2 = 1 / (h * h);
+    for (let st = 1; st <= ns; st++) {
+      const t = st / ns;
+      for (let i = 0; i < n; i++) {
+        const o = 3 * i;
+        if (w[i] === 0) {
+          x[o] = pT[o] + (T[o] - pT[o]) * t;
+          x[o + 1] = pT[o + 1] + (T[o + 1] - pT[o + 1]) * t;
+          x[o + 2] = pT[o + 2] + (T[o + 2] - pT[o + 2]) * t;
+          continue;
+        }
+        let vx = v[o] * keep + gx, vy = v[o + 1] * keep + gy, vz = v[o + 2] * keep + gz;
+        const sp = Math.hypot(vx, vy, vz);
+        if (sp > maxSp) {
+          const f = maxSp / sp;
+          vx *= f; vy *= f; vz *= f;
+        }
+        v[o] = vx; v[o + 1] = vy; v[o + 2] = vz;
+        xb[o] = x[o]; xb[o + 1] = x[o + 1]; xb[o + 2] = x[o + 2];
+        x[o] += vx * h; x[o + 1] += vy * h; x[o + 2] += vz * h;
       }
+      // XPBD distance constraints (one sweep per substep, lambda from 0)
+      for (let k = 0; k < this.ci.length; k++) {
+        const i = this.ci[k], j = this.cj[k];
+        const wi = w[i], wj = w[j];
+        const wsum = wi + wj + this.calpha[k] * invH2;
+        const oi = 3 * i, oj = 3 * j;
+        const ex = x[oi] - x[oj], ey = x[oi + 1] - x[oj + 1], ez = x[oi + 2] - x[oj + 2];
+        const l = Math.hypot(ex, ey, ez);
+        if (l < 1e-9) continue;
+        const f = -(l - this.crest[k]) / wsum / l;
+        if (wi) { x[oi] += ex * f * wi; x[oi + 1] += ey * f * wi; x[oi + 2] += ez * f * wi; }
+        if (wj) { x[oj] -= ex * f * wj; x[oj + 1] -= ey * f * wj; x[oj + 2] -= ez * f * wj; }
+      }
+      // soft attachment to the fitted target shape
       for (let i = 0; i < this.mesh.torsoCount; i++) {
-        const k = this.pin[i];
-        if (k >= 1) continue;
-        this.pos[i] = lerp3(this.pos[i], target[i], k * 0.5);
-        // collision with the body: an elliptical torso slightly inside the garment
-        const [th, s] = this.mesh.params[i];
-        const v = lerp(TOP_V, spec.hemV, s);
-        const centre = lerp3(b.sMid, b.hMid, v);
-        const surf = torsoPoint(spec, b, th, v, 0.9);
-        const rel = sub(this.pos[i], centre);
-        const lim = sub(surf, centre);
-        const along = dot(rel, b.down);
-        const radial = sub(rel, mul(b.down, along));
-        const limR = len(sub(lim, mul(b.down, dot(lim, b.down))));
-        const r = len(radial);
-        if (r < limR && r > 1e-9) this.pos[i] = add(add(centre, mul(b.down, along)), mul(radial, limR / r));
+        if (w[i] === 0) continue;
+        const o = 3 * i;
+        const a = pin[i] * CLOTH.attach;
+        x[o] += (pT[o] + (T[o] - pT[o]) * t - x[o]) * a;
+        x[o + 1] += (pT[o + 1] + (T[o + 1] - pT[o + 1]) * t - x[o + 1]) * a;
+        x[o + 2] += (pT[o + 2] + (T[o + 2] - pT[o + 2]) * t - x[o + 2]) * a;
       }
+      // tethers to the last pinned row
+      for (let k = 0; k < this.ti.length; k++) {
+        const oi = 3 * this.ti[k], oa = 3 * this.ta[k];
+        const ex = x[oi] - x[oa], ey = x[oi + 1] - x[oa + 1], ez = x[oi + 2] - x[oa + 2];
+        const l = Math.hypot(ex, ey, ez);
+        if (l > this.trest[k]) {
+          const f = this.trest[k] / l;
+          x[oi] = x[oa] + ex * f; x[oi + 1] = x[oa + 1] + ey * f; x[oi + 2] = x[oa + 2] + ez * f;
+        }
+      }
+      // collision with the inset torso
+      for (let i = 0; i < this.mesh.torsoCount; i++) {
+        if (w[i] === 0) continue;
+        const o = 3 * i;
+        const rx = x[o] - this.colC[o], ry = x[o + 1] - this.colC[o + 1], rz = x[o + 2] - this.colC[o + 2];
+        const al = rx * dx + ry * dy + rz * dz;
+        const qx = rx - dx * al, qy = ry - dy * al, qz = rz - dz * al;
+        const r = Math.hypot(qx, qy, qz);
+        const lim = this.colR[i];
+        if (r < lim && r > 1e-9) {
+          const f = lim / r;
+          x[o] = this.colC[o] + dx * al + qx * f;
+          x[o + 1] = this.colC[o + 1] + dy * al + qy * f;
+          x[o + 2] = this.colC[o + 2] + dz * al + qz * f;
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        if (w[i] === 0) continue;
+        const o = 3 * i;
+        v[o] = (x[o] - xb[o]) / h; v[o + 1] = (x[o + 1] - xb[o + 1]) / h; v[o + 2] = (x[o + 2] - xb[o + 2]) / h;
+      }
+    }
+    pT.set(T);
+    for (let i = 0; i < n; i++) {
+      const p = this.pos[i];
+      p[0] = x[3 * i]; p[1] = x[3 * i + 1]; p[2] = x[3 * i + 2];
     }
     return this.pos;
+  }
+}
+
+// --- silhouette fit (Phase D: garment fitted to the person's body width) ---------------------------
+// At a few torso levels, the person's width is read from the segmentation mask and compared with the
+// garment's projected width at the same level. The ratio (times a small ease) becomes a width factor for
+// that level, smoothed over time. Depth follows width through the spec's depth ratio. Levels where the
+// mask run reaches the search limit (an arm merged with the torso) are skipped for that frame.
+// Session-only, in memory (PRIV-20 clears it with the rest of the page state).
+
+export const FIT_V = [0.1, 0.4, 0.7, 1.0];
+export const FIT_MIN = 0.85;
+export const FIT_MAX = 1.35;
+const FIT_EASE: Record<Cut, number> = { men: 1.08, women: 1.03 };
+const FIT_ALPHA = 0.08; // per-frame smoothing
+const MASK_ON = 128; // person probability >= 0.5
+
+/** Body width at a mask row, scanning out from the centre column. Null if the run hits the limit. */
+export function maskRunWidth(mask: ArrayLike<number>, mw: number, mh: number, cx: number, cy: number, maxHalf: number): number | null {
+  const y = Math.round(cy);
+  const x0 = Math.round(cx);
+  if (y < 0 || y >= mh || x0 < 0 || x0 >= mw || mask[y * mw + x0] < MASK_ON) return null;
+  const lim = Math.ceil(maxHalf);
+  let l = 0;
+  while (l < lim && x0 - l - 1 >= 0 && mask[y * mw + x0 - l - 1] >= MASK_ON) l++;
+  let r = 0;
+  while (r < lim && x0 + r + 1 < mw && mask[y * mw + x0 + r + 1] >= MASK_ON) r++;
+  if (l >= lim || r >= lim || x0 - l - 1 < 0 || x0 + r + 1 >= mw) return null; // arm merged or frame edge
+  return l + r + 1;
+}
+
+/** Target width factor per FIT_V level for this frame (null where it cannot be measured). */
+export function measureFit(
+  cut: Cut, b: Body, proj: Projection, mask: ArrayLike<number>, mw: number, mh: number, frameW: number, frameH: number,
+): (number | null)[] {
+  const kx = mw / frameW;
+  const ky = mh / frameH;
+  const plain: Body = { ...b, fit: undefined };
+  const spec = SPECS[cut];
+  return FIT_V.map((v) => {
+    const left = project(proj, torsoPoint(spec, plain, 0, v));
+    const right = project(proj, torsoPoint(spec, plain, Math.PI, v));
+    const garmentW = Math.abs(left[0] - right[0]) * kx; // mask pixels
+    if (garmentW < 3) return null;
+    const cx = ((left[0] + right[0]) / 2) * kx;
+    const cy = ((left[1] + right[1]) / 2) * ky;
+    const bodyW = maskRunWidth(mask, mw, mh, cx, cy, (garmentW / 2) * 1.6);
+    if (bodyW === null) return null;
+    const f = (bodyW * FIT_EASE[cut]) / garmentW;
+    return Math.min(FIT_MAX, Math.max(FIT_MIN, f));
+  });
+}
+
+/** Smoothed per-level width factors for one session. */
+export class SilhouetteFit {
+  factors = FIT_V.map(() => 1);
+  private seen = FIT_V.map(() => false);
+
+  update(measured: (number | null)[]): void {
+    measured.forEach((m, i) => {
+      if (m === null) return;
+      this.factors[i] = this.seen[i] ? lerp(this.factors[i], m, FIT_ALPHA) : m;
+      this.seen[i] = true;
+    });
+  }
+
+  table(): [number, number][] {
+    return FIT_V.map((v, i) => [v, this.factors[i]] as [number, number]);
+  }
+
+  reset(): void {
+    this.factors = FIT_V.map(() => 1);
+    this.seen = FIT_V.map(() => false);
   }
 }

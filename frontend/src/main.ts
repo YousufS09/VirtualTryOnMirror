@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { PoseFilter, WorldFilter } from './filter';
-import { buildMesh, Cloth, type Cut, fitProjection, project, SPECS, targets, type V3 } from './garment';
+import { bodyFrom, buildMesh, Cloth, type Cut, fitProjection, measureFit, project, SilhouetteFit, SPECS, targets, type V3 } from './garment';
 import { createGarmentMaterial, FABRICS, type Fabric, fabricTexture, MASK_H, MASK_W, meanLuminance, photoTexture } from './material';
 import { parseFrame } from './protocol';
 import { MirrorSession, type SocketLike } from './session';
@@ -53,6 +53,7 @@ garment.visible = false;
 
 const fabricCache = new Map<Fabric, THREE.Texture>();
 const filter = new PoseFilter();
+const silFit = new SilhouetteFit(); // session-only body-width fit (Phase D)
 const worldFilter = new WorldFilter();
 let cloth = new Cloth(mesh);
 
@@ -105,6 +106,7 @@ function renderUi(): void {
 function setCut(c: Cut): void {
   cut = c;
   cloth = new Cloth(mesh);
+  silFit.reset();
   applyFabric();
   renderUi();
 }
@@ -146,7 +148,11 @@ async function onFrame(buf: ArrayBuffer): Promise<void> {
     const lm = header.pose ? filter.apply(header.pose, header.w, header.h, tSec) : null;
     const wl = header.world ? worldFilter.apply(header.world, tSec) : null;
     const proj = lm && wl ? fitProjection(lm, wl) : null;
-    const pose3 = lm && wl && proj ? targets(spec, mesh, wl, lm) : null;
+    // Phase D: fit garment width to the person's silhouette (mask), then build the 3D targets.
+    const maskOk = header.mh > 0 && mask.length === header.mw * header.mh;
+    const body0 = lm && wl && proj ? bodyFrom(wl, lm) : null;
+    if (body0 && proj && maskOk) silFit.update(measureFit(cut, body0, proj, mask, header.mw, header.mh, header.w, header.h));
+    const pose3 = lm && wl && proj ? targets(spec, mesh, wl, lm, silFit.table()) : null;
     const hasMask = header.mh > 0 && mask.length === header.mw * header.mh;
     if (!lm || !wl || !proj || !pose3 || !hasMask) {
       filter.reset();
@@ -209,6 +215,7 @@ function clearBrowserState(): void {
   smallCtx.clearRect(0, 0, smallCv.width, smallCv.height);
   filter.reset();
   worldFilter.reset();
+  silFit.reset();
   lastT = 0;
   fps = 0;
   meanLum = 0.5;
