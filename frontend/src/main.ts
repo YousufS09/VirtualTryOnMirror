@@ -7,6 +7,8 @@ import { PoseFilter, WorldFilter } from './filter';
 import { bodyFrom, buildMesh, Cloth, type Cut, fitProjection, measureFit, project, SilhouetteFit, SPECS, targets, type V3 } from './garment';
 import { createGarmentMaterial, FABRICS, type Fabric, fabricTexture, MASK_H, MASK_W, meanLuminance, photoTexture } from './material';
 import { parseFrame } from './protocol';
+import { JewelleryState } from './jewellery';
+import { type JewelleryChoice, JewelleryView, type Metal } from './jewelleryView';
 import { MirrorSession, type SocketLike } from './session';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -54,6 +56,10 @@ garment.visible = false;
 const fabricCache = new Map<Fabric, THREE.Texture>();
 const filter = new PoseFilter();
 const silFit = new SilhouetteFit(); // session-only body-width fit (Phase D)
+const jewelView = new JewelleryView(renderer, scene); // Phase D jewellery (drawn after the garment)
+const jewelState = new JewelleryState(); // session-only chain state
+const jewelChoice: JewelleryChoice = { necklace: false, earrings: false, bracelet: false };
+let metal: Metal = 'gold';
 const worldFilter = new WorldFilter();
 let cloth = new Cloth(mesh);
 
@@ -158,6 +164,7 @@ async function onFrame(buf: ArrayBuffer): Promise<void> {
       filter.reset();
       worldFilter.reset();
       garment.visible = false;
+      jewelView.hide();
       hint.textContent = header.pose ? 'Step back so your shoulders and hips are in view' : 'Step in front of the mirror';
     } else {
       hint.textContent = '';
@@ -168,6 +175,7 @@ async function onFrame(buf: ArrayBuffer): Promise<void> {
       geo.attributes.position.needsUpdate = true;
       geo.computeVertexNormals();
       garment.visible = true;
+      jewelView.update(jewelChoice, jewelState, spec, pose3.body, wl, lm, proj, dt);
 
       if (header.mw === MASK_W && header.mh === MASK_H) {
         gm.maskData.set(mask);
@@ -216,6 +224,8 @@ function clearBrowserState(): void {
   filter.reset();
   worldFilter.reset();
   silFit.reset();
+  jewelView.hide();
+  jewelState.reset();
   lastT = 0;
   fps = 0;
   meanLum = 0.5;
@@ -256,6 +266,7 @@ const session = new MirrorSession({
     },
     hideOverlays: () => {
       garment.visible = false;
+      jewelView.hide();
     },
   },
 });
@@ -278,3 +289,18 @@ window.addEventListener('keydown', () => session.touch());
 
 startBtn.disabled = TOKEN === null;
 if (TOKEN === null) resultText.textContent = 'Open the link printed by the mirror service to start.';
+
+// --- Jewellery controls (Phase D) ---------------------------------------------------------------
+for (const piece of ['necklace', 'earrings', 'bracelet'] as const) {
+  const btn = $<HTMLButtonElement>(`jewel-${piece}`);
+  btn.onclick = () => {
+    jewelChoice[piece] = !jewelChoice[piece];
+    btn.setAttribute('aria-pressed', String(jewelChoice[piece]));
+    if (!jewelChoice[piece]) jewelView.hide(); // redrawn on the next frame for the pieces still on
+  };
+}
+$<HTMLButtonElement>('jewel-metal').onclick = () => {
+  metal = metal === 'gold' ? 'silver' : 'gold';
+  jewelView.setMetal(metal);
+  $<HTMLButtonElement>('jewel-metal').textContent = metal === 'gold' ? 'Gold' : 'Silver';
+};

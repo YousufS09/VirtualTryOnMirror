@@ -8,6 +8,8 @@ import mainSrc from '../src/main.ts?raw';
 import materialSrc from '../src/material.ts?raw';
 import protocolSrc from '../src/protocol.ts?raw';
 import sessionSrc from '../src/session.ts?raw';
+import jewellerySrc from '../src/jewellery.ts?raw';
+import jewelleryViewSrc from '../src/jewelleryView.ts?raw';
 
 const sources: Record<string, string> = {
   'filter.ts': filterSrc,
@@ -16,6 +18,8 @@ const sources: Record<string, string> = {
   'material.ts': materialSrc,
   'protocol.ts': protocolSrc,
   'session.ts': sessionSrc,
+  'jewellery.ts': jewellerySrc,
+  'jewelleryView.ts': jewelleryViewSrc,
 };
 
 const BANNED = [

@@ -1,0 +1,24 @@
+{
+ "notice_visible": true,
+ "start_enabled": true,
+ "url_has_token_after_load": false,
+ "session_bar_visible": true,
+ "status_text": "20 fps \u00b7 perception 34 ms \u00b7 Nothing is recorded; frames are discarded immediately.",
+ "hint_text": "",
+ "fabric_red_label": "Maroon",
+ "fabric_women_label": "Teal",
+ "status_text_late": "21 fps \u00b7 perception 31 ms \u00b7 Nothing is recorded; frames are discarded immediately.",
+ "chrome_memory_in_session": {
+  "processes": 11,
+  "working_set_mb": 621.2,
+  "private_mb": 517.4
+ },
+ "jewellery_pressed": "jewel-necklace=true,jewel-earrings=true,jewel-bracelet=true",
+ "status_text_jewellery": "23 fps \u00b7 perception 35 ms \u00b7 Nothing is recorded; frames are discarded immediately.",
+ "metal_label": "Silver",
+ "end_to_outcome_s": 0.62,
+ "result_text": "Your session has ended and your data has been deleted from this mirror.",
+ "notice_back": true,
+ "local_storage_len": 0,
+ "session_storage_len": 0
+}

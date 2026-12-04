@@ -5,7 +5,7 @@
 
 export const NOTICE_VERSION = '2026-11-30-1'; // must match backend/mirror_service/session.py
 export const R6_SILENCE_MS = 3000;
-export const END_REPLY_TIMEOUT_MS = 2000;
+export const END_REPLY_TIMEOUT_MS = 3000; // fallback only: server end-to-receipt measured 0.18-0.31 s (R10 <= 1 s)
 export const TOUCH_MIN_INTERVAL_MS = 1000;
 
 export const MESSAGES = {

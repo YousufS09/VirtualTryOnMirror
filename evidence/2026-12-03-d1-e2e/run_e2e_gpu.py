@@ -124,8 +124,25 @@ def main():
         report["status_text_late"] = cdp.js("document.getElementById('status').textContent")
         report["chrome_memory_in_session"] = chrome_memory_mb(profile)
         cdp.shot("02c-session-women.png")
+        # jewellery (Phase D): all three pieces, gold then silver
+        for piece in ("necklace", "earrings", "bracelet"):
+            cdp.js(f"document.getElementById('jewel-{piece}').click()")
+        time.sleep(5)
+        report["jewellery_pressed"] = cdp.js("[...document.querySelectorAll('#jewels [aria-pressed]')].map(b => b.id + '=' + b.getAttribute('aria-pressed')).join(',')")
+        report["status_text_jewellery"] = cdp.js("document.getElementById('status').textContent")
+        cdp.shot("02d-jewellery-gold.png")
+        cdp.js("document.getElementById('jewel-metal').click()")
+        time.sleep(2)
+        report["metal_label"] = cdp.js("document.getElementById('jewel-metal').textContent")
+        cdp.shot("02e-jewellery-silver.png")
+        t_click = time.perf_counter()
         cdp.js("document.getElementById('end').click()")
-        time.sleep(3)
+        for _ in range(60):  # poll the outcome text for up to 6 s
+            if cdp.js("document.getElementById('result').textContent"):
+                break
+            time.sleep(0.1)
+        report["end_to_outcome_s"] = round(time.perf_counter() - t_click, 2)
+        time.sleep(0.5)
         report["result_text"] = cdp.js("document.getElementById('result').textContent")
         report["notice_back"] = cdp.js("!document.getElementById('notice').hidden")
         report["local_storage_len"] = cdp.js("localStorage.length")

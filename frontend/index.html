@@ -15,6 +15,10 @@
       #ui button[aria-pressed="true"] { background: #eee; color: #111; }
       #photo-label { padding: 8px 12px; border-radius: 8px; border: 1px dashed #888; cursor: pointer; font-size: 14px; }
       #swatches { display: flex; gap: 8px; }
+      #jewels { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 10;
+                background: rgba(0,0,0,.55); padding: 8px; border-radius: 12px; }
+      #jewels button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #666; background: #222; color: #eee; cursor: pointer; }
+      #jewels button[aria-pressed="true"] { background: #eee; color: #111; }
       .swatch { width: 30px; height: 30px; padding: 0 !important; border-radius: 50% !important; }
       .swatch[aria-pressed="true"] { outline: 3px solid #fff; outline-offset: 2px; }
       #status { position: absolute; bottom: 10px; left: 12px; font-size: 13px; opacity: .8; z-index: 10; }
@@ -65,6 +69,12 @@
         <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden />
       </label>
     </div>
+    <div id="jewels" aria-label="Jewellery">
+        <button id="jewel-necklace" type="button" aria-pressed="false">Necklace</button>
+        <button id="jewel-earrings" type="button" aria-pressed="false">Earrings</button>
+        <button id="jewel-bracelet" type="button" aria-pressed="false">Bracelet</button>
+        <button id="jewel-metal" type="button" title="Metal">Gold</button>
+      </div>
     <div id="status">Nothing is recorded. Camera frames stay on this computer and are discarded immediately.</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
