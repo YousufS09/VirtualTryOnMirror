@@ -8,6 +8,8 @@ Status values: `TODO` · `IN PROGRESS` · `BLOCKED` · `PARTIAL` · `DONE`
 
 **Human decisions 2026-12-03** (in chat): Phase D starts with **3D garments**, realism level **fitted to the estimated body + XPBD cloth physics** (approximate folds, about 30 fps target). **H-02**: retention timers approved as proposed (R1 30 s, R2/R4 30 s, R3 180 s + 20 s, R5 15 min). **H3**: demo browser is **Google Chrome** (runbook policy list rewritten for Chrome). Repository stays **Public**; project licence decided later (README stays TBD).
 
+**Human decision 2026-12-04** (in chat): this is a **personal project**; no open-source licence is granted (all rights reserved, no `LICENSE` file). README updated.
+
 
 
 | ID | Phase | Task | Owner | Status | Evidence / notes |

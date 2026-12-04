@@ -94,4 +94,4 @@ Development: `cd frontend && npm run dev` serves the app on http://127.0.0.1:517
 - [agents/](agents/README.md): agent roster and provenance lock
 
 ## Licence
-Project licence: TBD (all rights reserved until chosen). Agent definitions copied from [Agency Agents](https://github.com/msitarzewski/agency-agents) are MIT-licensed.
+Personal project, all rights reserved: no open-source licence is granted (human decision 2026-12-04). The code may be viewed on GitHub but not copied, modified or redistributed without permission. Third-party libraries keep their own licences (see the [technology register](docs/architecture/technology-register.md)). Agent definitions copied from [Agency Agents](https://github.com/msitarzewski/agency-agents) are MIT-licensed.
