@@ -54,6 +54,18 @@ class Cdp:
         (OUT / name).write_bytes(base64.b64decode(data))
 
 
+def chrome_memory_mb(profile):
+    """B-8: sum working set and private memory of every Chrome process using this run's profile."""
+    ps = ("$p = Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | "
+          f"Where-Object {{ $_.CommandLine -like '*{Path(profile).name}*' }}; "
+          "$ids = @($p | ForEach-Object { $_.ProcessId }); "
+          "$g = Get-Process -Id $ids -ErrorAction SilentlyContinue; "
+          "@{n=$g.Count; ws=($g | Measure-Object WorkingSet64 -Sum).Sum; pv=($g | Measure-Object PrivateMemorySize64 -Sum).Sum} | ConvertTo-Json")
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True).stdout
+    d = json.loads(out)
+    return {"processes": d["n"], "working_set_mb": round(d["ws"] / 2**20, 1), "private_mb": round(d["pv"] / 2**20, 1)}
+
+
 def main():
     env = dict(os.environ, PYTHONUNBUFFERED="1", MIRROR_FIXTURE_IMAGE=str(FIXTURE))
     svc = subprocess.Popen([str(ROOT / "backend" / ".venv" / "Scripts" / "python.exe"), "-m", "mirror_service.app"],
@@ -110,6 +122,7 @@ def main():
         time.sleep(5)
         report["fabric_women_label"] = cdp.js("document.querySelectorAll('#swatches .swatch')[1].title")
         report["status_text_late"] = cdp.js("document.getElementById('status').textContent")
+        report["chrome_memory_in_session"] = chrome_memory_mb(profile)
         cdp.shot("02c-session-women.png")
         cdp.js("document.getElementById('end').click()")
         time.sleep(3)

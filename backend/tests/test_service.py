@@ -104,8 +104,13 @@ def test_allowed_origins_are_loopback_only():
     assert all(o.startswith(("http://127.0.0.1:", "http://localhost:")) for o in app_mod.ALLOWED_ORIGINS)
 
 
+MODEL = Path(__file__).resolve().parents[1] / "models" / "pose_landmarker_full.task"
+
+
 @pytest.fixture(scope="module")
 def perception():
+    if not MODEL.exists():  # the model file is not in git (see backend/model-sha256.txt); CI has no copy
+        pytest.skip("pose model not present")
     p = Perception()
     yield p
     p.close()

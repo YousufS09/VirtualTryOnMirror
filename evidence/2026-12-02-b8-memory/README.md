@@ -17,3 +17,7 @@ Against the [overview § 5](../../docs/architecture/overview.md) budget: `mirror
 Finding: the overview says models load at service start; the Phase C app loads the model when a session starts (`app.py`). This adds model-load time and a memory step at each session start.
 
 NOT TESTED: browser memory (no browser automation here), whole-system memory, GPU path, mains power, real camera.
+
+## Browser side (added 2026-12-04)
+Measured during a session in headless Chrome with GPU WebGL (ANGLE D3D11) and the test-only fixture camera: [evidence/2026-12-03-d1-e2e/run_e2e_gpu.py](../2026-12-03-d1-e2e/run_e2e_gpu.py), report [gpu-run/e2e-report.json](../2026-12-03-d1-e2e/gpu-run/e2e-report.json). Sum over all Chrome processes of the run's profile: **13 processes, working set 806 MB, private 571 MB**, against the 1.3 GB browser budget (overview § 5). With the service's 576 MB private (above), the app uses about 1.15 GB private in total.
+Not measured: headed Chrome with a normal profile and extensions; whole-system memory.
